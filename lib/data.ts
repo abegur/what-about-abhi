@@ -491,8 +491,12 @@ export const summary = {
 export const trackOrder = {
   title: "Track your order",
   sub: "Live site stats",
-  /** The second label is still open: "Most opened experience" or "Most opened project" (PORT-PLAN.md). */
-  stats: ["Visitors this month", "Most popular page", "Easter eggs found"],
+  stats: {
+    visitors: "Visitors this month",
+    experience: "Most opened experience",
+    project: "Most opened project",
+    eggs: "Easter eggs found",
+  },
   figure: { name: "dish", label: "A dish on a gimbal; it turns to follow your pointer" } satisfies Figure,
 };
 

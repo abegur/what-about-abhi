@@ -55,7 +55,7 @@ Ids: projects `what-about-abhi`, `brewme`, `nba-forecast`, `otree-visual-markets
 
 ## Public numbers (the Track your order sheet)
 
-Visitors this month, a second number (replacing "Most popular page", wording to approve: e.g. "Most opened experience" or "Most opened project"), Easter eggs found.
+Visitors this month, Most opened experience, Most opened project, Easter eggs found (Abhi chose both "most opened" rows on 2026-12-14). Served by `/api/stats`.
 
 ## Build notes
 

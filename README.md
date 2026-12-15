@@ -62,7 +62,7 @@ app/
     layout.tsx          #   Root layout: Boska, Satoshi, Geist Mono; checkout.css; analytics
     checkout.css        #   Ported word for word from prototypes/checkout/
     fonts/              #   Self-hosted Boska and Satoshi (see fonts/README.md)
-    preview/page.tsx    #   Temporary: the prototype's markup in the real layout
+    preview/page.tsx    #   Temporary: the React checkout, before it moves to / (PORT-PLAN.md, Phase 4)
   (legacy)/             # The old pages, until the checkout replaces them (PORT-PLAN.md, Phase 4)
     layout.tsx          #   Old root layout: navbar, scroll bar, easter eggs
     page.tsx            #   Home
@@ -91,6 +91,7 @@ app/
       log/route.ts             # POST: insert workout log entry
       plan-update/route.ts     # PATCH: apply AI adjustments to training plan
 components/
+  checkout/             # The checkout redesign: server-rendered markup, LiveStats, behavior/ (ported prototype script)
   home/                 # Hero, Currently widget
   experience/           # Timeline
   projects/             # Project cards

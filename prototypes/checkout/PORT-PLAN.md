@@ -31,7 +31,7 @@ The checkout got its own root layout instead of sharing one with the Tailwind pa
 | `app/(site)/layout.tsx` | New root layout for the public site: Boska, Satoshi (self-hosted), Geist Mono, `checkout.css`, the `js` flag before paint, analytics |
 | `app/(site)/checkout.css` | tokens.css + base.css + checkout.css from the prototype, word for word; only the font names point at the loaded fonts. Matched the prototype with zero computed-style differences at 1280x800, 1920x1080 and 390x844 |
 | `app/(site)/fonts/` | Boska 500 and Satoshi 400/500/700 woff2 from Fontshare (Abhi chose Satoshi; the prototype's combined Fontshare link had silently loaded only Boska, now fixed in the prototype too) |
-| `app/(site)/preview/page.tsx` | Temporary: the prototype's markup inside the real layout. Phase 3 renders the components here; Phase 4 deletes it |
+| `app/(site)/preview/page.tsx` | Temporary: the prototype's markup inside the real layout. Phase 3 replaced it with the components; Phase 4 deletes it |
 | `app/(legacy)/` | The old root layout and old public pages, moved unchanged until Phase 4 replaces them |
 | `app/dashboard/layout.tsx`, `app/exercise-tracker/layout.tsx` | Their own plain root layouts (Tailwind, DM Serif, Inter), no menu, no analytics |
 | `lib/fonts.ts` | DM Serif Display and Inter for those two layouts |
@@ -39,11 +39,25 @@ The checkout got its own root layout instead of sharing one with the Tailwind pa
 | `app/api/track/route.ts`, `hooks/usePageView.ts` | Abhi's rule: the dashboard and exercise tracker are never tracked; the endpoint refuses their paths |
 | `package.json` | `@lucasmarkes/hairline@0.5.1` (MIT, no dependencies; has a `./react` entry) |
 
-## Phase 3: the checkout as React components (`components/checkout/`)
+## Phase 3: the checkout as React components (done)
 
-Built at `/preview` first, then moved onto the real routes in Phase 4.
+Built at `/preview`, then moved onto the real routes in Phase 4. The markup is server-rendered from `lib/data.ts` with the prototype's exact elements, ids and classes, so `checkout.css` styles it unchanged. One client controller then switches on the behaviour, ported from the prototype script nearly line for line, and removes every listener, timer, observer and figure on unmount.
 
-`Checkout.tsx` (client root: stage, steps, which sheet is open), `Steps.tsx`, `Phone.tsx` and `useFitScale.ts` (fit the whole phone to the window), `useActiveStep.ts`, `OrderSection.tsx` (item, About, Ship to), `ProjectShelf.tsx`, `Addons.tsx`, `Wallet.tsx` (deal, hover lift, tilt spring, phone carousel), `Summary.tsx` (promo easter egg, totals, Get in touch), `TrackRow.tsx`, `Sheet.tsx` (dialog, swipe to close, the card flight), `panes/RolePane.tsx`, `panes/ProjectPane.tsx`, `panes/HelpPane.tsx`, `panes/InsightsPane.tsx` (live numbers from `/api/stats`), `Thread.tsx` (message bubbles and typing), `Disclosure.tsx` (animated dropdown), `Receipt.tsx`, `PayBar.tsx`, `HairlineFigure.tsx`. Behaviour is ported from the prototype script nearly line for line.
+| File | What it is |
+|---|---|
+| `components/checkout/Checkout.tsx` | The page: intro, steps, the phone and everything in it; takes `entry` for Phase 4's routes |
+| `components/checkout/sections.tsx` | Checkout head, Your order and shelf, Add-ons, Pay with, Summary, Track your order, the pay bar |
+| `components/checkout/Sheet.tsx` | The sheet and its panes: a role, a project, Track your order, What is this? |
+| `components/checkout/LiveStats.tsx` | Client: the four Track your order numbers from `/api/stats`; each keeps its loading bar until its number arrives |
+| `components/checkout/Receipt.tsx`, `Thread.tsx`, `icons.tsx` | The receipt, message bubbles (split into sentences on the server), and line icons |
+| `components/checkout/CheckoutController.tsx` | Client: runs `setupCheckout()` once the markup is on the page, cleans it up on unmount |
+| `components/checkout/behavior/` | `layout` (fit, steps, deal, padlock), `dropdowns` (open/close, typing), `wallet` (lift, tilt spring, carousel), `sheet` (panes, figures, card flight, swipe to close), `pay` (promo, padlock, receipt, Escape), `index` (old-address landing) |
+| `app/(site)/preview/page.tsx` | Now renders `<Checkout />` |
+| `checkout.css` (both copies) | One rule for the live numbers (`.tracker b`), sized to the loading bar it replaces |
+
+Differences from the prototype, all on purpose: pane ids are the analytics ids (`early-warning`, not `ews`); the placeholder note "Live data loads here on the real site" is gone; the wordmark links to `/`; addon, pay, GitHub and contact elements carry `data-*` hooks for Phase 5. Hairline loads only when a figure is first needed.
+
+Checked against the prototype at 1440x860, 1024x700 and 390x844: computed styles (0 differences), the whole DOM after load (614 elements, same apart from the items above), and 36 interactions with the same results (steps, dropdowns and typing, hover lift and its stagger, card and tile flights, pane swap, drag to close, Escape, promo, processing and receipt, phone carousel and flight, reduced motion, landing from each old address). Same results on the production build; no console errors. The one landing difference is the prototype's: Chrome's own jump to `#projects` and `#hobbies` ran after its script and hid the heading; the port lands where the script meant to.
 
 ## Phase 4: routes (every one renders the checkout; the address stays)
 
@@ -82,5 +96,5 @@ Keep untouched: everything under `app/exercise-tracker/` and its API routes, `ap
 
 1. ~~Fonts~~: decided, self-hosted Satoshi and Boska.
 2. ~~Top menu~~: decided, the dashboard and exercise tracker have none.
-3. The Track your order sheet's second number: "Most opened experience" or "Most opened project".
+3. ~~Track your order numbers~~: decided, show both "Most opened experience" and "Most opened project" (four rows).
 4. The Phase 6 deletion list, which now also includes `app/(legacy)/` and `app/(site)/preview/`.
