@@ -1,6 +1,7 @@
 'use client'
 // components/dashboard/PageViewsChart.tsx
 // Visits and checkouts per day, last 30 days (Pacific time). Both count visits, so one axis.
+// No draw-in animation: it could stall part way, leaving the lines unseen (found in the Phase 5 live test).
 
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts'
 import type { DashboardReport } from '@/types/analytics'
@@ -27,9 +28,9 @@ export default function PageViewsChart({ data }: { data: DashboardReport['by_day
             labelFormatter={(v) => shortDay(String(v))}
             cursor={{ stroke: 'rgba(240,235,227,0.2)' }}
           />
-          <Line type="monotone" dataKey="visits" name="Visits" stroke={CONTEXT} strokeWidth={2} dot={false}
+          <Line isAnimationActive={false} type="monotone" dataKey="visits" name="Visits" stroke={CONTEXT} strokeWidth={2} dot={false}
             activeDot={{ r: 4, fill: CONTEXT, stroke: '#2a2420', strokeWidth: 2 }} />
-          <Line type="monotone" dataKey="checkouts" name="Checkouts" stroke={ACCENT} strokeWidth={2} dot={false}
+          <Line isAnimationActive={false} type="monotone" dataKey="checkouts" name="Checkouts" stroke={ACCENT} strokeWidth={2} dot={false}
             activeDot={{ r: 4, fill: ACCENT, stroke: '#2a2420', strokeWidth: 2 }} />
         </LineChart>
       </ResponsiveContainer>
