@@ -89,6 +89,7 @@ export default function Checkout({ entry }: { entry?: Entry }) {
         lock={summary.lock}
         promo={{ code: summary.promoCode, applied: summary.promoApplied, invalid: summary.promoInvalid }}
         facts={funFacts}
+        steps={checkoutSteps.map((s) => ({ step: s.step, section: SECTION_ID[s.step] }))}
       />
     </>
   );

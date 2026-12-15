@@ -9,6 +9,7 @@ import { setupDropdowns } from "./dropdowns";
 import { setupLayout } from "./layout";
 import { setupPay, type PromoText } from "./pay";
 import { setupSheet } from "./sheet";
+import { setupTracking, type StepTarget } from "./track";
 import { setupWallet } from "./wallet";
 
 /** Where a visitor lands: each old address opens its part of the checkout. */
@@ -21,6 +22,8 @@ export type CheckoutOptions = {
   lock: Figure;
   promo: PromoText;
   facts: string[];
+  /** The checkout steps in order, each with the section it scrolls to (for section_view). */
+  steps: StepTarget[];
 };
 
 export function setupCheckout(o: CheckoutOptions): () => void {
@@ -30,13 +33,15 @@ export function setupCheckout(o: CheckoutOptions): () => void {
   setupWallet(ctx);
   const sheet = setupSheet(ctx, o.figures, dropdowns.reset);
   const pay = setupPay(ctx, o.promo, o.facts, sheet);
+  const tracking = setupTracking(ctx, o.steps, o.promo.code);
+  const openByLink = (pane: string) => { sheet.openPane(pane); if (sheet.isOpen()) tracking.openedByLink(pane); };
 
   const ROUTES: Record<string, () => void> = {
     experience: () => { layout.pin(2); layout.goTo($("#s-pay"), false); },
     projects: () => { layout.pin(0); layout.goTo($("#h-add"), false); },
     hobbies: () => { layout.pin(1); layout.goTo($("#s-addons"), false); },
-    insights: () => sheet.openPane("insights"),
-    "what-is-this": () => sheet.openPane("help"),
+    insights: () => openByLink("insights"),
+    "what-is-this": () => openByLink("help"),
     contact: () => pay.openReceipt(),
   };
   const route = (key?: string) => { if (key) ROUTES[key]?.(); };

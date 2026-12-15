@@ -3,20 +3,25 @@
 // Protected by a server-side session: the password is checked by /api/dashboard-login,
 // never in the browser, and the session lives in an httpOnly cookie.
 
-import { useState, useEffect, useCallback } from 'react'
+// The numbers come from the checkout's events (prototypes/checkout/TRACKING.md, "Dashboard").
+
+import { useState, useEffect, useCallback, useSyncExternalStore } from 'react'
 import dynamic from 'next/dynamic'
-import type { AnalyticsData } from '@/types/analytics'
-import { isTrackingPaused, setTrackingPaused } from '@/lib/analytics'
+import type { DashboardReport } from '@/types/analytics'
+import { isTrackingPaused, setTrackingPaused, subscribeTrackingPaused } from '@/lib/analytics'
 import KPICards from '@/components/dashboard/KPICards'
+import ConversionDrivers from '@/components/dashboard/ConversionDrivers'
+import CheckoutPaths from '@/components/dashboard/CheckoutPaths'
+import FunnelChart from '@/components/dashboard/FunnelChart'
+import Rankings from '@/components/dashboard/Rankings'
+import ConversionBySegment from '@/components/dashboard/ConversionBySegment'
 import EasterEggCounts from '@/components/dashboard/EasterEggCounts'
-import NavClickHeatmap from '@/components/dashboard/NavClickHeatmap'
 import SessionTable from '@/components/dashboard/SessionTable'
 import AIInsights from '@/components/dashboard/AIInsights'
+import { count } from '@/components/dashboard/labels'
 
-// Dynamic imports to avoid SSR issues with recharts
+// Dynamic import to avoid SSR issues with recharts
 const PageViewsChart = dynamic(() => import('@/components/dashboard/PageViewsChart'), { ssr: false })
-const PageBreakdownChart = dynamic(() => import('@/components/dashboard/PageBreakdownChart'), { ssr: false })
-const ScrollDepthChart = dynamic(() => import('@/components/dashboard/ScrollDepthChart'), { ssr: false })
 
 // ── Password wall ─────────────────────────────────────────────────────────────
 function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
@@ -78,46 +83,45 @@ function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
 }
 
 // ── Dashboard section wrapper ─────────────────────────────────────────────────
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
     <div className="bg-surface border border-warm/5 rounded-2xl p-6">
-      <h2 className="text-warm/40 text-[10px] tracking-widest uppercase mb-5">{title}</h2>
-      {children}
+      <h2 className="text-cream text-sm font-medium">{title}</h2>
+      {note && <p className="text-warm/35 text-xs mt-1">{note}</p>}
+      <div className="mt-5">{children}</div>
     </div>
   )
 }
 
 // ── Dashboard content ─────────────────────────────────────────────────────────
 function DashboardContent({ onSignedOut }: { onSignedOut: () => void }) {
-  const [data, setData] = useState<AnalyticsData | null>(null)
+  const [data, setData] = useState<DashboardReport | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [paused, setPaused] = useState(false)
+  // The pause switch lives in localStorage; read it without a server/browser mismatch
+  const paused = useSyncExternalStore(subscribeTrackingPaused, isTrackingPaused, () => false)
 
-  useEffect(() => { setPaused(isTrackingPaused()) }, [])
+  const toggleTracking = () => setTrackingPaused(!paused)
 
-  const toggleTracking = () => {
-    const next = !paused
-    setTrackingPaused(next)
-    setPaused(next)
-  }
+  // Refresh bumps this; the effect below fetches and sets state only in the reply's callbacks
+  const [reloads, setReloads] = useState(0)
 
-  const fetchData = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const res = await fetch('/api/analytics')
-      if (res.status === 401) return onSignedOut()
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      setData(await res.json())
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load')
-    } finally {
-      setLoading(false)
-    }
-  }, [onSignedOut])
+  useEffect(() => {
+    let live = true
+    fetch('/api/analytics')
+      .then(async (res) => {
+        if (!live) return
+        if (res.status === 401) return onSignedOut()
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        const report: DashboardReport = await res.json()
+        if (live) { setData(report); setError(null) }
+      })
+      .catch((err) => { if (live) setError(err instanceof Error ? err.message : 'Failed to load') })
+      .finally(() => { if (live) setLoading(false) })
+    return () => { live = false }
+  }, [reloads, onSignedOut])
 
-  useEffect(() => { fetchData() }, [fetchData])
+  const fetchData = () => { setLoading(true); setReloads((n) => n + 1) }
 
   const signOut = async () => {
     await fetch('/api/dashboard-login', { method: 'DELETE' }).catch(() => {})
@@ -137,8 +141,11 @@ function DashboardContent({ onSignedOut }: { onSignedOut: () => void }) {
         <div>
           <p className="text-terracotta text-xs tracking-[0.3em] uppercase mb-2">Internal</p>
           <h1 className="font-serif text-5xl text-cream">Analytics</h1>
-          {lastUpdated && (
-            <p className="text-warm/30 text-xs mt-2">Last fetched at {lastUpdated}</p>
+          {lastUpdated && data && (
+            <p className="text-warm/30 text-xs mt-2">
+              Last fetched at {lastUpdated} · {count(data.events_read)} events · {count(data.short_sessions)} visits under 5 seconds left out
+              {data.capped && ' · too many events: only the oldest were counted'}
+            </p>
           )}
         </div>
         <div className="flex items-center gap-3">
@@ -175,8 +182,8 @@ function DashboardContent({ onSignedOut }: { onSignedOut: () => void }) {
 
       {loading ? (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
-            {Array(6).fill(0).map((_, i) => (
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+            {Array(4).fill(0).map((_, i) => (
               <div key={i} className="bg-surface border border-warm/5 rounded-2xl p-5 h-28 animate-pulse" />
             ))}
           </div>
@@ -188,38 +195,45 @@ function DashboardContent({ onSignedOut }: { onSignedOut: () => void }) {
         </div>
       ) : data ? (
         <div className="space-y-6">
-          {/* KPI Cards */}
-          <KPICards data={data} />
+          <KPICards totals={data.totals} />
 
-          {/* Charts row 1 */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Section title="Page Views — Last 30 Days">
-              <PageViewsChart data={data.page_views_by_day} />
-            </Section>
-            <Section title="Views by Page">
-              <PageBreakdownChart data={data.page_views_by_path} />
-            </Section>
-          </div>
-
-          {/* Charts row 2 */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <Section title="Scroll Depth (Home Page)">
-              <ScrollDepthChart data={data.scroll_depth_distribution} />
-            </Section>
-            <Section title="Easter Egg Discovery">
-              <EasterEggCounts data={data.easter_egg_counts} />
-            </Section>
-            <Section title="Nav Link Clicks">
-              <NavClickHeatmap data={data.nav_clicks} />
+            <div className="lg:col-span-2">
+              <Section title="Visits and checkouts" note="Last 30 days, Pacific time">
+                <PageViewsChart data={data.by_day} />
+              </Section>
+            </div>
+            <Section title="How far visits get" note="Share of visits that saw each step">
+              <FunnelChart funnel={data.funnel} sessions={data.totals.sessions} />
             </Section>
           </div>
 
-          {/* Session explorer */}
-          <Section title={`Recent Sessions (${data.recent_sessions.length})`}>
-            <SessionTable sessions={data.recent_sessions} />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <Section title="What checkouts open" note="Taps only; sheets an old address opened by itself are left out">
+              <ConversionDrivers drivers={data.drivers} checkouts={data.totals.checkouts} sessions={data.totals.sessions} />
+            </Section>
+            <Section title="Each checkout's path" note="Latest 20, what was opened before Get in touch">
+              <CheckoutPaths paths={data.checkout_paths} />
+            </Section>
+          </div>
+
+          <Section title="What people open" note="People, not clicks">
+            <Rankings report={data} />
           </Section>
 
-          {/* AI Insights (stretch goal) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <Section title="Conversion by source and layout">
+              <ConversionBySegment bySource={data.by_source} byLayout={data.by_layout} />
+            </Section>
+            <Section title="Easter egg: the promo code">
+              <EasterEggCounts eggs={data.easter_eggs} />
+            </Section>
+          </div>
+
+          <Section title={`Latest visits (${data.sessions.length})`}>
+            <SessionTable sessions={data.sessions} />
+          </Section>
+
           <div className="bg-surface border border-warm/5 rounded-2xl p-6">
             <AIInsights />
           </div>

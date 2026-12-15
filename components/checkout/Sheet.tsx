@@ -30,7 +30,7 @@ function RolePane({ card }: { card: WalletCard }) {
         <>
           <h4>Activity</h4>
           <ul className="activity">
-            {card.activity.map((row) => <Txn key={row.what} {...row} />)}
+            {card.activity.map((row) => <Txn key={row.what} {...row} card={card.id} />)}
           </ul>
         </>
       )}
@@ -52,8 +52,8 @@ function ProjectPane({ project: p }: { project: ShelfProject }) {
       <ul className="chips">{p.chips.map((c) => <li key={c}>{c}</li>)}</ul>
       {(p.github || p.story) && (
         <div className="pane__actions">
-          {p.github && <a className="btn btn--ghost btn--block" href={p.github} data-github={p.id}>View on GitHub</a>}
-          {p.story && <button className="btn btn--ghost btn--block" type="button" data-pane="help">The story behind it</button>}
+          {p.github && <a className="btn btn--ghost btn--block" href={p.github} data-track="project_github_click" data-track-project={p.id}>View on GitHub</a>}
+          {p.story && <button className="btn btn--ghost btn--block" type="button" data-pane="help" data-track="help_open">The story behind it</button>}
         </div>
       )}
     </section>

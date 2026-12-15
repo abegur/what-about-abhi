@@ -79,7 +79,13 @@ Every old address renders the checkout and keeps its own title for search result
 - Unmatched addresses get Next's plain default 404 page (unstyled), because there is no single top-level layout to draw it in; true since Phase 2 split the layouts. A styled one would need `app/global-not-found.tsx` (experimental in this Next) and copy Abhi approves.
 - Checked on the production build at 1440x860 and 390x844: each address lands as in the table with no console errors, `/Travel` and `/travel?x=1` redirect too, `/preview` and unknown addresses return 404, the dashboard and tracker still load, and moving between addresses inside the app tears the checkout down and sets it up again cleanly.
 
-## Phase 5: wire the analytics into the checkout
+## Phase 5: wire the analytics into the checkout (in progress, not committed)
+
+Status on 2026-12-15:
+- Done: `data-track` tags and `components/checkout/behavior/track.ts` (one shared listener, dropdowns send on open, section_view observer, via tap/link); `hooks/usePageView.ts` (page_view with source/entry/layout once per load, page_exit beacon with seconds and furthest_step). Every event checked in a browser with requests intercepted (nothing written).
+- Done: dashboard counting in `lib/analyticsSummary.ts` (pure, tested on made-up visits) read a page at a time by `lib/analyticsReport.ts`, so totals are not capped at 1,000 rows (counting stays in TypeScript, not Postgres, so it can be tested; `public_stats()` stays in Postgres). New dashboard parts: KPICards, PageViewsChart, ConversionDrivers, FunnelChart, CheckoutPaths, Rankings, ConversionBySegment, EasterEggCounts, SessionTable, labels.ts, Bars.tsx. The old lint errors are fixed. `/api/insights` uses `claude-opus-5-5` with a JSON schema (not run: each run is billed). The SDK (0.80.0) predates the fallback-model option.
+- Left: the end-to-end run against Supabase (test session ids `phase5-test-*`, dashboard on a local server with a throwaway test password), a look at the dashboard, the Insights sentences for the Track your order sheet (to Abhi for approval), then README, FEATURES and TRACKING.md.
+
 
 - `data-track` tags on tiles, cards, add-ons, About, ?, Track your order, GitHub links, the promo box, Get in touch and the receipt links; one shared click listener sends them.
 - `components/AnalyticsProvider.tsx`, `hooks/usePageView.ts`: page_view with source, entry and layout; page_exit as the tab closes.

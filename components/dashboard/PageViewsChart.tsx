@@ -1,71 +1,38 @@
 'use client'
-// components/dashboard/PageViewsChart.tsx — Line chart: page views over last 30 days
+// components/dashboard/PageViewsChart.tsx
+// Visits and checkouts per day, last 30 days (Pacific time). Both count visits, so one axis.
 
-import {
-  ResponsiveContainer,
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-} from 'recharts'
-import type { PageViewsByDay } from '@/types/analytics'
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts'
+import type { DashboardReport } from '@/types/analytics'
+import { ACCENT, CONTEXT } from './labels'
+import { Empty, Legend } from './Bars'
 
-interface Props {
-  data: PageViewsByDay[]
-}
+const tickStyle = { fill: 'rgba(240,235,227,0.45)', fontSize: 11 }
+const shortDay = (v: string) => { const [, m, d] = v.split('-'); return `${Number(m)}/${Number(d)}` }
 
-const tickStyle = { fill: 'rgba(240,235,227,0.35)', fontSize: 11 }
-
-export default function PageViewsChart({ data }: Props) {
-  if (data.length === 0) {
-    return <EmptyState label="No page view data yet" />
-  }
+export default function PageViewsChart({ data }: { data: DashboardReport['by_day'] }) {
+  if (!data.some((d) => d.visits > 0)) return <Empty>No visits in the last 30 days yet</Empty>
 
   return (
-    <ResponsiveContainer width="100%" height={240}>
-      <LineChart data={data} margin={{ top: 4, right: 4, bottom: 0, left: -16 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="rgba(240,235,227,0.05)" vertical={false} />
-        <XAxis
-          dataKey="day"
-          tick={tickStyle}
-          tickLine={false}
-          axisLine={false}
-          tickFormatter={(v) => {
-            const d = new Date(v)
-            return `${d.getMonth() + 1}/${d.getDate()}`
-          }}
-        />
-        <YAxis tick={tickStyle} tickLine={false} axisLine={false} allowDecimals={false} />
-        <Tooltip
-          contentStyle={{
-            background: '#2a2420',
-            border: '1px solid rgba(196,112,63,0.3)',
-            borderRadius: '8px',
-            color: '#f0ebe3',
-            fontSize: 12,
-          }}
-          labelStyle={{ color: 'rgba(240,235,227,0.5)', marginBottom: 4 }}
-          cursor={{ stroke: 'rgba(196,112,63,0.3)' }}
-        />
-        <Line
-          type="monotone"
-          dataKey="views"
-          stroke="#c4703f"
-          strokeWidth={2}
-          dot={false}
-          activeDot={{ r: 4, fill: '#c4703f' }}
-        />
-      </LineChart>
-    </ResponsiveContainer>
-  )
-}
-
-function EmptyState({ label }: { label: string }) {
-  return (
-    <div className="h-[240px] flex items-center justify-center">
-      <p className="text-warm/25 text-sm">{label}</p>
-    </div>
+    <>
+      <Legend items={[{ color: CONTEXT, label: 'Visits' }, { color: ACCENT, label: 'Checkouts' }]} />
+      <ResponsiveContainer width="100%" height={240}>
+        <LineChart data={data} margin={{ top: 4, right: 8, bottom: 0, left: -16 }}>
+          <CartesianGrid stroke="rgba(240,235,227,0.06)" vertical={false} />
+          <XAxis dataKey="day" tick={tickStyle} tickLine={false} axisLine={false} tickFormatter={shortDay} minTickGap={16} />
+          <YAxis tick={tickStyle} tickLine={false} axisLine={false} allowDecimals={false} />
+          <Tooltip
+            contentStyle={{ background: '#1a1714', border: '1px solid rgba(240,235,227,0.12)', borderRadius: 8, color: '#f0ebe3', fontSize: 12 }}
+            labelStyle={{ color: 'rgba(240,235,227,0.6)', marginBottom: 4 }}
+            labelFormatter={(v) => shortDay(String(v))}
+            cursor={{ stroke: 'rgba(240,235,227,0.2)' }}
+          />
+          <Line type="monotone" dataKey="visits" name="Visits" stroke={CONTEXT} strokeWidth={2} dot={false}
+            activeDot={{ r: 4, fill: CONTEXT, stroke: '#2a2420', strokeWidth: 2 }} />
+          <Line type="monotone" dataKey="checkouts" name="Checkouts" stroke={ACCENT} strokeWidth={2} dot={false}
+            activeDot={{ r: 4, fill: ACCENT, stroke: '#2a2420', strokeWidth: 2 }} />
+        </LineChart>
+      </ResponsiveContainer>
+    </>
   )
 }

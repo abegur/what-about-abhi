@@ -1,9 +1,10 @@
 // app/api/analytics/route.ts
-// The private dashboard's numbers. Requires the dashboard session cookie (see lib/dashboardAuth.ts).
+// The private dashboard's numbers, from the checkout's events (lib/analyticsReport.ts).
+// Requires the dashboard session cookie (see lib/dashboardAuth.ts).
 
 import { NextRequest, NextResponse } from 'next/server'
 import { isDashboardRequest } from '@/lib/dashboardAuth'
-import { buildAnalyticsReport } from '@/lib/analyticsReport'
+import { buildDashboardReport } from '@/lib/analyticsReport'
 
 export async function GET(req: NextRequest) {
   if (!isDashboardRequest(req)) {
@@ -11,7 +12,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const data = await buildAnalyticsReport()
+    const data = await buildDashboardReport()
     return NextResponse.json(data, { headers: { 'Cache-Control': 'no-store' } })
   } catch (err) {
     console.error('[analytics] Error:', err)

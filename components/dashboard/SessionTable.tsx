@@ -1,71 +1,40 @@
 'use client'
-// components/dashboard/SessionTable.tsx — Recent sessions explorer
+// components/dashboard/SessionTable.tsx
+// The latest visits: when, how long, where they landed and came from, whether they got in
+// touch, and what they opened (in order).
 
-import type { SessionSummary } from '@/types/analytics'
+import type { DashboardReport } from '@/types/analytics'
+import { duration, itemLabel, layoutLabel, pathLabel, sourceLabel, when } from './labels'
+import { Empty } from './Bars'
 
-interface Props {
-  sessions: SessionSummary[]
-}
-
-function formatDate(iso: string) {
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  }).format(new Date(iso))
-}
-
-function formatDuration(first: string, last: string) {
-  const secs = Math.round((new Date(last).getTime() - new Date(first).getTime()) / 1000)
-  if (secs < 60) return `${secs}s`
-  return `${Math.floor(secs / 60)}m ${secs % 60}s`
-}
-
-function formatPages(pages: string[]) {
-  return pages
-    .map((p) => (p === '/' ? 'Home' : p.replace('/', '')))
-    .join(', ')
-}
-
-export default function SessionTable({ sessions }: Props) {
-  if (sessions.length === 0) {
-    return <p className="text-warm/25 text-sm py-4">No sessions yet</p>
-  }
+export default function SessionTable({ sessions }: { sessions: DashboardReport['sessions'] }) {
+  if (sessions.length === 0) return <Empty>No visits yet</Empty>
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm min-w-[640px]">
+      <table className="w-full text-sm min-w-[760px]">
         <thead>
           <tr className="border-b border-warm/5">
-            {['Session', 'First Seen', 'Duration', 'Events', 'Pages'].map((h) => (
-              <th
-                key={h}
-                className="text-left text-[10px] text-terracotta tracking-widest uppercase pb-3 pr-6 font-normal"
-              >
-                {h}
-              </th>
+            {['Started', 'Time', 'Landed on', 'From', 'Layout', 'Got in touch', 'Opened'].map((h) => (
+              <th key={h} className="text-left text-xs text-warm/40 pb-3 pr-6 font-normal">{h}</th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {sessions.map((s, i) => (
-            <tr
-              key={s.session_id}
-              className={`border-b border-warm/5 ${i % 2 === 0 ? '' : 'bg-surface/40'}`}
-            >
-              <td className="py-3 pr-6 text-warm/40 font-mono text-xs">
-                {s.session_id.slice(0, 8)}…
-              </td>
-              <td className="py-3 pr-6 text-warm/60">{formatDate(s.first_seen)}</td>
-              <td className="py-3 pr-6 text-warm/60">{formatDuration(s.first_seen, s.last_seen)}</td>
-              <td className="py-3 pr-6 text-warm/60">{s.event_count}</td>
-              <td className="py-3 text-warm/50 text-xs max-w-[200px] truncate">
-                {formatPages(s.pages_visited)}
-              </td>
-            </tr>
-          ))}
+          {sessions.map((s) => {
+            const opened = s.opened.map(itemLabel).join(', ')
+            return (
+              <tr key={s.session_id} className="border-b border-warm/5">
+                <td className="py-3 pr-6 text-warm/70 whitespace-nowrap">{when(s.started_at)}</td>
+                <td className="py-3 pr-6 text-warm/70 tabular-nums">{duration(s.seconds)}</td>
+                <td className="py-3 pr-6 text-warm/70">{pathLabel(s.entry)}</td>
+                <td className="py-3 pr-6 text-warm/70">{sourceLabel(s.source)}</td>
+                <td className="py-3 pr-6 text-warm/70">{layoutLabel(s.layout)}</td>
+                <td className="py-3 pr-6">{s.checked_out ? <span className="text-cream font-semibold">Yes</span> : <span className="text-warm/30">No</span>}</td>
+                <td className="py-3 text-warm/60 text-xs max-w-[280px] truncate" title={opened}>{opened || 'Nothing'}</td>
+              </tr>
+            )
+          })}
         </tbody>
       </table>
     </div>

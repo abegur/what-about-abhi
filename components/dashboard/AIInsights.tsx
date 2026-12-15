@@ -1,7 +1,7 @@
 'use client'
 // components/dashboard/AIInsights.tsx — Cached AI insights with regenerate button
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import type { InsightCard } from '@/types/analytics'
 
 interface CachedInsights {
@@ -15,21 +15,16 @@ export default function AIInsights() {
   const [regenerating, setRegenerating] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const fetchInsights = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const res = await fetch('/api/insights')
-      const data = await res.json()
-      setState({ insights: data.insights, generated_at: data.generated_at ?? null })
-    } catch {
-      setError('Failed to load insights')
-    } finally {
-      setLoading(false)
-    }
+  // The cached cards, once; state changes only in the reply's callbacks
+  useEffect(() => {
+    let live = true
+    fetch('/api/insights')
+      .then((res) => res.json())
+      .then((data) => { if (live) setState({ insights: data.insights, generated_at: data.generated_at ?? null }) })
+      .catch(() => { if (live) setError('Failed to load insights') })
+      .finally(() => { if (live) setLoading(false) })
+    return () => { live = false }
   }, [])
-
-  useEffect(() => { fetchInsights() }, [fetchInsights])
 
   const regenerate = async () => {
     setRegenerating(true)

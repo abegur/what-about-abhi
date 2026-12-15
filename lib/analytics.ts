@@ -32,6 +32,17 @@ function getVisitorId(): string {
   try { return storedId(localStorage, 'ab_visitor_id') } catch { return '' }
 }
 
+// How far down the checkout this visit has got (the furthest step seen), for page_exit.
+let furthest: { index: number; step: string } | null = null
+
+export function noteStep(index: number, step: string): void {
+  if (!furthest || index > furthest.index) furthest = { index, step }
+}
+
+export function furthestStep(): string | null {
+  return furthest?.step ?? null
+}
+
 export function isTrackingPaused(): boolean {
   if (typeof window === 'undefined') return false
   try { return localStorage.getItem('ab_tracking_paused') === 'true' } catch { return false }
@@ -40,6 +51,18 @@ export function isTrackingPaused(): boolean {
 export function setTrackingPaused(paused: boolean): void {
   if (typeof window === 'undefined') return
   try { localStorage.setItem('ab_tracking_paused', String(paused)) } catch {}
+  window.dispatchEvent(new Event(PAUSE_EVENT))
+}
+
+// For useSyncExternalStore: the pause switch, kept in step across tabs (storage) and in this tab
+const PAUSE_EVENT = 'ab-tracking-paused'
+export function subscribeTrackingPaused(onChange: () => void): () => void {
+  window.addEventListener('storage', onChange)
+  window.addEventListener(PAUSE_EVENT, onChange)
+  return () => {
+    window.removeEventListener('storage', onChange)
+    window.removeEventListener(PAUSE_EVENT, onChange)
+  }
 }
 
 interface TrackOptions {

@@ -77,6 +77,7 @@ export interface SectionViewData {
   count: number
 }
 
+/** The old site's dashboard numbers. Read only by app/_legacy/ and lib/insightsHelpers.ts until Phase 6. */
 export interface AnalyticsData {
   page_views_by_day: PageViewsByDay[]
   page_views_by_path: PageViewsByPath[]
@@ -96,6 +97,48 @@ export interface InsightCard {
   body: string
   metric: string
   icon: string
+}
+
+// ── The private dashboard (/api/analytics), counted from the checkout's events ──
+// Built by lib/analyticsSummary.ts. People are counted (sessions), not clicks; shares are 0 to 1.
+// Item keys: "project:brewme", "card:aws", "addon:traveling", "about", "help", "track", "promo",
+// and in paths also "github:brewme" and "detail:early-warning/nightly-regression".
+
+export interface Segment {
+  key: string
+  sessions: number
+  checkouts: number
+  rate: number
+}
+
+export interface DashboardReport {
+  totals: { visitors: number; sessions: number; checkouts: number; conversion_rate: number; median_seconds: number | null }
+  /** Last 30 days (Pacific time), oldest first, days with no visits included. */
+  by_day: { day: string; visits: number; checkouts: number }[]
+  /** What checkouts open: share of checked-out sessions that opened it before checking out,
+   *  next to the share of other sessions that opened it at all. Taps only. */
+  drivers: { item: string; checked_out: number; others: number; checked_out_share: number; others_share: number }[]
+  /** Latest checkouts first: what was opened, in order, before Get in touch. */
+  checkout_paths: { session_id: string; at: string; seconds_to_checkout: number; from: string | null; source: string | null; path: string[] }[]
+  funnel: { step: string; sessions: number; share: number }[]
+  projects: { project: string; opened: number; github: number; click_through: number }[]
+  addons: { addon: string; people: number }[]
+  cards: { card: string; people: number }[]
+  details: { card: string; detail: string; people: number }[]
+  by_source: Segment[]
+  by_layout: Segment[]
+  easter_eggs: { found: number; tried: number; matched: number; finders_conversion: number; others_conversion: number }
+  /** Latest 50 sessions. */
+  sessions: {
+    session_id: string; started_at: string; seconds: number; entry: string | null; source: string | null
+    layout: string | null; checked_out: boolean; opened: string[]
+  }[]
+  /** Sessions dropped for lasting under 5 seconds. */
+  short_sessions: number
+  events_read: number
+  /** True when there were more events than the server reads in one go (see lib/analyticsReport.ts). */
+  capped: boolean
+  last_updated: string
 }
 
 // What /api/stats returns: the public numbers on the Track your order sheet.
