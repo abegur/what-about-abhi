@@ -129,10 +129,22 @@ From Abhi's look at the preview:
 - The promo code is a real easter egg now (Abhi's call): the Summary's Promo row stays hidden until someone types BREAKCHECKOUT, which answers "Applied. You broke checkout." The clue is the intro line, which Abhi reworded to "I BREAKCHECKOUT so you don’t have to.", with the code in a dashed code box (code font) that keeps the "I" on its line. A finder is a visit that typed the code: the dashboard compares them with everyone else, and its first tile reads "Opened the promo box". Prototype changed first, then the site.
 - Abhi ran `supabase/migrations/20261215120000_easter_eggs_found.sql` on 2026-12-15, so Track your order's "Easter eggs found" counts the same way. Checked the same day: it reports 1, the one visit that typed the code (the old rule would have said 2), and the public key is still refused.
 
+## Launch (2026-12-15)
+
+- **11:04 AM, live:** GitHub `main` fast-forwarded to `62cb690`; www.abhibegur.com serves the checkout. Abhi set a new `DASHBOARD_PASSWORD` in Vercel and `.env.local`, deleted `NEXT_PUBLIC_DASHBOARD_PASSWORD` and redeployed; dashboard login confirmed. The `?` button got an orange ring that pings on arrival (`62cb690`).
+- **12:13 PM, second release** (`main` to `4c03f86`, branch `checkout-motion`, from Abhi's backburner list and his look at two previews):
+  - Phone and laptop: section titles and Ship to are 20px bold white.
+  - Laptop only: the phone powers on once per visit (the ab. mark loads over a bar, warm light, a drawn tick, a serif "Welcome." with "Your checkout is ready.", then the screen slides up like an unlock); it is plugged in (a cable and a charging battery); the steps show progress (a line fills, passed steps get a tick; numbers are written in with `data-n` because a CSS counter let the tick shift them in some browsers).
+  - Laptop only: scrolling beside the phone moves it one section per swipe. Abhi found the first tuning too hard to move and slow to scroll back up; the retune ignores tiny nudges and the trackpad's glide, and counts a new swipe when the scrolling pauses, picks up again or turns around.
+  - Laptop only, to steer visitors to the phone (Abhi's picks): the section reached from beside the phone pings like the `?` (his idea); a small scroll hint; a peek down and back after the welcome; an iPhone-style scroll bar while it scrolls; the pointer over the phone lifts it and shows a scroll cursor. Each stops once the visitor scrolls or taps the phone. He passed on adding a line of words.
+  - Checks: tsc, eslint, Hallmark (0 FAIL), build; the click-through tests show the same three known differences; every live address checked at laptop and phone sizes with tracking blocked.
+- **About 12:20 PM, analytics cleared:** Abhi ran `truncate table page_events, ai_insights_cache restart identity;` without a backup (his call: the old data is not used anywhere). Before: 2,009 `page_events` rows back to 2026-03-26 (353 from the checkout) and 1 cached insight. After: both empty; the first new row arrived at 12:20:27 PM, so the site still records visits.
+- Local note: `~/Documents` syncs to iCloud, which made "name 2" copies inside `node_modules` and broke the local type check; `npm ci` cleared them. Vercel builds are unaffected.
+
 ## Open decisions
 
 1. ~~Fonts~~: decided, self-hosted Satoshi and Boska.
 2. ~~Top menu~~: decided, the dashboard and exercise tracker have none.
 3. ~~Track your order numbers~~: decided, show both "Most opened experience" and "Most opened project" (four rows).
-4. The Phase 6 deletion list, which now also includes `app/_legacy/`.
+4. ~~The Phase 6 deletion list~~: decided and done 2026-12-15 (see Phase 6).
 5. ~~Page titles~~: decided, `Experience | Abhi Begur` and so on.
