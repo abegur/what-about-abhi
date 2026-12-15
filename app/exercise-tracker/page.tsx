@@ -2,7 +2,7 @@
 // app/exercise-tracker/page.tsx — Half Marathon Training Dashboard
 // Public: anyone can view. Owner-only actions gated behind a PIN stored in sessionStorage.
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import dynamic from 'next/dynamic'
@@ -23,39 +23,50 @@ const MileageChart = dynamic(() => import('./components/MileageChart'), { ssr: f
 const AUTH_KEY = 'tracker_auth'
 const PIN = process.env.NEXT_PUBLIC_TRACKER_PIN ?? ''
 
+// sessionStorage has no change event within the same tab, so there is nothing to subscribe to:
+// handleUnlock updates React state alongside it.
+const subscribeToStoredUnlock = () => () => {}
+const readStoredUnlock = () => sessionStorage.getItem(AUTH_KEY) === 'true'
+// null on the server and during hydration, so the first render matches the server HTML
+const readServerUnlock = () => null
+
 export default function ExerciseTrackerPage() {
-  const [isUnlocked, setIsUnlocked] = useState<boolean | null>(null)
+  const storedUnlock = useSyncExternalStore(subscribeToStoredUnlock, readStoredUnlock, readServerUnlock)
+  const [unlockedNow, setUnlockedNow] = useState(false)
+  const isUnlocked = unlockedNow || storedUnlock
   const [showPin, setShowPin] = useState(false)
   const [data, setData] = useState<ExerciseTrackerData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  // Check sessionStorage after mount to avoid hydration mismatch
-  useEffect(() => {
-    setIsUnlocked(sessionStorage.getItem(AUTH_KEY) === 'true')
-  }, [])
+  // Fetches the plan and logs; state is set only in the reply's callbacks.
+  const loadData = useCallback(
+    () =>
+      fetch('/api/exercise-tracker/data')
+        .then(async (res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`)
+          setData(await res.json())
+        })
+        .catch((err) => setError(err instanceof Error ? err.message : 'Failed to load data'))
+        .finally(() => setLoading(false)),
+    []
+  )
 
-  const fetchData = useCallback(async () => {
+  // Reload after logging, editing or recalibrating: show the loading state again first.
+  const fetchData = useCallback(() => {
     setLoading(true)
     setError(null)
-    try {
-      const res = await fetch('/api/exercise-tracker/data')
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      setData(await res.json())
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load data')
-    } finally {
-      setLoading(false)
-    }
-  }, [])
+    return loadData()
+  }, [loadData])
 
+  // First load: loading already starts as true and error as null.
   useEffect(() => {
-    fetchData()
-  }, [fetchData])
+    loadData()
+  }, [loadData])
 
   const handleUnlock = () => {
     sessionStorage.setItem(AUTH_KEY, 'true')
-    setIsUnlocked(true)
+    setUnlockedNow(true)
     setShowPin(false)
   }
 
