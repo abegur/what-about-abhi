@@ -15,7 +15,7 @@ export default function EasterEggCounts({ eggs }: { eggs: DashboardReport['easte
   ]
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {tiles.map((t) => (
           <div key={t.label} className="bg-background border border-warm/5 rounded-xl p-4 flex flex-col gap-1">
             <p className="text-cream text-2xl font-semibold">{t.value}</p>

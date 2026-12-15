@@ -314,6 +314,6 @@ export const receipt = {
   title: "You’re all set.",
   lede: "Based in San Francisco, CA. Open to opportunities.",
   email: "abhibegur2@gmail.com",
-  linkedin: { label: "Abhi Begur", href: "https://www.linkedin.com/in/abhinav-begur-1a9197156/" },
+  linkedin: { label: "Abhi Begur", href: "https://www.linkedin.com/in/abhi-begur-1a9197156/" },
   city: "San Francisco, CA",
 };

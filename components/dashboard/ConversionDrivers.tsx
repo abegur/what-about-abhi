@@ -2,6 +2,7 @@
 // components/dashboard/ConversionDrivers.tsx
 // What checkouts open: for each item, the share of visitors who got in touch that opened it
 // before pressing Get in touch, next to the share of everyone else who opened it.
+// The list scrolls inside its box (same height as Latest visits) so the page stays short on a phone.
 
 import type { DashboardReport } from '@/types/analytics'
 import { ACCENT, CONTEXT, count, itemLabel, pct } from './labels'
@@ -19,6 +20,7 @@ export default function ConversionDrivers({ drivers, checkouts, sessions }: {
         { color: ACCENT, label: `Got in touch (${count(checkouts)}), opened before pressing it` },
         { color: CONTEXT, label: `Everyone else (${count(others)})` },
       ]} />
+      <div className="mt-1 -mr-3 pr-3 overflow-y-auto max-h-[30rem] [scrollbar-width:thin] [scrollbar-color:rgba(184,175,165,0.3)_transparent]">
       <ul className="divide-y divide-warm/5">
         {drivers.map((d) => {
           const name = itemLabel(d.item)
@@ -32,6 +34,7 @@ export default function ConversionDrivers({ drivers, checkouts, sessions }: {
           )
         })}
       </ul>
+      </div>
     </>
   )
 }
