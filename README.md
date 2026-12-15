@@ -70,8 +70,10 @@ app/
     types.ts                   # TypeScript interfaces + shared utilities
     components/                # All exercise tracker components
   api/
-    track/route.ts             # POST: write analytics events to Supabase
-    analytics/route.ts         # GET: aggregate events (protected)
+    track/route.ts             # POST: write analytics events to Supabase (allowlisted names only)
+    analytics/route.ts         # GET: aggregate events (dashboard session required)
+    dashboard-login/route.ts   # POST: sign in to /dashboard (httpOnly cookie); DELETE: sign out
+    stats/route.ts             # GET: public totals for the site (counted in Postgres)
     insights/route.ts          # GET/POST: AI-generated insights cache
     recalibrate/route.ts       # POST: AI recalibration via Claude
     exercise-tracker/
@@ -112,27 +114,35 @@ Browser
        └─ fire-and-forget POST → /api/track
             └─ supabaseAdmin.insert() → Supabase: page_events table
 
-/api/analytics (GET, password-protected)
-  └─ fetches + aggregates page_events
-  └─ consumed by /dashboard and /insights
+/api/dashboard-login (POST)
+  └─ checks DASHBOARD_PASSWORD on the server, sets an httpOnly session cookie
 
-/api/insights (GET/POST, password-protected)
+/api/analytics (GET, dashboard session required)
+  └─ fetches + aggregates page_events
+  └─ consumed by /dashboard
+
+/api/stats (GET, public, cached 5 minutes)
+  └─ public_stats() in Postgres: totals only, never raw events
+
+/api/insights (GET/POST, dashboard session required)
   └─ reads/writes ai_insights_cache table
   └─ POST calls Anthropic Claude API to generate insight cards
 ```
 
 ### Events Tracked
 
+> **Moving to the checkout redesign:** `/api/track` now saves only the events listed in `prototypes/checkout/TRACKING.md`. The old events marked *retired* below are no longer stored; the new ones are wired in as the checkout is ported.
+
 | Event | When |
 |-------|------|
 | `page_view` | On every page mount |
 | `page_exit` | When navigating away (includes time spent) |
-| `nav_click` | Every nav link and Contact button click |
-| `contact_open` | When the contact modal opens |
-| `scroll_depth` | At 25/50/75/100% scroll on the home page |
+| `nav_click` | *Retired.* Every nav link and Contact button click |
+| `contact_open` | *Retired.* When the contact modal opens |
+| `scroll_depth` | *Retired.* At 25/50/75/100% scroll on the home page |
 | `section_view` | When hero/currently/about sections enter viewport |
-| `easter_egg` | When a hidden easter egg is triggered |
-| `what_is_this_visit` | When /what-is-this is loaded |
+| `easter_egg` | *Retired.* When a hidden easter egg is triggered |
+| `what_is_this_visit` | *Retired.* When /what-is-this is loaded |
 
 ### Database Schema
 
@@ -160,7 +170,7 @@ CREATE TABLE page_events (
 
 ### Accessing the Dashboard
 
-Navigate to `/dashboard` and enter the password from `DASHBOARD_PASSWORD` in your environment.
+Navigate to `/dashboard` and enter the password from `DASHBOARD_PASSWORD` in your environment. The password is checked on the server only; signing in sets an httpOnly cookie that lasts a week. Changing `DASHBOARD_PASSWORD` signs every session out. Never add a `NEXT_PUBLIC_` copy of it.
 
 ### Pausing Tracking
 

@@ -4,16 +4,12 @@
 import { useState, useEffect, useCallback } from 'react'
 import type { InsightCard } from '@/types/analytics'
 
-interface Props {
-  password: string
-}
-
 interface CachedInsights {
   insights: InsightCard[] | null
   generated_at: string | null
 }
 
-export default function AIInsights({ password }: Props) {
+export default function AIInsights() {
   const [state, setState] = useState<CachedInsights>({ insights: null, generated_at: null })
   const [loading, setLoading] = useState(true)
   const [regenerating, setRegenerating] = useState(false)
@@ -23,9 +19,7 @@ export default function AIInsights({ password }: Props) {
     setLoading(true)
     setError(null)
     try {
-      const res = await fetch('/api/insights', {
-        headers: { 'x-dashboard-password': password },
-      })
+      const res = await fetch('/api/insights')
       const data = await res.json()
       setState({ insights: data.insights, generated_at: data.generated_at ?? null })
     } catch {
@@ -33,7 +27,7 @@ export default function AIInsights({ password }: Props) {
     } finally {
       setLoading(false)
     }
-  }, [password])
+  }, [])
 
   useEffect(() => { fetchInsights() }, [fetchInsights])
 
@@ -41,10 +35,7 @@ export default function AIInsights({ password }: Props) {
     setRegenerating(true)
     setError(null)
     try {
-      const res = await fetch('/api/insights', {
-        method: 'POST',
-        headers: { 'x-dashboard-password': password },
-      })
+      const res = await fetch('/api/insights', { method: 'POST' })
       const data = await res.json()
       if (data.error) throw new Error(data.error)
       setState({ insights: data.insights, generated_at: data.generated_at })

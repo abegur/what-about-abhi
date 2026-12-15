@@ -75,16 +75,18 @@ A personal portfolio website built to demonstrate product thinking and engineeri
 
 All events are fire-and-forget (never block UX). Tracked via a custom `track()` function in `lib/analytics.ts` that POSTs to `/api/track`, which inserts into Supabase.
 
+> **Moving to the checkout redesign:** `/api/track` now saves only the events listed in `prototypes/checkout/TRACKING.md`. The old events marked *retired* below are no longer stored; the new ones are wired in as the checkout is ported.
+
 | Event | Trigger |
 |-------|---------|
 | `page_view` | Every page mount |
 | `page_exit` | Navigating away (includes seconds spent on page) |
-| `nav_click` | Any nav link or Contact button click |
-| `contact_open` | Contact modal opens |
-| `scroll_depth` | At 25%, 50%, 75%, and 100% scroll on the home page |
+| `nav_click` | *Retired.* Any nav link or Contact button click |
+| `contact_open` | *Retired.* Contact modal opens |
+| `scroll_depth` | *Retired.* At 25%, 50%, 75%, and 100% scroll on the home page |
 | `section_view` | Hero, Currently, and About sections enter the viewport |
-| `easter_egg` | Any hidden easter egg is triggered |
-| `what_is_this_visit` | The /what-is-this page is loaded |
+| `easter_egg` | *Retired.* Any hidden easter egg is triggered |
+| `what_is_this_visit` | *Retired.* The /what-is-this page is loaded |
 
 ### Session Filtering
 - Sessions under 5 seconds are excluded from all dashboard metrics to filter out bots and accidental hits
@@ -96,7 +98,7 @@ All events are fire-and-forget (never block UX). Tracked via a custom `track()` 
 
 ### Private Dashboard (`/dashboard`)
 
-Password-protected. Client-side password wall backed by `sessionStorage`; API calls also require the password in a request header.
+Password-protected. The password is checked only on the server (`/api/dashboard-login`), which sets an httpOnly session cookie for a week; `/api/analytics` and `/api/insights` require that cookie. A Sign out button clears it.
 
 Features:
 - **KPI cards:** total page views, unique sessions, top page, avg time on site, total easter eggs found, egg discovery rate

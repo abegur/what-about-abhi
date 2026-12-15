@@ -1,12 +1,32 @@
 // types/analytics.ts — Shared TypeScript types for the analytics system
 
-export type EventName =
-  | 'page_view'
-  | 'page_exit'
+// The events the checkout site sends (prototypes/checkout/TRACKING.md).
+// /api/track accepts these names and nothing else.
+export const EVENT_NAMES = [
+  'page_view',
+  'page_exit',
+  'section_view',
+  'project_open',
+  'project_github_click',
+  'about_open',
+  'addon_open',
+  'help_open',
+  'experience_open',
+  'experience_detail_open',
+  'track_order_open',
+  'promo_open',
+  'promo_try',
+  'checkout', // the conversion: Get in touch was pressed
+  'contact_click',
+] as const
+
+export type EventName = (typeof EVENT_NAMES)[number]
+
+// Still sent by the old pages until the checkout port deletes them (Phase 6). /api/track drops them.
+export type LegacyEventName =
   | 'nav_click'
   | 'contact_open'
   | 'scroll_depth'
-  | 'section_view'
   | 'easter_egg'
   | 'what_is_this_visit'
 
@@ -76,4 +96,13 @@ export interface InsightCard {
   body: string
   metric: string
   icon: string
+}
+
+// What /api/stats returns: the public numbers on the Track your order sheet.
+export interface PublicStats {
+  visitors_this_month: number
+  most_opened_experience: { id: string; people: number } | null
+  most_opened_project: { id: string; people: number } | null
+  easter_eggs_found: number
+  updated_at: string
 }

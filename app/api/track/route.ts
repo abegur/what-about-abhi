@@ -1,42 +1,41 @@
 // app/api/track/route.ts
-// Receives analytics events from the client and writes them to Supabase.
-// Always returns 200 — errors are logged server-side but never surface to the client.
+// Receives analytics events from the browser and writes them to Supabase.
+// Open to anyone, so it only accepts the event names in types/analytics.ts and small payloads.
+// Always answers 200: errors are logged on the server and never reach the visitor.
 
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
+import { EVENT_NAMES } from '@/types/analytics'
+
+const ALLOWED = new Set<string>(EVENT_NAMES)
+const MAX_METADATA_BYTES = 2048
+const NO_STORE = { 'Cache-Control': 'no-store' }
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
 
 export async function POST(req: NextRequest) {
+  const body = await req.json().catch(() => null)
+  if (!isPlainObject(body)) return NextResponse.json({ ok: false }, { headers: NO_STORE })
+
   try {
-    const body = await req.json()
-    const { event_name, page_path, session_id, metadata } = body
+    const { event_name, page_path, session_id } = body
+    const metadata = body?.metadata ?? {}
 
-    // Basic shape validation
-    if (
-      typeof event_name !== 'string' || !event_name ||
-      typeof page_path !== 'string' || !page_path.startsWith('/') ||
-      typeof session_id !== 'string' || !session_id
-    ) {
-      return NextResponse.json({ ok: false }, {
-        status: 200,
-        headers: { 'Cache-Control': 'no-store' },
-      })
-    }
+    const valid =
+      typeof event_name === 'string' && ALLOWED.has(event_name) &&
+      typeof page_path === 'string' && page_path.startsWith('/') && page_path.length <= 200 &&
+      typeof session_id === 'string' && session_id.length > 0 && session_id.length <= 100 &&
+      isPlainObject(metadata) && JSON.stringify(metadata).length <= MAX_METADATA_BYTES
 
-    const { error } = await supabaseAdmin.from('page_events').insert({
-      event_name,
-      page_path,
-      session_id,
-      metadata: metadata ?? {},
-    })
+    if (!valid) return NextResponse.json({ ok: false }, { headers: NO_STORE })
 
-    if (error) {
-      console.error('[analytics/track] Supabase insert error:', error.message)
-    }
+    const { error } = await supabaseAdmin.from('page_events').insert({ event_name, page_path, session_id, metadata })
+    if (error) console.error('[analytics/track] Supabase insert error:', error.message)
   } catch (err) {
     console.error('[analytics/track] Unexpected error:', err)
   }
 
-  return NextResponse.json({ ok: true }, {
-    headers: { 'Cache-Control': 'no-store' },
-  })
+  return NextResponse.json({ ok: true }, { headers: NO_STORE })
 }

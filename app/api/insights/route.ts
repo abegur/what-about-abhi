@@ -1,18 +1,20 @@
 // app/api/insights/route.ts
 // GET: return cached AI insights from Supabase
 // POST: generate new insights via Claude API, cache, and return
-// Protected by x-dashboard-password header.
+// Requires the dashboard session cookie (see lib/dashboardAuth.ts).
 
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { supabaseAdmin } from '@/lib/supabase'
+import { isDashboardRequest } from '@/lib/dashboardAuth'
+import { buildAnalyticsReport } from '@/lib/analyticsReport'
 
 function unauthorized() {
   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 }
 
 function checkAuth(req: NextRequest) {
-  return req.headers.get('x-dashboard-password') === process.env.DASHBOARD_PASSWORD
+  return isDashboardRequest(req)
 }
 
 export async function GET(req: NextRequest) {
@@ -45,10 +47,7 @@ export async function POST(req: NextRequest) {
 
   try {
     // Fetch analytics data
-    const analyticsRes = await fetch(new URL('/api/analytics', req.url), {
-      headers: { 'x-dashboard-password': process.env.DASHBOARD_PASSWORD! },
-    })
-    const analyticsData = await analyticsRes.json()
+    const analyticsData = await buildAnalyticsReport()
 
     // Build summary for the prompt
     const summary = {

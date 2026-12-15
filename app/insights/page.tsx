@@ -7,8 +7,6 @@ import PageWrapper from '@/components/PageWrapper'
 import { generateInsights } from '@/lib/insightsHelpers'
 import type { AnalyticsData, InsightCard } from '@/types/analytics'
 
-const PASSWORD = process.env.NEXT_PUBLIC_DASHBOARD_PASSWORD ?? ''
-
 // ── Skeleton loaders ──────────────────────────────────────────────────────────
 function KPISkeleton() {
   return (
@@ -100,10 +98,10 @@ export default function InsightsPage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('/api/analytics', {
-      headers: { 'x-dashboard-password': PASSWORD },
-    })
-      .then((r) => r.json())
+    // Interim until the checkout port replaces this page (Phase 4): the full numbers now need the
+    // dashboard session, so visitors see the empty state and Abhi, when signed in, sees the data.
+    fetch('/api/analytics')
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d: AnalyticsData) => {
         setData(d)
         setInsights(generateInsights(d))
