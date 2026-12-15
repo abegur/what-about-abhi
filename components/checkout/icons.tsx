@@ -5,7 +5,7 @@ import type { ShelfProject } from "@/lib/data";
 
 export function TickIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   );
@@ -13,7 +13,7 @@ export function TickIcon() {
 
 export function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   );
@@ -35,7 +35,7 @@ export function TileArt({ art }: { art: ShelfProject["art"] }) {
       return <>ab.</>;
     case "cup":
       return (
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M6.5 5h11l-1.4 15H7.9z" />
           <path d="M7 10h10" />
           <path d="M17.3 8.5h1.6a1.6 1.6 0 0 1 1.6 1.6v3.3a1.6 1.6 0 0 1-1.6 1.6h-2" />
@@ -43,14 +43,14 @@ export function TileArt({ art }: { art: ShelfProject["art"] }) {
       );
     case "ball":
       return (
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="8.5" />
           <path d="M3.5 12h17M12 3.5v17M6.2 5.8c2.9 3.4 2.9 9 0 12.4M17.8 5.8c-2.9 3.4-2.9 9 0 12.4" />
         </svg>
       );
     case "chart":
       return (
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 17l4.5-5.5 3.5 3 7.5-8.5" />
           <path d="M4 20.5h16" />
         </svg>

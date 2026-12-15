@@ -1,3 +1,8 @@
+/* Hallmark · shape: Device Stage (the site lives in one phone) · genre: atmospheric · theme: Kiln (by request) · redesign: full · job: hire
+ * hero: Stage · nav: none, the checkout is the nav · footer: none · imagery: the product (a checkout drawn in CSS, Hairline figures inside it) · signature: your roles as cards in a wallet
+ * axes: dark/high-contrast-serif/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · dropped link.href, setMenuOpen, nav_click, contact_open, setContactOpen, handleMouse, currently-section · the old site's top menu, contact pop-up, name-hover easter egg and Currently box: Abhi chose no top menu, Get in touch and its receipt replace the pop-up, and the promo code is the one easter egg (Phase 6 list approved 2026-12-15) */
+/* Hallmark · dropped /experience, /projects, /hobbies, /insights, /what-is-this · the old menu's page links: each address still opens the checkout at its part, and the five steps beside the phone replace the menu */
 /* app/(site)/checkout.css
    The checkout's styles, ported word for word from the prototype (the design's source of truth):
    prototypes/kiln/tokens.css, prototypes/kiln/base.css, prototypes/checkout/checkout.css, in that order.
@@ -61,9 +66,7 @@ button, input, select, textarea { font: inherit; }
 [data-slot] > img { filter: sepia(0.5) saturate(0.88) contrast(1.08) brightness(0.94); }
 
 /* ── checkout (prototypes/checkout/checkout.css) ── */
-/* Hallmark · shape: Device Stage (the site lives in one phone) · genre: atmospheric · theme: Kiln (by request) · redesign: full · job: hire
- * hero: Stage · nav: none, the checkout is the nav · footer: none · imagery: the product (a checkout drawn in CSS, Hairline figures inside it) · signature: your roles as cards in a wallet
- * axes: dark/high-contrast-serif/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* (the Hallmark stamp for this file is line 1) */
 
 :root {
   /* one sans for the whole site; Boska stays for the name and the "ab" mark */
@@ -367,7 +370,7 @@ details[open]:not(.is-closing) > summary .plus::after { transform: rotate(0deg);
 .note { display: flex; justify-content: center; align-items: center; gap: var(--space-xs); margin: 0 0 var(--space-md); font-size: 12.5px; color: var(--color-muted); }
 /* Insights: two sentences from the live numbers, styled like a card row's sentence */
 .insight { margin: var(--space-2xs) 0 0; padding: var(--space-xs) var(--space-sm); border-radius: 12px; background: var(--color-paper-2); font-size: 13.5px; color: var(--color-ink-2); }
-.note--start { justify-content: flex-start; margin-bottom: var(--space-2xs); padding-left: 4px; } /* 4px: the live dot's ring stays inside the column */
+.note--start { justify-content: flex-start; margin-bottom: var(--space-2xs); padding-left: var(--space-2xs); } /* the live dot's ring stays inside the column */
 
 /* ── The receipt: paying means getting in touch ──────────── */
 .receipt { position: absolute; z-index: 4; inset: 0; display: grid; align-content: start; gap: var(--space-lg); padding: var(--space-3xl) var(--space-lg) var(--space-xl); background: var(--color-paper-2); transition: transform var(--dur-long) var(--ease-out); }

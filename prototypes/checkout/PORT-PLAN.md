@@ -114,6 +114,13 @@ Found while checking: earlier local screenshot runs had leaked 20 lone `page_exi
 
 `npm run lint`, `npm run build`, Hallmark lint against the dev server, the prototype's click-through tests ported to localhost at laptop and phone sizes, README and FEATURES updated. With Abhi's go-ahead: push the branch for a Vercel preview link. Merging to main makes it live. Launch day: back up and clear the old analytics tables.
 
+Checks run 2026-12-15, every server pointed at a dead database address (`SUPABASE_URL=http://127.0.0.1:9`) so nothing could reach `page_events`; the row count was 94 before and after.
+
+- `npm run build`: passes. `npm run lint`: 3 errors and 2 warnings, all in `app/exercise-tracker/` (older code the port never touched); everything the port wrote is clean.
+- Hallmark (`sloplint.mjs app/(site) components/checkout --genre atmospheric --render`, then `--kept` against the old site's `.hallmark/before.json`): 0 FAIL, down from 32 on the old site. Fixed on the way: the stamp is line 1 of `checkout.css` again, `.note--start` uses `--space-2xs`, the five icon SVGs carry `aria-hidden` themselves (their wrappers already did). The removals Abhi approved (top menu and its links, contact pop-up, old easter eggs, Currently) are recorded as `dropped` lines under the stamp. Every old Experience heading and figure is still on the site, inside the wallet cards' sheets, which the checker does not open.
+- Hallmark notes left as they are, all part of the approved prototype or checker blind spots: 39b (the `?` button already has a 44px tap area through `.help::after`; the project tiles are picture cards, not buttons), 44c and 79 (the intro column beside the phone ends above the fold), 81 (the wallet cards' faces are colour by design), 77 (one stage, not a strip of sections), 58 (it counts text inside closed dropdowns; a visitor sees 81 words on the first laptop screen).
+- Click-through tests, prototype against the site: laptop 21 checks and phone 19 checks behave the same; extra checks (hover lift, drag to close, phone swipe, reduced motion, landing from every old address) 15 the same. The only differences: the site's panel ids are the tracking ids (`pane-early-warning` where the prototype says `pane-ews`), `--s` reads `.8` for `0.8`, and two landings sit 1px apart. No page errors on the site.
+
 ## Open decisions
 
 1. ~~Fonts~~: decided, self-hosted Satoshi and Boska.
