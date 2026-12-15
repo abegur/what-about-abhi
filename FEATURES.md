@@ -31,7 +31,7 @@ The site is a phone running a checkout, built from `components/checkout/` with i
 - **Add-ons:** hobbies, each a dropdown thread
 - **Pay with:** roles as wallet cards; hover lifts a card, a fine pointer tilts it, phones swipe them; a card flies into the sheet when opened
 - **Summary:** promo code easter egg (fun facts), and Get in touch, which shows a receipt with email, LinkedIn and city
-- **Track your order:** live totals from `/api/stats` (visitors this month, most opened experience and project, easter eggs found)
+- **Track your order:** live totals from `/api/stats` (visitors this month, most opened experience and project, easter eggs found) and two Insights lines (see Public Numbers)
 - **What is this?:** the story behind the site, in a sheet
 - **Motion:** respects reduced motion; sheets close with Done, Escape, the scrim or a swipe down
 
@@ -90,25 +90,30 @@ The site is a phone running a checkout, built from `components/checkout/` with i
 
 ## Analytics System
 
+The full plan is `prototypes/checkout/TRACKING.md`.
+
 ### Event Tracking
 
-All events are fire-and-forget (never block UX). Tracked via a custom `track()` function in `lib/analytics.ts` that POSTs to `/api/track`, which inserts into Supabase.
-
-> **Moving to the checkout redesign:** `/api/track` now saves only the events listed in `prototypes/checkout/TRACKING.md`. The old events marked *retired* below are no longer stored; the new ones are wired in as the checkout is ported.
+All events are fire-and-forget (never block the visit). Each tracked element in the checkout carries a `data-track` tag; one shared listener (`components/checkout/behavior/track.ts`) sends it through `track()` in `lib/analytics.ts` to `/api/track`, which saves only the allowed names into Supabase. Every event carries `metadata.v = 2` and a random visitor id kept in the browser, so a return visit links to the first (no personal data).
 
 | Event | Trigger |
 |-------|---------|
-| `page_view` | Every page mount |
-| `page_exit` | Navigating away (includes seconds spent on page) |
-| `nav_click` | *Retired.* Any nav link or Contact button click |
-| `contact_open` | *Retired.* Contact modal opens |
-| `scroll_depth` | *Retired.* At 25%, 50%, 75%, and 100% scroll on the home page |
-| `section_view` | Hero, Currently, and About sections enter the viewport |
-| `easter_egg` | *Retired.* Any hidden easter egg is triggered |
-| `what_is_this_visit` | *Retired.* The /what-is-this page is loaded |
+| `page_view` | The page loads, with where the visit came from (LinkedIn, GitHub, Google, direct, other), the address it landed on, and phone or laptop layout |
+| `page_exit` | The tab is hidden or closed, with seconds on the site and the furthest step reached |
+| `section_view` | A checkout step first comes into view |
+| `project_open`, `project_github_click` | A project sheet opens; its GitHub link is clicked |
+| `experience_open`, `experience_detail_open` | A wallet card opens; a row inside it opens |
+| `about_open`, `addon_open`, `help_open`, `track_order_open` | The About dropdown, an add-on, What is this?, Track your order |
+| `promo_open`, `promo_try` | The promo code box opens; a code is tried (only whether it matched is kept, never the text) |
+| **`checkout`** | Get in touch is pressed: the one conversion |
+| `contact_click` | Email or LinkedIn is clicked on the receipt |
 
-### Session Filtering
-- Sessions under 5 seconds are excluded from all dashboard metrics to filter out bots and accidental hits
+Dropdowns count only when they open. A sheet opened by an old address (`/insights`, `/what-is-this`) is marked as such and not counted as a tap.
+
+### Counting
+- People, not clicks: one visit opening a card three times counts once
+- Visits under 5 seconds are left out of every number, to filter out bots and accidental hits
+- "What checkouts open" counts only what a visit opened before pressing Get in touch
 
 ### Never Tracked
 - `/dashboard` and `/exercise-tracker` are private: their layouts load no analytics code, and `/api/track` refuses any event from those paths
@@ -120,38 +125,34 @@ All events are fire-and-forget (never block UX). Tracked via a custom `track()` 
 
 ### Private Dashboard (`/dashboard`)
 
-Password-protected. The password is checked only on the server (`/api/dashboard-login`), which sets an httpOnly session cookie for a week; `/api/analytics` and `/api/insights` require that cookie. A Sign out button clears it.
+Password-protected. The password is checked only on the server (`/api/dashboard-login`), which sets an httpOnly session cookie for a week; `/api/analytics` requires that cookie. A Sign out button clears it. The numbers are counted from every checkout event, read a page at a time, so totals are not capped at 1,000 rows.
 
 Features:
-- **KPI cards:** total page views, unique sessions, top page, avg time on site, total easter eggs found, egg discovery rate
-- **Page views chart:** line chart of daily views over the last 30 days
-- **Views by page chart:** horizontal bar chart ranked by page
-- **Scroll depth chart:** bar chart showing how far visitors scroll on the home page
-- **Easter egg stat cards:** individual discovery counts per egg
-- **Nav click heatmap:** ranked list of which nav links get clicked most
-- **Recent sessions table:** last 50 sessions with timestamps, pages visited, and event count
-- **AI Insights panel:** Anthropic Claude-generated narrative insight cards, cached in Supabase, with a Regenerate button
+- **Top row:** visitors, checkouts, conversion rate, median time on site
+- **Visits and checkouts:** daily line chart for the last 30 days (Pacific time)
+- **How far visits get:** share of visits that saw each checkout step
+- **What checkouts open:** for each card, project and add-on, the share of visitors who opened it before getting in touch, next to everyone else
+- **Each checkout's path:** what was opened, in order, and the time to Get in touch (scrolls inside its box)
+- **What people open:** projects with GitHub click-through, experience cards, add-ons, and the rows read inside cards
+- **Conversion by source and layout**
+- **Easter egg:** how many found the promo code box, tried a code, and typed BREAKCHECKOUT, and whether finders get in touch more often
+- **Latest visits:** the last 50, with time, landing address, source, layout, whether they got in touch, and what they opened (scrolls inside its box)
 
-### Public Insights (`/insights`)
+### Public Numbers (Track your order)
 
-> Old page, parked since Phase 4: `/insights` now opens the checkout's Track your order sheet. Phase 5 brings its insight lines across.
+Visible to all visitors in the Track your order sheet (`/insights` opens it). Served by `/api/stats` from `public_stats()` in Postgres: totals only, cached for five minutes.
 
-Visible to all visitors. No login required.
-
-- KPI summary row: visitors this month, most popular page, total easter eggs found
-- Up to 5 narrative insight cards generated from live analytics data
-- Privacy note: no personal information is collected
-- Last updated timestamp
+- Visitors this month, most opened experience, most opened project, easter eggs found
+- Two Insights lines: "Before getting in touch, people most often open {name}." (after 3 checkouts) and "{percent}% of visits make it down to Get in touch." (after 20 visits)
+- Until there is enough data, a line keeps its loading bar under "Still counting. Check back soon."
 
 ---
 
 ## Easter Eggs
 
-| Type | Trigger | Difficulty |
-|------|---------|------------|
-| `hover_name_trick` | Hover over the name in the hero for 3 seconds | Medium |
-| `hidden_dot` | Click the hidden dot in the bottom-right corner | Hard |
-| `bottom_message` | Scroll all the way to the footer | Easy |
+The checkout has one: the promo code box in Summary. Typing BREAKCHECKOUT answers "Already applied."; any other code gets a fun fact instead.
+
+The old site's eggs (a 3-second name hover, a hidden bottom-right dot, a footer message) are parked with it and removed in Phase 6.
 
 ---
 
@@ -285,5 +286,5 @@ All three tables have RLS enabled with public SELECT policies (anyone can read).
 | Framer Motion | All animations and scroll-triggered effects |
 | Supabase | Analytics database (`page_events` table) |
 | Recharts | Charts in the private analytics dashboard |
-| Claude AI | AI collaborator for design, code, and AI insights |
+| Claude AI | AI collaborator for design and code; the exercise tracker's recalibration coach |
 | Vercel | Deployment and edge hosting |

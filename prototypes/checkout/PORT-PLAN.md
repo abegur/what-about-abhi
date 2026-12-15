@@ -79,7 +79,7 @@ Every old address renders the checkout and keeps its own title for search result
 - Unmatched addresses get Next's plain default 404 page (unstyled), because there is no single top-level layout to draw it in; true since Phase 2 split the layouts. A styled one would need `app/global-not-found.tsx` (experimental in this Next) and copy Abhi approves.
 - Checked on the production build at 1440x860 and 390x844: each address lands as in the table with no console errors, `/Travel` and `/travel?x=1` redirect too, `/preview` and unknown addresses return 404, the dashboard and tracker still load, and moving between addresses inside the app tears the checkout down and sets it up again cleanly.
 
-## Phase 5: wire the analytics into the checkout (in progress, not committed)
+## Phase 5: wire the analytics into the checkout (done)
 
 Status on 2026-12-15:
 - Done: `data-track` tags and `components/checkout/behavior/track.ts` (one shared listener, dropdowns send on open, section_view observer, via tap/link); `hooks/usePageView.ts` (page_view with source/entry/layout once per load, page_exit beacon with seconds and furthest_step). Every event checked in a browser with requests intercepted (nothing written).
@@ -88,7 +88,7 @@ Status on 2026-12-15:
 - Fixed in the run: the visits chart's draw-in animation stalled with real data, leaving the lines unseen; it is now drawn without animation.
 - Still failing until the migration runs: `/api/stats` (`public_stats()` is missing), so the Track your order figures stay as skeletons.
 - Done: the two Insights lines in the Track your order sheet, worded by Abhi on 2026-12-15: "Before getting in touch, people most often open {name}." and "{percent}% of visits make it down to Get in touch." Counted in `public_stats()` (`contact_driver`: the card or project most checkouts opened first, from 3 checkouts; `contact_reach`: share of visits of 5 seconds or more that reached Get in touch, from 20 visits). Until then a line keeps its loading bar under "Still counting. Check back soon." The function was run against a throwaway local Postgres 14 with made-up events (the right card wins, link-opened sheets and short visits are left out, a non-numeric `seconds` cannot break it, both lines stay empty below the thresholds, the anon role is refused).
-- Left: README, FEATURES and TRACKING.md.
+- Done: README (structure, analytics architecture, events, setup) and FEATURES (Analytics System rewritten from TRACKING.md, Public Numbers, Easter Eggs) updated.
 
 
 - `data-track` tags on tiles, cards, add-ons, About, ?, Track your order, GitHub links, the promo box, Get in touch and the receipt links; one shared click listener sends them.

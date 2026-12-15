@@ -1,6 +1,6 @@
 # Analytics tracking plan for the checkout site
 
-Approved by Abhi on 2026-12-15. Built into the real site during the port; FEATURES.md's Analytics System section is rewritten from this once it ships.
+Approved by Abhi on 2026-12-15. Built into the real site in Phase 5 of the port; FEATURES.md's Analytics System section is written from this.
 
 ## The one conversion
 
@@ -33,7 +33,7 @@ Ids: projects `what-about-abhi`, `brewme`, `nba-forecast`, `otree-visual-markets
 ## Counting rules
 
 - Count people (sessions), not clicks: one visitor opening a card three times is one.
-- `via: link` marks a sheet opened by an old address (`/projects`, `/what-is-this`, `/insights`, `/experience`, `/hobbies`), so automatic opens are not counted as taps.
+- `via: link` marks a sheet opened by an old address (`/insights`, `/what-is-this`; the other old addresses only scroll), so automatic opens are not counted as taps.
 - For "what checkouts open", only items opened before the `checkout` event in that visit count.
 - Keep the existing filter that drops sessions shorter than 5 seconds, and the pause switch (`ab_tracking_paused`) that keeps Abhi's own visits out.
 

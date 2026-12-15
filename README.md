@@ -38,7 +38,7 @@ The site is one page: a phone running a checkout (`components/checkout/`). The o
 | [Framer Motion](https://www.framer.com/motion/) | Animations and scroll-triggered effects |
 | [Supabase](https://supabase.com) | Analytics database (page_events table) |
 | [Recharts](https://recharts.org) | Charts in the private analytics dashboard |
-| [Claude AI](https://www.anthropic.com) | AI collaborator for design, code, and AI insights |
+| [Claude AI](https://www.anthropic.com) | AI collaborator for design and code |
 | [Vercel](https://vercel.com) | Deployment and edge hosting |
 | [Anthropic Claude](https://www.anthropic.com) | AI recalibration coach for the exercise tracker |
 
@@ -86,10 +86,10 @@ app/
     components/                # All exercise tracker components
   api/
     track/route.ts             # POST: write analytics events to Supabase (allowlisted names only)
-    analytics/route.ts         # GET: aggregate events (dashboard session required)
+    analytics/route.ts         # GET: the dashboard report (dashboard session required)
     dashboard-login/route.ts   # POST: sign in to /dashboard (httpOnly cookie); DELETE: sign out
-    stats/route.ts             # GET: public totals for the site (counted in Postgres)
-    insights/route.ts          # GET/POST: AI-generated insights cache
+    stats/route.ts             # GET: public totals and the two Insights lines (counted in Postgres)
+    insights/route.ts          # Unused since the dashboard dropped AI insights; deleted in Phase 6
     recalibrate/route.ts       # POST: AI recalibration via Claude
     exercise-tracker/
       data/route.ts            # GET: training plan + workout logs
@@ -97,19 +97,23 @@ app/
       plan-update/route.ts     # PATCH: apply AI adjustments to training plan
 components/
   checkout/             # The checkout redesign: server-rendered markup, LiveStats, behavior/ (ported prototype script)
+    behavior/track.ts   #   One shared listener that sends every data-track event
   home/                 # Hero, Currently widget
   experience/           # Timeline
   projects/             # Project cards
-  dashboard/            # KPI cards, charts, session table
+  dashboard/            # The dashboard's parts: totals, charts, what checkouts open, paths, rankings, visits
   AnalyticsProvider.tsx # Mounts page view tracking in layout
 hooks/
-  usePageView.ts        # Fires page_view / page_exit events
-  useScrollDepth.ts     # Fires scroll_depth at 25/50/75/100%
+  usePageView.ts        # Fires page_view (source, entry, layout) and page_exit (seconds, furthest step)
+  useScrollDepth.ts     # Old site only; deleted in Phase 6
 lib/
   data.ts               # All site content lives here
-  analytics.ts          # track() — fire-and-forget event client
+  analytics.ts          # track(): fire-and-forget event client (session, visitor id, pause switch)
+  analyticsReport.ts    # Reads every checkout event from Supabase, a page at a time
+  analyticsSummary.ts   # Counts them into the dashboard report (pure, so it can be tested)
+  slug.ts               # Ids for the rows inside a card ("Nightly regression" -> nightly-regression)
   supabase.ts           # Supabase client instances
-  insightsHelpers.ts    # Generates InsightCard[] from AnalyticsData
+  insightsHelpers.ts    # The two Insights sentences in Track your order (and the old site's cards until Phase 6)
 types/
   analytics.ts          # Shared TypeScript interfaces
 scripts/
@@ -125,40 +129,42 @@ The site has a custom analytics pipeline that captures real visitor behavior wit
 ### Architecture
 
 ```
-Browser
-  └─ lib/analytics.ts: track(event_name, page_path, metadata)
-       └─ fire-and-forget POST → /api/track
-            └─ supabaseAdmin.insert() → Supabase: page_events table
+Browser (the checkout)
+  └─ elements tagged data-track="event" (+ data-track-* details)
+       └─ components/checkout/behavior/track.ts: one shared listener
+            └─ lib/analytics.ts: track(), fire-and-forget POST (beacon on exit) → /api/track
+                 └─ supabaseAdmin.insert() → Supabase: page_events table
 
 /api/dashboard-login (POST)
   └─ checks DASHBOARD_PASSWORD on the server, sets an httpOnly session cookie
 
 /api/analytics (GET, dashboard session required)
-  └─ fetches + aggregates page_events
-  └─ consumed by /dashboard
+  └─ lib/analyticsReport.ts reads every checkout event (metadata.v = 2), a page at a time
+  └─ lib/analyticsSummary.ts counts them; consumed by /dashboard
 
 /api/stats (GET, public, cached 5 minutes)
-  └─ public_stats() in Postgres: totals only, never raw events
-
-/api/insights (GET/POST, dashboard session required)
-  └─ reads/writes ai_insights_cache table
-  └─ POST calls Anthropic Claude API to generate insight cards
+  └─ public_stats() in Postgres: totals and the two Insights lines, never raw events
 ```
+
+The full plan (events, counting rules, dashboard) is `prototypes/checkout/TRACKING.md`.
 
 ### Events Tracked
 
-> **Moving to the checkout redesign:** `/api/track` now saves only the events listed in `prototypes/checkout/TRACKING.md`. The old events marked *retired* below are no longer stored; the new ones are wired in as the checkout is ported.
+Every event carries `metadata.v = 2` (the checkout site) and a random `visitor_id` kept in the browser (no personal data). `/api/track` saves only these names.
 
 | Event | When |
 |-------|------|
-| `page_view` | On every page mount |
-| `page_exit` | When navigating away (includes time spent) |
-| `nav_click` | *Retired.* Every nav link and Contact button click |
-| `contact_open` | *Retired.* When the contact modal opens |
-| `scroll_depth` | *Retired.* At 25/50/75/100% scroll on the home page |
-| `section_view` | When hero/currently/about sections enter viewport |
-| `easter_egg` | *Retired.* When a hidden easter egg is triggered |
-| `what_is_this_visit` | *Retired.* When /what-is-this is loaded |
+| `page_view` | The page loads: `source` (linkedin, github, google, direct, other), `entry`, `layout` (frame or mobile) |
+| `page_exit` | The tab is hidden or closed: `seconds`, `furthest_step` |
+| `section_view` | A checkout step first comes into view: `step` |
+| `project_open` / `project_github_click` | A project sheet opens / its GitHub link is clicked |
+| `experience_open` / `experience_detail_open` | A wallet card opens / a row inside it opens |
+| `about_open`, `addon_open`, `help_open`, `track_order_open` | The About dropdown, an add-on, What is this?, Track your order |
+| `promo_open` / `promo_try` | The promo code box opens / a code is tried (`matched`; the typed text is never stored) |
+| **`checkout`** | Get in touch is pressed: the one conversion (`from`: summary or paybar) |
+| `contact_click` | Email or LinkedIn on the receipt: `channel` |
+
+Sheets opened by an old address (`/insights`, `/what-is-this`) carry `via: link` and are not counted as taps.
 
 ### Database Schema
 
@@ -174,6 +180,8 @@ CREATE TABLE page_events (
 -- Indexes on: created_at, event_name, session_id
 ```
 
+`supabase/migrations/20261215000000_analytics_v2.sql` adds row-level security (server-only access), an index for the checkout's events, and `public_stats()`. Run it once in the Supabase SQL editor; it is safe to run again.
+
 ### Setup
 
 1. Copy `.env.example` to `.env.local` and fill in all values
@@ -183,10 +191,11 @@ CREATE TABLE page_events (
    npx ts-node --project tsconfig.node.json scripts/setup-supabase.ts
    ```
 4. Paste the printed SQL into the [Supabase SQL editor](https://supabase.com/dashboard/project/_/sql)
+5. Then run `supabase/migrations/20261215000000_analytics_v2.sql` there too (the Track your order numbers need it)
 
 ### Accessing the Dashboard
 
-Navigate to `/dashboard` and enter the password from `DASHBOARD_PASSWORD` in your environment. The password is checked on the server only; signing in sets an httpOnly cookie that lasts a week. Changing `DASHBOARD_PASSWORD` signs every session out. Never add a `NEXT_PUBLIC_` copy of it.
+Navigate to `/dashboard` and enter the password from `DASHBOARD_PASSWORD` in your environment. It shows visitors, checkouts and conversion, how far visits get, what checkouts open and each checkout's path, what people open, conversion by source and layout, the promo code easter egg, and the latest visits. The password is checked on the server only; signing in sets an httpOnly cookie that lasts a week. Changing `DASHBOARD_PASSWORD` signs every session out. Never add a `NEXT_PUBLIC_` copy of it.
 
 ### Pausing Tracking
 
@@ -217,7 +226,7 @@ The `/exercise-tracker` page is a self-contained half marathon training dashboar
    ```
    NEXT_PUBLIC_TRACKER_PIN=yourpin
    ```
-   `ANTHROPIC_API_KEY` is already required for the AI insights feature and is reused here.
+   Add `ANTHROPIC_API_KEY` too: the recalibration coach uses it.
 
 ### Owner Access
 
