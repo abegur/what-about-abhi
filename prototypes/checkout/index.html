@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0b09">
+<title>Abhi Begur</title>
+<meta name="description" content="Personal portfolio of a software engineer & creative thinker.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=boska@500&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./checkout.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="container top">
+  <a class="wordmark" href="./index.html" aria-label="Abhi Begur, home">ab.</a>
+</header>
+
+<main class="container stage">
+
+  <section id="hero-section" class="intro">
+    <h1>Hello, I’m Abhi Begur.</h1>
+    <p class="lead">Software engineer in test &amp; creative thinker. I break checkout so you don’t have to. Here’s mine.</p>
+    <ol class="steps" aria-label="Checkout steps">
+      <li><a href="#s-order" data-goto="s-order"><span>Your order</span></a></li>
+      <li><a href="#s-addons" data-goto="s-addons"><span>Add-ons</span></a></li>
+      <li><a href="#s-pay" data-goto="s-pay"><span>Pay with</span></a></li>
+      <li><a href="#s-total" data-goto="s-total"><span>Get in touch</span></a></li>
+      <li><a href="#s-track" data-goto="s-track"><span>Track order</span></a></li>
+    </ol>
+  </section>
+
+  <div class="phone-slot">
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="island" aria-hidden="true"></div>
+      <div class="statusbar" aria-hidden="true">
+        <span>11:11</span>
+        <span class="statusbar__icons"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span>
+      </div>
+
+      <div class="viewport" id="viewport">
+        <div class="content" id="content">
+          <div class="co-head">
+            <h2>Checkout</h2>
+            <span class="merchant"><b aria-hidden="true">ab</b>abhi begur</span>
+            <button class="help" type="button" data-pane="help" aria-haspopup="dialog" aria-label="What is this?">?</button>
+          </div>
+
+          <section class="co-sec" id="s-order" aria-labelledby="h-order">
+            <h3 id="h-order">Your order</h3>
+            <div class="item">
+              <span class="item__img" aria-hidden="true">ab.</span>
+              <span><span class="item__name">Abhi Begur</span><br><span class="item__sub">Software Engineer II - Test</span></span>
+              <span class="item__price">Open to work</span>
+            </div>
+            <details class="about" id="about-section">
+              <summary>Engineer by trade, product-minded by nature.<span class="plus" aria-hidden="true"></span></summary>
+              <p>I’m currently a Software Engineer II - Test at Paze, focused on building quality into consumer-facing products. I’m a creative thinker who loves the intersection of technology and people, and I’m increasingly drawn to how AI can help us ship better, more intuitive solutions. Outside of work you’ll find me outdoors, at the gym, or sharing good experiences with friends and family.</p>
+            </details>
+            <div class="shipto"><span>Ship to</span><b>San Francisco, CA</b></div>
+
+            <h3 class="sub" id="h-add">Add to your order</h3>
+            <ul class="shelf" id="projects" aria-labelledby="h-add">
+              <li><button class="tile" type="button" data-pane="p-site" aria-haspopup="dialog">
+                <span class="tile__art card--ember" aria-hidden="true">ab.</span>
+                <span class="tile__name">what-about-abhi</span><span class="tile__year">2025</span>
+              </button></li>
+              <li><button class="tile" type="button" data-pane="p-brewme" aria-haspopup="dialog">
+                <span class="tile__art card--umber" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5h11l-1.4 15H7.9z"/><path d="M7 10h10"/><path d="M17.3 8.5h1.6a1.6 1.6 0 0 1 1.6 1.6v3.3a1.6 1.6 0 0 1-1.6 1.6h-2"/></svg></span>
+                <span class="tile__name">BrewMe</span><span class="tile__year">2023</span>
+              </button></li>
+              <li><button class="tile" type="button" data-pane="p-nba" aria-haspopup="dialog">
+                <span class="tile__art card--oxblood" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6.2 5.8c2.9 3.4 2.9 9 0 12.4M17.8 5.8c-2.9 3.4-2.9 9 0 12.4"/></svg></span>
+                <span class="tile__name">NBA Forecast Model</span><span class="tile__year">2021</span>
+              </button></li>
+              <li><button class="tile" type="button" data-pane="p-otree" aria-haspopup="dialog">
+                <span class="tile__art card--sand" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4.5-5.5 3.5 3 7.5-8.5"/><path d="M4 20.5h16"/></svg></span>
+                <span class="tile__name">OTree Visual Markets</span><span class="tile__year">2021</span>
+              </button></li>
+            </ul>
+          </section>
+
+          <section class="co-sec" id="s-addons" aria-labelledby="h-addons">
+            <h3 id="h-addons">Add-ons</h3>
+            <ul class="addons" id="hobbies">
+              <li><details class="addon"><summary><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="addon__name">Working Out &amp; Being Outdoors</span><span class="addon__inc">Included</span></summary><p>Whether it’s a gym session, a trail run, or just getting some fresh air, moving is a non-negotiable part of my day. Nothing clears the head quite like tired legs.</p></details></li>
+              <li><details class="addon"><summary><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="addon__name">Bay Area Sports</span><span class="addon__inc">Included</span></summary><p>A loyal (and occasionally heartbroken) fan of the San Francisco 49ers and Golden State Warriors. Go Niners. Go Warriors. We don’t talk about recent seasons.</p></details></li>
+              <li><details class="addon"><summary><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="addon__name">Friends &amp; Family</span><span class="addon__inc">Included</span></summary><p>I’m big on creating meaningful experiences with the people I care about. Good food, good conversation, good company. That’s the whole thing right there.</p></details></li>
+              <li><details class="addon"><summary><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="addon__name">Traveling</span><span class="addon__inc">Included</span></summary><p>Exploring new places and immersing myself in different cultures is something I genuinely love, and want to do a whole lot more of. Every trip teaches me something I didn’t expect.</p></details></li>
+            </ul>
+          </section>
+
+          <section class="co-sec" id="s-pay" aria-labelledby="h-pay">
+            <h3 id="h-pay">Pay with</h3>
+            <ul class="wallet" id="wallet">
+              <li style="--i: 0"><button class="card card--ember" type="button" data-pane="ews" data-name="Early Warning" data-read="Software Engineer II - Test, 2025 to now" aria-haspopup="dialog" aria-label="Early Warning Services, current role">
+                <span class="card__face"><span class="card__tilt">
+                  <span class="card__name">Early Warning</span><span class="card__tag">Current</span>
+                  <span class="card__chip" aria-hidden="true"></span>
+                  <span class="card__num" aria-hidden="true">•••• 2025</span>
+                  <svg class="card__wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M16 2.5a13 13 0 0 1 0 19"/></svg>
+                </span></span>
+              </button></li>
+              <li style="--i: 1"><button class="card card--smoke" type="button" data-pane="aws" data-name="AWS" data-read="Certified Cloud Practitioner, June 2026" aria-haspopup="dialog" aria-label="AWS Certified Cloud Practitioner">
+                <span class="card__face"><span class="card__tilt">
+                  <span class="card__name">AWS</span>
+                  <span class="card__chip" aria-hidden="true"></span>
+                  <span class="card__num" aria-hidden="true">•••• 2026</span>
+                </span></span>
+              </button></li>
+              <li style="--i: 2"><button class="card card--oxblood" type="button" data-pane="veeva" data-name="Veeva Systems" data-read="Software Engineer in Test, 2021 to 2025" aria-haspopup="dialog" aria-label="Veeva Systems, 2021 to 2025">
+                <span class="card__face"><span class="card__tilt">
+                  <span class="card__name">Veeva Systems</span>
+                  <span class="card__chip" aria-hidden="true"></span>
+                  <span class="card__num" aria-hidden="true">•••• 2021</span>
+                </span></span>
+              </button></li>
+              <li style="--i: 3"><button class="card card--umber" type="button" data-pane="leeps" data-name="LEEPS Lab" data-read="Programmer, 2020 to 2021" aria-haspopup="dialog" aria-label="LEEPS Lab, 2020 to 2021">
+                <span class="card__face"><span class="card__tilt">
+                  <span class="card__name">LEEPS Lab</span>
+                  <span class="card__chip" aria-hidden="true"></span>
+                  <span class="card__num" aria-hidden="true">•••• 2020</span>
+                </span></span>
+              </button></li>
+              <li style="--i: 4"><button class="card card--sand" type="button" data-pane="ucsc" data-name="UC Santa Cruz" data-read="Business Management Economics, 2017 to 2021" aria-haspopup="dialog" aria-label="UC Santa Cruz, 2017 to 2021">
+                <span class="card__face"><span class="card__tilt">
+                  <span class="card__name">UC Santa Cruz</span>
+                  <span class="card__chip" aria-hidden="true"></span>
+                  <span class="card__num" aria-hidden="true">•••• 2017</span>
+                </span></span>
+              </button></li>
+            </ul>
+            <p class="readout" id="readout"><b>Early Warning</b><span>Software Engineer II - Test, 2025 to now</span></p>
+          </section>
+
+          <section class="co-sec" id="s-total" aria-labelledby="h-total">
+            <div class="co-sec__head"><h3 id="h-total">Summary</h3><div class="lock hl" id="lock"></div></div>
+            <details class="promo">
+              <summary>Promo code<span class="plus" aria-hidden="true"></span></summary>
+              <form id="promo-form" autocomplete="off">
+                <input id="promo-input" name="code" aria-label="Promo code" placeholder="Enter code" maxlength="24" spellcheck="false">
+                <button class="btn btn--ghost btn--sm" type="submit">Apply</button>
+              </form>
+              <p class="promo__out" id="promo-out" aria-live="polite"></p>
+            </details>
+            <dl class="summary">
+              <div><dt>Nightly regression time</dt><dd>−50%</dd></div>
+              <div><dt>Shipping</dt><dd>Free</dd></div>
+              <div><dt>Tax</dt><dd>$0</dd></div>
+              <div><dt>Promo <span class="code">BREAKCHECKOUT</span></dt><dd>Applied</dd></div>
+              <div class="total"><dt>Total</dt><dd>Let’s talk</dd></div>
+            </dl>
+            <button class="btn btn--primary btn--block" type="button" id="pay" data-pay-btn>Get in touch</button>
+            <p class="fine">No card needed.</p>
+          </section>
+
+          <section class="co-sec" id="s-track" aria-label="Track your order">
+            <button class="trackrow" type="button" data-pane="insights" aria-haspopup="dialog">
+              <span class="live" aria-hidden="true"></span>
+              <span><b>Track your order</b><small>Live site stats</small></span>
+              <span class="chev" aria-hidden="true"></span>
+            </button>
+          </section>
+        </div>
+      </div>
+
+      <div class="paybar">
+        <div class="paybar__total"><span class="small muted">Total</span><b>Let’s talk</b></div>
+        <button class="btn btn--primary" type="button" data-pay-btn>Get in touch</button>
+      </div>
+
+      <div class="scrim" id="scrim"></div>
+
+      <dialog class="sheet" id="sheet" aria-labelledby="pane-ews">
+        <div class="sheet__bar"><span class="grabber" aria-hidden="true"></span><button class="done" type="button" data-close>Done</button></div>
+        <div class="sheet__body" id="sheet-body">
+
+        <!-- roles -->
+        <section class="pane" data-pane="ews" hidden>
+          <div class="pane__head"><span class="mini card--ember" aria-hidden="true"></span><div><h3 id="pane-ews" tabindex="-1">Early Warning Services</h3><div class="pane__meta">Software Engineer II - Test, June 2025 to present, San Francisco</div></div></div>
+          <div class="pane__fig hl"></div>
+          <p class="pane__lede">Working on Paze Checkout, Early Warning’s digital checkout product.</p>
+          <h4>Activity</h4>
+          <ul class="activity">
+            <li><details class="txn"><summary><span class="txn__what">Nightly regression</span><span class="txn__amt">−50%</span><span class="plus" aria-hidden="true"></span></summary><p>Cut nightly regression runtime ~50% (3+ hours to 1.5) by making the Java/Selenium UI suite thread-safe and parallel on BrowserStack.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Nightly failure rate</span><span class="txn__amt txn__amt--word">~50% to ~10%</span><span class="plus" aria-hidden="true"></span></summary><p>Dropped the nightly failure rate from ~50% to ~10% with retry logic for card provisioning and tokenization timeouts.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Engineers using my AI agents</span><span class="txn__amt">~30</span><span class="plus" aria-hidden="true"></span></summary><p>Built a Claude Code subagent that sorts nightly runs into real regressions vs. flaky tests with log and screenshot evidence, and co-built a QE loop agent that fixes and automates tests. The full ~30-person team now uses both.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Playwright vs. Selenium</span><span class="txn__amt">~3×</span><span class="plus" aria-hidden="true"></span></summary><p>Led a Playwright for Java proof of concept that was approved for new feature automation after a 44-run comparison showed checkout running ~3x faster than our Selenium suite on desktop.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Checkout tests automated</span><span class="txn__amt">90%+</span><span class="plus" aria-hidden="true"></span></summary><p>Automate 90%+ of authored Paze Checkout test cases across desktop and mobile web UI and REST APIs, running as GitLab CI/CD quality gates on every feature branch.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Manual release checks</span><span class="txn__amt">−80%</span><span class="plus" aria-hidden="true"></span></summary><p>Partner with the PM on roughly 15 Optimizely A/B tests for checkout conversion, and built a tiered QA process and evidence harness that cut manual release validation ~80%.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Partner integration</span><span class="txn__amt txn__amt--word">Lead</span><span class="plus" aria-hidden="true"></span></summary><p>Lead the external partner integration for Paze Checkout and own its quality, building JavaScript mocks of the merchant and Paze SDK callbacks and sharing sample code that Product used to write the feature docs.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Product mentorship</span><span class="txn__amt txn__amt--word">Side role</span><span class="plus" aria-hidden="true"></span></summary><p>Meet biweekly with Paze’s Head of Product on strategy and how roadmap features move from idea to build. Spotted a widening UX gap between Paze Checkout and Paze Wallet and pitched a unified experience to product and design. It was approved and is now in development.</p></details></li>
+          </ul>
+        </section>
+
+        <section class="pane" data-pane="aws" hidden>
+          <div class="pane__head"><span class="mini card--smoke" aria-hidden="true"></span><div><h3 id="pane-aws" tabindex="-1">AWS Certified Cloud Practitioner</h3><div class="pane__meta">Certification, June 2026</div></div></div>
+          <div class="pane__fig hl"></div>
+        </section>
+
+        <section class="pane" data-pane="veeva" hidden>
+          <div class="pane__head"><span class="mini card--oxblood" aria-hidden="true"></span><div><h3 id="pane-veeva" tabindex="-1">Veeva Systems</h3><div class="pane__meta">Software Engineer in Test, 2021 to 2025, remote</div></div></div>
+          <div class="pane__fig hl"></div>
+          <p class="pane__lede">Tested Veeva Vault in the clinical domain.</p>
+          <h4>Activity</h4>
+          <ul class="activity">
+            <li><details class="txn"><summary><span class="txn__what">Test cases maintained</span><span class="txn__amt">600+</span><span class="plus" aria-hidden="true"></span></summary><p>Maintained Java/Selenium frameworks covering 600+ functional, regression, and integration test cases in TestRail.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">API testing</span><span class="txn__amt">−70%</span><span class="plus" aria-hidden="true"></span></summary><p>Automated Vault public and internal API validation in Java and Postman, cutting manual API testing effort 70%.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Vault releases scoped</span><span class="txn__amt">10+</span><span class="plus" aria-hidden="true"></span></summary><p>Managed test scope and prioritization for 10+ Vault releases, balancing coverage against delivery dates with PMs and eng leads.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Department tooling</span><span class="txn__amt txn__amt--word">Python</span><span class="plus" aria-hidden="true"></span></summary><p>Wrote Python scripts for test data setup and environment configuration used by the whole department, and automated the internal audit process through the TestRail and Jira APIs.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Incident triage</span><span class="txn__amt txn__amt--word">Kibana</span><span class="plus" aria-hidden="true"></span></summary><p>Triaged production integration incidents with Kibana log analysis and built dashboards tracking defect trends.</p></details></li>
+          </ul>
+        </section>
+
+        <section class="pane" data-pane="leeps" hidden>
+          <div class="pane__head"><span class="mini card--umber" aria-hidden="true"></span><div><h3 id="pane-leeps" tabindex="-1">LEEPS Lab</h3><div class="pane__meta">Programmer, 2020 to 2021, Santa Cruz</div></div></div>
+          <div class="pane__fig hl"></div>
+          <p class="pane__lede">Built software for multiplayer economics research experiments.</p>
+          <h4>Activity</h4>
+          <ul class="activity">
+            <li><details class="txn"><summary><span class="txn__what">Live market visuals</span><span class="txn__amt txn__amt--word">JavaScript</span><span class="plus" aria-hidden="true"></span></summary><p>Built real-time market visualizations in JavaScript on the oTree platform, with live price feeds and heatmaps.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Double auction modules</span><span class="txn__amt txn__amt--word">Python</span><span class="plus" aria-hidden="true"></span></summary><p>Implemented Python/oTree double auction modules that let researchers configure market parameters without code changes.</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">Setup guides</span><span class="txn__amt txn__amt--word">Docs</span><span class="plus" aria-hidden="true"></span></summary><p>Wrote setup guides so non-technical research staff could run and monitor experiments on their own.</p></details></li>
+          </ul>
+        </section>
+
+        <section class="pane" data-pane="ucsc" hidden>
+          <div class="pane__head"><span class="mini card--sand" aria-hidden="true"></span><div><h3 id="pane-ucsc" tabindex="-1">University of California, Santa Cruz</h3><div class="pane__meta">2017 to 2021</div></div></div>
+          <div class="pane__fig hl"></div>
+          <p class="pane__lede">Bachelors in Business Management Economics, Minor in Computer Science.</p>
+          <h4>Activity</h4>
+          <ul class="activity">
+            <li><details class="txn"><summary><span class="txn__what">Dean’s Honor Award</span><span class="txn__amt txn__amt--word">Award</span><span class="plus" aria-hidden="true"></span></summary><p>Recipient of the Dean’s Honor Award (2017 to 2021).</p></details></li>
+            <li><details class="txn"><summary><span class="txn__what">TA Grader</span><span class="txn__amt txn__amt--word">2021</span><span class="plus" aria-hidden="true"></span></summary><p>Graded assignments and exams for The Economics of Electronic Commerce alongside the professor and two PhD TAs.</p></details></li>
+          </ul>
+        </section>
+
+        <!-- projects -->
+        <section class="pane" data-pane="p-site" hidden>
+          <div class="pane__head"><span class="mini mini--square card--ember" aria-hidden="true">ab.</span><div><h3 id="pane-p-site" tabindex="-1">what-about-abhi</h3><div class="pane__meta">2025, Live</div></div></div>
+          <div class="pane__fig hl"></div>
+          <p class="pane__lede">A personal portfolio built with AI: part learning experiment, part product showcase.</p>
+          <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Framer Motion</li><li>Claude AI</li><li>Vercel</li></ul>
+          <div class="pane__actions">
+            <a class="btn btn--ghost btn--block" href="https://github.com/abegur/what-about-abhi">View on GitHub</a>
+            <button class="btn btn--ghost btn--block" type="button" data-pane="help">The story behind it</button>
+          </div>
+        </section>
+
+        <section class="pane" data-pane="p-brewme" hidden>
+          <div class="pane__head"><span class="mini mini--square card--umber" aria-hidden="true"></span><div><h3 id="pane-p-brewme" tabindex="-1">BrewMe</h3><div class="pane__meta">2023, Open Source</div></div></div>
+          <div class="pane__fig hl"></div>
+          <p class="pane__lede">A Yelp-style discovery platform for craft beer enthusiasts to explore and rate nearby breweries.</p>
+          <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Node.js</li></ul>
+          <div class="pane__actions"><a class="btn btn--ghost btn--block" href="https://github.com/abegur/BrewMe">View on GitHub</a></div>
+        </section>
+
+        <section class="pane" data-pane="p-nba" hidden>
+          <div class="pane__head"><span class="mini mini--square card--oxblood" aria-hidden="true"></span><div><h3 id="pane-p-nba" tabindex="-1">NBA Forecast Model</h3><div class="pane__meta">2021, Open Source</div></div></div>
+          <div class="pane__fig hl"></div>
+          <p class="pane__lede">A data-mining pipeline and logistic regression model for predicting NBA game outcomes.</p>
+          <ul class="chips"><li>Python</li><li>NBA API</li><li>Logistic Regression</li><li>Data Mining</li><li>Machine Learning</li><li>SQL</li></ul>
+        </section>
+
+        <section class="pane" data-pane="p-otree" hidden>
+          <div class="pane__head"><span class="mini mini--square card--sand" aria-hidden="true"></span><div><h3 id="pane-p-otree" tabindex="-1">OTree Visual Markets</h3><div class="pane__meta">2021, Open Source</div></div></div>
+          <div class="pane__fig hl"></div>
+          <p class="pane__lede">An open-source research tool simulating continuous double auction markets with real-time visualizations.</p>
+          <ul class="chips"><li>JavaScript</li><li>Python</li><li>oTree</li><li>Data Visualization</li></ul>
+          <div class="pane__actions"><a class="btn btn--ghost btn--block" href="https://github.com/Leeps-Lab/otree_visual_markets">View on GitHub</a></div>
+        </section>
+
+        <!-- insights: order tracking -->
+        <section class="pane" data-pane="insights" hidden>
+          <div class="pane__head"><span class="mini mini--square" aria-hidden="true"><span class="live"></span></span><div><h3 id="pane-insights" tabindex="-1">Track your order</h3><div class="pane__meta">Live site stats</div></div></div>
+          <div class="pane__fig hl"></div>
+          <p class="note"><span class="live" aria-hidden="true"></span>Live data loads here on the real site</p>
+          <ol class="tracker">
+            <li><span>Visitors this month</span><i class="skel" style="--w: 84px"></i></li>
+            <li><span>Most popular page</span><i class="skel" style="--w: 132px"></i></li>
+            <li><span>Easter eggs found</span><i class="skel" style="--w: 48px"></i></li>
+          </ol>
+          <h4>Insights</h4>
+          <i class="skel" style="--w: 100%"></i>
+          <i class="skel" style="--w: 72%"></i>
+        </section>
+
+        <!-- what is this? -->
+        <section class="pane" data-pane="help" hidden>
+          <div class="pane__head"><span class="mini mini--square" aria-hidden="true">?</span><div><h3 id="pane-help" tabindex="-1">What is this?</h3><div class="pane__meta">Okay, good question</div></div></div>
+          <div class="pane__fig hl"></div>
+          <p class="pane__lede">I want to work closer to the product. So I built one.</p>
+          <ul class="activity">
+            <li><details class="txn"><summary><span class="txn__what">The honest why</span><span></span><span class="plus" aria-hidden="true"></span></summary><p>After years building alongside product teams, something became clear: I think like a product person, even when my title said otherwise. I obsess over details and care about the user experience more than my job description ever required. So instead of just writing that on a resume, I built something to show it. This whole site is the project. Every design decision, every interaction, every line of code, and yes, the custom analytics tracking whether any of this actually works.</p></details></li>
+          </ul>
+          <h4>Built with</h4>
+          <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Framer Motion</li><li>Supabase</li><li>Claude AI</li><li>Vercel</li></ul>
+        </section>
+        </div>
+      </dialog>
+
+      <section class="receipt" id="receipt" aria-labelledby="receipt-title" aria-hidden="true">
+        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h3 id="receipt-title" tabindex="-1">You’re all set.</h3>
+        <p class="receipt__lede">Based in San Francisco, CA. Open to opportunities.</p>
+        <dl class="slip" id="contact">
+          <div><dt>Email</dt><dd><a class="link" href="mailto:abhibegur2@gmail.com">abhibegur2@gmail.com</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a class="link" href="https://www.linkedin.com/in/abhinav-begur-1a9197156/">Abhi Begur</a></dd></div>
+          <div><dt>City</dt><dd>San Francisco, CA</dd></div>
+        </dl>
+        <button class="btn btn--ghost btn--block" type="button" id="receipt-back">Back to checkout</button>
+      </section>
+
+      <div class="homebar" aria-hidden="true"></div>
+    </div>
+  </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const hairline = () => import("https://cdn.jsdelivr.net/npm/@lucasmarkes/hairline@0.5.1/+esm");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const framed = matchMedia("(min-width: 56.0625rem)");     // the phone frame is drawn
+  const carousel = matchMedia("(max-width: 56rem)");        // the wallet swipes sideways
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+
+  const stage = $(".stage"), viewport = $("#viewport");
+  const steps = $$(".steps a");
+  const wallet = $("#wallet"), readout = $("#readout");
+  const cards = $$(".card", wallet), items = cards.map((c) => c.closest("li"));
+  const lock = $("#lock"), sheet = $("#sheet"), scrim = $("#scrim"), sheetBody = $("#sheet-body"), receipt = $("#receipt");
+  const PHONE_W = 415, PHONE_H = 874; // 393 × 852 screen + 11 bezel each side
+  const EASE = "cubic-bezier(0.32, 0.72, 0, 1)"; // Hairline's clock for a discrete change
+  let queued = false, lockFig = null, pinned = -1;
+
+  // ── Fit: the whole phone always shows. It is drawn at real size and scaled as one piece to
+  // the window's height (and its column's width), whatever the browser's toolbar or zoom leaves.
+  function fit() {
+    if (!framed.matches) { root.style.removeProperty("--s"); return; }
+    const cs = getComputedStyle(stage), px = (v) => parseFloat(v) || 0;
+    const room = innerHeight - px(cs.paddingTop) - px(cs.paddingBottom);
+    const col = (stage.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight) - px(cs.columnGap)) / 2;
+    root.style.setProperty("--s", Math.max(0.4, Math.min(1, room / PHONE_H, col / PHONE_W)).toFixed(3));
+  }
+
+  // ── The phone scrolls on its own. The steps on the left follow it and jump it.
+  function inView(el, margin = 60) {
+    const r = el.getBoundingClientRect();
+    const v = framed.matches ? viewport.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+    return r.top < v.bottom - margin && r.bottom > v.top;
+  }
+  function update() {
+    queued = false;
+    if (framed.matches) {
+      const y = viewport.scrollTop;
+      let active = 0;
+      steps.forEach((a, i) => { if ($("#" + a.dataset.goto).offsetTop <= y + viewport.clientHeight * 0.3) active = i; });
+      if (y >= viewport.scrollHeight - viewport.clientHeight - 4) active = steps.length - 1;
+      if (pinned >= 0) active = pinned; // a step you clicked stays lit until you scroll the phone yourself
+      steps.forEach((a, i) => (i === active ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current")));
+    }
+    // threshold states, once each: the wallet deals its cards; the padlock is drawn
+    if (!wallet.classList.contains("is-dealt") && inView(wallet)) wallet.classList.add("is-dealt");
+    if (!lockFig && inView(lock, 0)) {
+      lockFig = true;
+      hairline().then((lib) => { lockFig = lib.padlock(lock, { intensity: 0.9, theme: "dark", label: "A padlock; reach for Get in touch and it swings open" }); });
+    }
+  }
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  viewport.addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", () => { fit(); onScroll(); });
+  framed.addEventListener("change", () => { fit(); update(); });
+
+  function goTo(el, smooth = true) {
+    const behavior = smooth && !reduce.matches ? "smooth" : "auto";
+    if (framed.matches) viewport.scrollTo({ top: Math.max(0, el.offsetTop - 8), behavior });
+    else el.scrollIntoView({ behavior, block: "start" });
+  }
+  steps.forEach((a, i) => a.addEventListener("click", (e) => {
+    e.preventDefault(); pinned = i; update(); goTo($("#" + a.dataset.goto));
+  }));
+  const unpin = () => { if (pinned >= 0) { pinned = -1; onScroll(); } };
+  for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) viewport.addEventListener(type, unpin, { passive: true });
+
+  // ── Dropdowns: every one in the checkout opens and closes on the same clock (Astryx: one component, one behaviour).
+  // The box eases to its new height while what is inside fades up into place.
+  function setOpen(d, open) {
+    const summary = d.querySelector(":scope > summary");
+    const kids = [...d.children].filter((c) => c !== summary);
+    const from = d.offsetHeight; // read before cancelling, so an interrupted move turns around where it is
+    d._h?.cancel(); kids.forEach((k) => k._f?.cancel());
+    const thread = d.querySelector(".thread");
+    if (open) { d.classList.remove("is-closing"); d.open = true; if (thread) play(thread); }
+    else { d.classList.add("is-closing"); thread?._finish?.(); }
+    const cs = getComputedStyle(d), px = (v) => parseFloat(v) || 0;
+    const to = open ? d.offsetHeight : summary.offsetHeight + px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);
+    d.style.overflow = "hidden";
+    const h = (d._h = d.animate({ height: [from + "px", to + "px"] }, { duration: open ? 480 : 320, easing: EASE }));
+    kids.forEach((k) => (k._f = open
+      ? k.animate({ opacity: [0, 1], transform: ["translateY(-8px)", "none"] }, { duration: 380, delay: 90, easing: EASE, fill: "backwards" })
+      : k.animate({ opacity: [1, 0] }, { duration: 160, easing: "ease-out", fill: "forwards" })));
+    h.onfinish = () => {
+      d.style.overflow = ""; d._h = null;
+      if (!open) { d.open = false; d.classList.remove("is-closing"); kids.forEach((k) => k._f?.cancel()); }
+    };
+  }
+  // ── Every dropdown that holds words answers as a message thread from Abhi: one bubble per sentence,
+  // typed out the first time it opens (tap to skip). Without JavaScript each stays a plain paragraph.
+  function threadify(p) {
+    const sentences = p.textContent.trim().replace(/([.!?])\s+(?=[A-Z“"(])/g, "$1\u0000").split("\u0000");
+    const wrap = document.createElement("div"), ol = document.createElement("ol"), who = document.createElement("span");
+    wrap.className = "thread-wrap"; ol.className = "thread"; who.className = "thread__who";
+    who.setAttribute("aria-hidden", "true"); who.textContent = "ab";
+    for (const s of sentences) { const li = document.createElement("li"); li.textContent = s; ol.append(li); }
+    wrap.append(ol, who); p.replaceWith(wrap);
+    return ol;
+  }
+  function play(ol) {
+    if (ol._played) return;
+    ol._played = true;
+    if (reduce.matches) return;
+    const lis = $$("li", ol), timers = [];
+    const finish = () => {
+      timers.forEach(clearTimeout); ol._finish = null;
+      lis.forEach((li) => { li.classList.remove("is-typing"); li.classList.add("is-shown"); });
+      ol.classList.remove("is-playing");
+    };
+    ol.classList.add("is-playing");
+    let t = 350;
+    lis.forEach((li) => {
+      timers.push(setTimeout(() => li.classList.add("is-typing"), t));
+      t += Math.min(800, 300 + li.textContent.length * 3.5);
+      timers.push(setTimeout(() => { li.classList.remove("is-typing"); li.classList.add("is-shown"); }, t));
+      t += 180;
+    });
+    timers.push(setTimeout(finish, t));
+    ol._finish = finish;
+    ol.addEventListener("click", finish, { once: true });
+  }
+  $$(".screen details").forEach((d) => {
+    const p = d.querySelector(":scope > p:not([class])"); // plain words only, never a styled line
+    const thread = p && !p.children.length && p.textContent.trim() ? threadify(p) : null;
+    if (thread) d.addEventListener("toggle", () => d.open && play(thread)); // opens that skip the click below
+    d.querySelector(":scope > summary").addEventListener("click", (e) => {
+      if (reduce.matches) return; // the plain toggle
+      e.preventDefault();
+      setOpen(d, !d.open || d.classList.contains("is-closing"));
+    });
+  });
+
+  // ── The wallet
+  // Hover lifts a card; its neighbours answer later the farther they are (Hairline rule 02).
+  let lit = -1;
+  function light(a, lifting = true) {
+    const key = a + (lifting ? "" : "f"); if (key === lit) return;
+    lit = key;
+    items.forEach((li, i) => {
+      const d = a < 0 ? 0 : Math.abs(i - a);
+      const lift = a < 0 || !lifting ? 0 : i === a ? (i === 0 ? 8 : 22) : i > a ? Math.max(0, 9 - (i - a) * 3) : 0;
+      li.style.setProperty("--lift", lift + "px");
+      li.style.setProperty("--delay", d * 45 + "ms");
+      li.classList.toggle("is-lit", i === a);
+    });
+    const c = cards[Math.max(0, a)];
+    const b = document.createElement("b"); b.textContent = c.dataset.name;
+    const s = document.createElement("span"); s.textContent = c.dataset.read;
+    readout.replaceChildren(b, s);
+  }
+  // The card under a fine pointer tilts toward it on a spring (rule 08: a continuous input gets a spring).
+  const tilt = { el: null, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0, last: 0 };
+  function aimTilt(card, e) {
+    if (card) {
+      const r = card.getBoundingClientRect(); // the button: the rest pose, so the hit area never moves (rule 01)
+      const face = card.querySelector(".card__tilt");
+      if (tilt.el && tilt.el !== face) { tilt.el.style.removeProperty("--rx"); tilt.el.style.removeProperty("--ry"); }
+      tilt.el = face;
+      tilt.tx = -((e.clientY - r.top) / r.height - 0.5) * 10;
+      tilt.ty = ((e.clientX - r.left) / r.width - 0.5) * 12;
+    } else { tilt.tx = 0; tilt.ty = 0; }
+    if (!tilt.raf) { tilt.last = performance.now(); tilt.raf = requestAnimationFrame(springStep); }
+  }
+  function springStep(t) {
+    const dt = Math.min(0.032, (t - tilt.last) / 1000); tilt.last = t;
+    const ax = -100 * (tilt.x - tilt.tx) - 18 * tilt.vx, ay = -100 * (tilt.y - tilt.ty) - 18 * tilt.vy;
+    tilt.vx += ax * dt; tilt.vy += ay * dt; tilt.x += tilt.vx * dt; tilt.y += tilt.vy * dt;
+    if (tilt.el) { tilt.el.style.setProperty("--rx", tilt.x.toFixed(2) + "deg"); tilt.el.style.setProperty("--ry", tilt.y.toFixed(2) + "deg"); }
+    const moving = Math.abs(tilt.x - tilt.tx) + Math.abs(tilt.y - tilt.ty) + Math.abs(tilt.vx) + Math.abs(tilt.vy) > 0.02;
+    tilt.raf = moving ? requestAnimationFrame(springStep) : 0;
+    if (!moving && !tilt.tx && !tilt.ty && tilt.el) { tilt.el.style.removeProperty("--rx"); tilt.el.style.removeProperty("--ry"); tilt.el = null; }
+  }
+  cards.forEach((card, i) => {
+    card.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch" && !carousel.matches) light(i); });
+    card.addEventListener("focus", () => { if (!carousel.matches) light(i, false); }); // keyboard: the card holds still under its ring; the read-out names it
+    card.addEventListener("pointermove", (e) => { if (finePointer.matches && !reduce.matches && !carousel.matches) aimTilt(card, e); });
+    card.addEventListener("pointerleave", () => { if (tilt.el) aimTilt(null); });
+  });
+  wallet.addEventListener("pointerleave", () => { if (!carousel.matches) light(-1); });
+  wallet.addEventListener("focusout", (e) => { if (!carousel.matches && !wallet.contains(e.relatedTarget)) light(-1); });
+  // On a phone the wallet swipes; the card that settles in view is the one the read-out names.
+  const io = new IntersectionObserver((es) => {
+    if (!carousel.matches) return;
+    for (const e of es) if (e.isIntersecting) light(items.indexOf(e.target));
+  }, { root: wallet, threshold: 0.6 });
+  items.forEach((li) => io.observe(li));
+  carousel.addEventListener("change", () => { lit = -2; light(carousel.matches ? 0 : -1); });
+  if (carousel.matches) light(0);
+
+  // ── The sheet: every detail opens here, one pane at a time, each with a Hairline figure that answers the pointer
+  const FIGS = {
+    ews: ["terminal", "A terminal holding a history of nightly test runs; the line under your pointer lifts"],
+    aws: ["hub", "A hub with tiles around it on dashed links; the tile under your pointer rises"],
+    veeva: ["format", "A file of crooked lines; run your pointer down it and every line above snaps square"],
+    leeps: ["keyboard", "A keyboard; the key under your pointer sinks and its neighbours follow"],
+    ucsc: ["loupe", "A loupe on a ruled sheet; drag it and the lines enlarge under the glass"],
+    "p-site": ["phone", "A phone in layers: glass, board, battery, shell; move across it to open the gaps"],
+    "p-brewme": ["riffle", "A tray of cards; hover or use the arrow keys to pull one"],
+    "p-nba": ["plot", "A bar chart of flat tabs; each lifts as your pointer brushes it"],
+    "p-otree": ["phosphor", "A dot matrix that plays a loop; paint it with your pointer"],
+    insights: ["dish", "A dish on a gimbal; it turns to follow your pointer"],
+    help: ["query", "A question mark on a plinth; it turns toward your pointer"],
+  };
+  const figs = {};
+  async function figure(id) {
+    const host = $(`.pane[data-pane="${id}"] .pane__fig`);
+    if (host && !figs[id]) { const lib = await hairline(); const [name, label] = FIGS[id]; figs[id] = lib[name](host, { intensity: 0.7, theme: "dark", label }); }
+    return host;
+  }
+  // Once, as a pane opens, a ghost hand crosses the figure so it is plain the drawing answers.
+  function tour(host) {
+    if (!host || reduce.matches || host.matches(":hover")) return;
+    let start = 0;
+    const step = (t) => {
+      if (!sheet.open || host.closest(".pane").hidden || host.matches(":hover")) return;
+      start ||= t + 450;
+      if (t < start) return requestAnimationFrame(step);
+      const p = Math.min(1, (t - start) / 1600), r = host.getBoundingClientRect();
+      host.dispatchEvent(new PointerEvent("pointermove", { pointerType: "mouse", clientX: r.left + r.width * (0.25 + 0.5 * p), clientY: r.top + r.height * (0.3 + 0.4 * p) }));
+      if (p < 1) requestAnimationFrame(step); else host.dispatchEvent(new PointerEvent("pointerleave", { pointerType: "mouse" }));
+    };
+    requestAnimationFrame(step);
+  }
+  const setLock = () => root.classList.toggle("is-locked", sheet.open || receipt.classList.contains("is-open"));
+  let opener = null;
+  // ── Selecting a card (or a project tile): it lifts out of its slot and flies into the sheet's header while the
+  // sheet rises, and the sheet's contents follow it in. Closing flies it home. The slot stays empty while the
+  // sheet is up, the way a card leaves a wallet. (Hairline 01: the hit area never moves, a stand-in travels.)
+  const artOf = (b) => (b?.matches?.(".card") ? $(".card__tilt", b) : b?.matches?.(".tile") ? $(".tile__art", b) : null);
+  const T = (x, y, s) => `translate(${x}px, ${y}px) scale(${s})`;
+  let flight = null;
+  function stageFor() { // where the stand-in lives, and how to turn a window rect into its coordinates
+    if (framed.matches) {
+      const screen = $("#screen"), sr = screen.getBoundingClientRect(), s = sr.width / screen.offsetWidth;
+      return { host: screen, fixed: false, map: (r) => ({ x: (r.left - sr.left) / s, y: (r.top - sr.top) / s, w: r.width / s, h: r.height / s }) };
+    }
+    return { host: document.body, fixed: true, map: (r) => ({ x: r.left, y: r.top, w: r.width, h: r.height }) };
+  }
+  function standIn(btn, art, st, box) {
+    const g = document.createElement("div");
+    g.className = "standin" + (st.fixed ? " standin--fixed" : "");
+    g.setAttribute("aria-hidden", "true");
+    for (const c of [...btn.classList, ...art.classList]) if (c.startsWith("card--")) g.classList.add(c);
+    const face = art.cloneNode(true);
+    face.removeAttribute("style");
+    g.append(face);
+    Object.assign(g.style, { width: box.w + "px", height: box.h + "px" });
+    st.host.append(g);
+    return g;
+  }
+  // the face's words and marks fade as it shrinks to the plain swatch in the header (and come back on the way home)
+  function fadeMarks(face, art, show, timing) {
+    const c = getComputedStyle(art).color, o = show ? [0, 0, 1] : [1, 1, 0];
+    face.animate({ color: show ? ["transparent", "transparent", c] : [c, c, "transparent"], offset: [0, show ? 0.3 : 0.45, 1] }, timing);
+    [...face.children].forEach((ch) => ch.animate({ opacity: o, offset: [0, show ? 0.3 : 0.45, 1] }, timing));
+  }
+  function flyIn(btn, id) {
+    const art = artOf(btn), mini = $(`.pane[data-pane="${id}"] .mini`, sheet);
+    if (!art || !mini || reduce.matches) return;
+    const st = stageFor();
+    const a = st.map(art.getBoundingClientRect());
+    sheet.style.transition = "none"; sheet.classList.add("is-open"); // read where the header lands once the sheet is up
+    const b = st.map(mini.getBoundingClientRect());
+    sheet.classList.remove("is-open"); void sheet.offsetHeight; sheet.style.transition = "";
+    const g = standIn(btn, art, st, a), face = g.firstElementChild, k = b.w / a.w, up = 1.04;
+    const r0 = parseFloat(getComputedStyle(art).borderTopLeftRadius), r1 = parseFloat(getComputedStyle(mini).borderTopLeftRadius) / k;
+    art.style.opacity = "0"; mini.style.opacity = "0";
+    const timing = { duration: 860, fill: "forwards" };
+    const PICK = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+    const anim = g.animate([
+      { transform: T(a.x, a.y, 1), easing: PICK },
+      { transform: T(a.x - (a.w * (up - 1)) / 2, a.y - (a.h * (up - 1)) / 2 - 14, up), offset: 0.18, easing: EASE }, // picked up
+      { transform: T(b.x, b.y, k) },
+    ], timing);
+    face.animate([{ borderRadius: r0 + "px", easing: PICK }, { borderRadius: r0 + "px", offset: 0.18, easing: EASE }, { borderRadius: r1 + "px" }], timing);
+    fadeMarks(face, art, false, timing);
+    flight = { btn, art, mini, id, ghost: g, anim };
+    anim.onfinish = () => { g.remove(); mini.style.opacity = ""; if (flight) { flight.ghost = flight.anim = null; } };
+  }
+  function flyHome() {
+    const f = flight;
+    flight = null;
+    if (!f) return;
+    f.anim?.cancel(); f.ghost?.remove(); f.mini.style.opacity = "";
+    const settle = () => { f.art.style.opacity = ""; };
+    const mr = f.mini.getBoundingClientRect(), br = sheetBody.getBoundingClientRect();
+    const showing = $(".pane:not([hidden])", sheet)?.dataset.pane === f.id && mr.bottom > br.top && mr.top < br.bottom;
+    if (reduce.matches || !showing) { // the header is out of sight: the card just fades back into its slot
+      settle();
+      if (!reduce.matches) f.art.animate({ opacity: [0, 1] }, { duration: 320, delay: 160, easing: "ease-out", fill: "backwards" });
+      return;
+    }
+    const st = stageFor(), a = st.map(mr), b = st.map(f.art.getBoundingClientRect());
+    const g = standIn(f.btn, f.art, st, b), face = g.firstElementChild, k = a.w / b.w;
+    const r0 = parseFloat(getComputedStyle(f.art).borderTopLeftRadius), r1 = parseFloat(getComputedStyle(f.mini).borderTopLeftRadius) / k;
+    f.mini.style.opacity = "0";
+    const timing = { duration: 600, easing: EASE, fill: "forwards" };
+    g.animate({ transform: [T(a.x, a.y, k), T(b.x, b.y, 1)] }, timing).onfinish = () => { settle(); g.remove(); f.mini.style.opacity = ""; };
+    face.animate({ borderRadius: [r1 + "px", r0 + "px"] }, timing);
+    fadeMarks(face, f.art, true, timing);
+  }
+  // what is in the sheet arrives just behind the card, one piece after another (Hairline 02: stagger by distance)
+  function reveal(id, first) {
+    if (reduce.matches) return;
+    const pane = $(`.pane[data-pane="${id}"]`, sheet);
+    const parts = [$(".pane__head > div", pane), ...[...pane.children].slice(1).flatMap((el) => (el.matches("ul, ol") ? [...el.children] : [el]))].filter(Boolean);
+    parts.forEach((el, i) => el.animate(
+      { opacity: [0, 1], transform: ["translateY(16px)", "none"] },
+      { duration: 600, delay: (first ? 180 : 40) + Math.min(i, 9) * 45, easing: EASE, fill: "backwards" },
+    ));
+  }
+
+  function openPane(id, from) {
+    const first = !sheet.open;
+    if (first) opener = from ?? null;
+    sheet.setAttribute("aria-labelledby", "pane-" + id);
+    $$(".pane", sheet).forEach((p) => (p.hidden = p.dataset.pane !== id));
+    $$("details[open]", sheet).forEach((d) => { d._h?.cancel(); d.style.overflow = ""; d.classList.remove("is-closing"); d.removeAttribute("open"); });
+    if (first) sheet.show();
+    sheetBody.scrollTop = 0; setLock();
+    if (first) { flyIn(from, id); requestAnimationFrame(() => { sheet.classList.add("is-open"); scrim.classList.add("is-on"); }); }
+    reveal(id, first);
+    $("#pane-" + id).focus({ preventScroll: true });
+    figure(id).then(tour);
+  }
+  function closeSheet() {
+    if (!sheet.open) return;
+    flyHome();
+    sheet.classList.remove("is-open"); scrim.classList.remove("is-on");
+    setTimeout(() => { if (!sheet.classList.contains("is-open")) { sheet.close(); setLock(); } }, reduce.matches ? 0 : 460);
+    opener?.focus({ preventScroll: true });
+  }
+  $$("button[data-pane]").forEach((b) => b.addEventListener("click", () => openPane(b.dataset.pane, b)));
+  $("[data-close]").addEventListener("click", closeSheet);
+  scrim.addEventListener("click", closeSheet);
+  // Swipe the sheet down to close it
+  const bar = $(".sheet__bar");
+  let drag = null;
+  bar.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    drag = { y0: e.clientY, t0: performance.now(), dy: 0 };
+    bar.setPointerCapture(e.pointerId); sheet.style.transition = "none";
+  });
+  bar.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    drag.dy = Math.max(0, e.clientY - drag.y0);
+    sheet.style.transform = `translateY(${drag.dy}px)`;
+    scrim.style.opacity = String(Math.max(0, 1 - drag.dy / 420));
+  });
+  const release = () => {
+    if (!drag) return;
+    const fast = drag.dy / Math.max(1, performance.now() - drag.t0) > 0.5;
+    // close first, while the sheet still sits where the finger left it, so the card flies home from there
+    if (drag.dy > 110 || (fast && drag.dy > 30)) closeSheet();
+    sheet.style.transition = ""; sheet.style.transform = ""; scrim.style.opacity = "";
+    drag = null;
+  };
+  bar.addEventListener("pointerup", release); bar.addEventListener("pointercancel", release);
+
+  // ── The promo code is the easter egg
+  const FACTS = [
+    "The first computer bug was an actual bug: a moth trapped in a relay at Harvard in 1947. 🐛",
+    "Honey never spoils. Archaeologists have found 3,000-year-old honey in Egyptian tombs. 🍯",
+    "A group of flamingos is called a flamboyance. 🦩",
+    "Octopuses have three hearts and blue blood. 🐙",
+    "Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid. 🏛️",
+    "The longest word you can type using only the top row of a keyboard is 'typewriter'. ⌨️",
+  ];
+  $("#promo-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const code = $("#promo-input").value.trim().toUpperCase();
+    if (!code) return;
+    $("#promo-out").textContent = code === "BREAKCHECKOUT" ? "Already applied." : "Invalid code. Fun fact instead: " + FACTS[Math.floor(Math.random() * FACTS.length)];
+  });
+
+  // ── Paying means getting in touch: the padlock opens as you reach for it, a beat of processing, the receipt
+  const pay = $("#pay");
+  const nearLock = (on) => {
+    if (!lockFig || lockFig === true) return;
+    if (!on) return lock.dispatchEvent(new PointerEvent("pointerleave", { pointerType: "mouse" }));
+    const r = lock.getBoundingClientRect();
+    lock.dispatchEvent(new PointerEvent("pointermove", { pointerType: "mouse", clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+  };
+  pay.addEventListener("pointerenter", () => nearLock(true)); pay.addEventListener("focus", () => nearLock(true));
+  pay.addEventListener("pointerleave", () => nearLock(false)); pay.addEventListener("blur", () => nearLock(false));
+  let payOpener = null;
+  function openReceipt(from) {
+    payOpener = from ?? null;
+    closeSheet();
+    receipt.setAttribute("aria-hidden", "false"); receipt.classList.add("is-open"); setLock();
+    $("#receipt-title").focus({ preventScroll: true });
+  }
+  function closeReceipt() {
+    receipt.classList.remove("is-open"); receipt.setAttribute("aria-hidden", "true"); setLock();
+    nearLock(false);
+    (payOpener ?? pay).focus({ preventScroll: true });
+  }
+  $$("[data-pay-btn]").forEach((btn) => btn.addEventListener("click", () => {
+    if (btn.getAttribute("aria-busy") === "true") return;
+    const label = btn.textContent;
+    btn.setAttribute("aria-busy", "true");
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Processing';
+    setTimeout(() => { btn.removeAttribute("aria-busy"); btn.textContent = label; openReceipt(btn); }, reduce.matches ? 300 : 900);
+  }));
+  $("#receipt-back").addEventListener("click", closeReceipt);
+  addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (sheet.open) closeSheet(); else if (receipt.classList.contains("is-open")) closeReceipt();
+  });
+
+  // ── The old pages keep their addresses: each one lands on its part of the checkout
+  const ROUTES = {
+    experience: () => { pinned = 2; goTo($("#s-pay"), false); },
+    projects: () => { pinned = 0; goTo($("#h-add"), false); },
+    hobbies: () => { pinned = 1; goTo($("#s-addons"), false); },
+    insights: () => openPane("insights"),
+    "what-is-this": () => openPane("help"),
+    contact: () => openReceipt(),
+  };
+  const route = () => ROUTES[location.hash.slice(1)]?.();
+  addEventListener("hashchange", route);
+
+  fit(); update(); route();
+})();
+</script>
+</body>
+</html>

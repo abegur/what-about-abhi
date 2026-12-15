@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience · Abhi Begur</title>
+<meta name="description" content="Personal portfolio of a software engineer & creative thinker.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="wordmark" href="./index.html" aria-label="Abhi Begur, home">ab.</a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./experience.html" aria-current="page">Experience</a></li>
+        <li><a href="http://localhost:3000/projects">Projects</a></li>
+        <li><a href="http://localhost:3000/hobbies">Hobbies</a></li>
+        <li><a href="http://localhost:3000/insights">Insights</a></li>
+        <li><a href="http://localhost:3000/what-is-this">What is this?</a></li>
+        <li><a class="btn btn--ghost" href="#contact">Contact</a></li>
+      </ul>
+      <details class="nav__menu">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./experience.html" aria-current="page">Experience</a></li>
+          <li><a href="http://localhost:3000/projects">Projects</a></li>
+          <li><a href="http://localhost:3000/hobbies">Hobbies</a></li>
+          <li><a href="http://localhost:3000/insights">Insights</a></li>
+          <li><a href="http://localhost:3000/what-is-this">What is this?</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container career">
+
+    <section class="career__intro" data-commit="rest">
+      <h1>Experience</h1>
+      <p class="lead">My educational background and the roles that have shaped how I think, build, and collaborate.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#current-role">Start with my current role</a>
+        <a class="btn btn--ghost" href="#contact">Get in touch</a>
+      </div>
+    </section>
+
+    <aside class="career__graph">
+      <figure class="career__pin">
+        <div class="hl-frame"><div class="hl" id="hl-branches"></div></div>
+        <figcaption class="hl-caption small muted"><span id="graph-read">Scroll, or move across the graph: each commit rises with its history.</span></figcaption>
+      </figure>
+    </aside>
+
+    <section id="current-role" class="career__chapter" data-commit="main · 8">
+      <h2>Early Warning Services</h2>
+      <p class="case-meta"><span class="tag-current">Current role</span><span>Software Engineer II - Test</span><span class="muted">June 2025 to present</span><span class="muted">San Francisco, CA</span></p>
+      <p class="lead">Working on Paze Checkout, Early Warning’s digital checkout product. I own quality for checkout, lead an external partner integration, and build AI agents into how our QA team works.</p>
+
+      <ul class="figures">
+        <li><span class="figure">~50%</span><span class="small">faster nightly regression, 3+ hours to 1.5</span></li>
+        <li><span class="figure">~10%</span><span class="small">nightly failure rate, down from ~50%</span></li>
+        <li><span class="figure">~30</span><span class="small">engineers on the team use my agents</span></li>
+        <li><span class="figure">~80%</span><span class="small">less manual release validation</span></li>
+      </ul>
+
+      <ul class="points">
+        <li>Lead the external partner integration for Paze Checkout and own its quality, building JavaScript mocks of the merchant and Paze SDK callbacks and sharing sample code that Product used to write the feature docs.</li>
+        <li>Cut nightly regression runtime ~50% (3+ hours to 1.5) by making the Java/Selenium UI suite thread-safe and parallel on BrowserStack, and dropped the nightly failure rate from ~50% to ~10% with retry logic for card provisioning and tokenization timeouts.</li>
+        <li>Built a Claude Code subagent that sorts nightly runs into real regressions vs. flaky tests with log and screenshot evidence, and co-built a QE loop agent that fixes and automates tests. The full ~30-person team now uses both.</li>
+        <li>Led a Playwright for Java proof of concept that was approved for new feature automation after a 44-run comparison showed checkout running ~3x faster than our Selenium suite on desktop.</li>
+        <li>Automate 90%+ of authored Paze Checkout test cases across desktop and mobile web UI and REST APIs, running as GitLab CI/CD quality gates on every feature branch.</li>
+        <li>Partner with the PM on roughly 15 Optimizely A/B tests for checkout conversion, and built a tiered QA process and evidence harness that cut manual release validation ~80%.</li>
+      </ul>
+    </section>
+
+    <section class="career__chapter career__chapter--side" data-commit="feature · 3">
+      <h3>Internal Product Mentorship Program</h3>
+      <p class="small muted">Side role at Early Warning, May 2026 to present</p>
+      <ul>
+          <li>Meet biweekly with Paze’s Head of Product on strategy and how roadmap features move from idea to build.</li>
+          <li>Spotted a widening UX gap between Paze Checkout and Paze Wallet and pitched a unified experience to product and design. It was approved and is now in development.</li>
+        </ul>
+    </section>
+
+    <section class="career__chapter career__chapter--side" data-commit="main · 7">
+      <h3>AWS Certified Cloud Practitioner</h3>
+      <p class="small muted">Certification, June 2026</p>
+    </section>
+
+    <section class="career__chapter">
+      <h2>Earlier roles and education</h2>
+      <ul class="roles">
+        <li data-commit="main · 6"><details>
+          <summary>
+            <span class="index__year">2021 to 2025</span>
+            <span class="roles__title"><span class="index__name">Veeva Systems</span><span class="index__what">Software Engineer in Test, remote</span></span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="roles__body">
+            <p>Tested Veeva Vault in the clinical domain and was the go-to person for Clinical Transfers and its API integrations across internal applications.</p>
+            <ul>
+              <li>Maintained Java/Selenium frameworks covering 600+ functional, regression, and integration test cases in TestRail.</li>
+              <li>Automated Vault public and internal API validation in Java and Postman, cutting manual API testing effort 70%.</li>
+              <li>Wrote Python scripts for test data setup and environment configuration used by the whole department, and automated the internal audit process through the TestRail and Jira APIs.</li>
+              <li>Managed test scope and prioritization for 10+ Vault releases, balancing coverage against delivery dates with PMs and eng leads.</li>
+              <li>Triaged production integration incidents with Kibana log analysis and built dashboards tracking defect trends.</li>
+            </ul>
+          
+          </div>
+        </details></li>
+        <li data-commit="feature · 2"><details>
+          <summary>
+            <span class="index__year">2020 to 2021</span>
+            <span class="roles__title"><span class="index__name">LEEPS Lab</span><span class="index__what">Programmer, Santa Cruz</span></span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="roles__body">
+            <p>Built software for multiplayer economics research experiments at UC Santa Cruz’s LEEPS Lab, working with graduate researchers and faculty.</p>
+            <ul>
+              <li>Built real-time market visualizations in JavaScript on the oTree platform, with live price feeds and heatmaps.</li>
+              <li>Implemented Python/oTree double auction modules that let researchers configure market parameters without code changes.</li>
+              <li>Wrote setup guides so non-technical research staff could run and monitor experiments on their own.</li>
+            </ul>
+          
+          </div>
+        </details></li>
+        <li data-commit="feature · 1"><details>
+          <summary>
+            <span class="index__year">2021</span>
+            <span class="roles__title"><span class="index__name">UC Santa Cruz</span><span class="index__what">TA Grader</span></span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="roles__body">
+            <p>Graded assignments and exams for The Economics of Electronic Commerce alongside the professor and two PhD TAs.</p>
+          
+          </div>
+        </details></li>
+        <li data-commit="main · 1"><details>
+          <summary>
+            <span class="index__year">2017 to 2021</span>
+            <span class="roles__title"><span class="index__name">University of California, Santa Cruz</span><span class="index__what">Bachelors in Business Management Economics, Minor in Computer Science</span></span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="roles__body">
+            <p>Recipient of the Dean’s Honor Award (2017 to 2021).</p>
+          
+          </div>
+        </details></li>
+      </ul>
+    </section>
+  </div>
+
+  <section id="contact" class="band">
+    <div class="container close">
+      <h2>Based in San Francisco, CA. Open to opportunities.</h2>
+      <ul class="contact">
+        <li><span class="muted small">Email</span><a class="link" href="mailto:abhibegur2@gmail.com">abhibegur2@gmail.com</a></li>
+        <li><span class="muted small">LinkedIn</span><a class="link" href="https://www.linkedin.com/in/abhinav-begur-1a9197156/">Abhi Begur</a></li>
+        <li><span class="muted small">City</span><span>San Francisco, CA</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__signoff">you scrolled all the way down here. i respect that. ✦</p>
+    <div class="footer__meta">
+      <span>© 2026 abhi begur</span>
+      <ul>
+        <li><a href="http://localhost:3000/projects">Projects</a></li>
+        <li><a href="http://localhost:3000/hobbies">Hobbies</a></li>
+        <li><a href="http://localhost:3000/insights">Insights</a></li>
+        <li><a href="http://localhost:3000/what-is-this">What is this?</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  const fig = document.getElementById("hl-branches");
+  const read = document.getElementById("graph-read");
+  const resting = read.textContent;
+  // Each chapter of the page owns one commit; git log order, newest first
+  const commits = {
+    "main · 8": [286, 231, "Early Warning Services, 2025 to now"],
+    "feature · 3": [209, 219, "Internal Product Mentorship Program, 2026"],
+    "main · 7": [268, 213, "AWS Certified Cloud Practitioner, 2026"],
+    "main · 6": [249, 192, "Veeva Systems, 2021 to 2025"],
+    "feature · 2": [162, 189, "LEEPS Lab, 2020 to 2021"],
+    "feature · 1": [96, 168, "TA Grader, 2021"],
+    "main · 1": [74, 123, "UC Santa Cruz, 2017 to 2021"],
+  };
+  const chapters = new Map([...document.querySelectorAll("[data-commit]")].map((el) => [el.dataset.commit, el]));
+
+  const { branches } = await import("https://cdn.jsdelivr.net/npm/@lucasmarkes/hairline@0.5.1/+esm");
+  branches(fig, {
+    intensity: 0.7, theme: "dark",
+    label: "A commit graph standing in for my career: a branch forks off main and merges back; the commit for the part of the page you are reading rises with its history",
+    onRead: (t) => { read.textContent = commits[t] ? commits[t][2] : resting; },
+  });
+
+  // Steer the figure as if a pointer sat on a commit. A real pointer always wins.
+  let current = "rest", hovering = false, hovered = null;
+  const aim = (key) => {
+    if (hovering) return;
+    if (!commits[key]) { fig.dispatchEvent(new PointerEvent("pointerleave", { pointerType: "mouse" })); return; }
+    const r = fig.getBoundingClientRect(), [x, y] = commits[key];
+    fig.dispatchEvent(new PointerEvent("pointermove", { pointerType: "mouse", clientX: r.left + (x / 400) * r.width, clientY: r.top + (y / 320) * r.height }));
+  };
+  fig.addEventListener("pointerenter", (e) => { if (e.isTrusted) hovering = true; });
+  fig.addEventListener("pointerleave", (e) => { if (e.isTrusted) { hovering = false; aim(hovered ?? current); } });
+  // Click a commit that has a chapter to jump to it
+  fig.addEventListener("click", () => {
+    const key = Object.keys(commits).find((k) => commits[k][2] === read.textContent);
+    chapters.get(key)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  });
+
+  // Hovering or focusing a role lifts its commit
+  for (const [key, el] of chapters) {
+    if (!el.matches("li")) continue;
+    const on = () => { hovered = key; aim(key); }, off = () => { hovered = null; aim(current); };
+    el.addEventListener("pointerenter", on); el.addEventListener("pointerleave", off);
+    el.addEventListener("focusin", on); el.addEventListener("focusout", off);
+  }
+
+  // Reading the page walks the graph: whichever chapter crosses the middle of the screen
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { current = e.target.dataset.commit; if (hovered === null) aim(current); }
+    }), { rootMargin: "-48% 0px -48% 0px" });
+    chapters.forEach((el) => io.observe(el));
+  }
+</script>
+</body>
+</html>
