@@ -37,7 +37,7 @@ const inter = Inter({
 // ── Page metadata (used by Next.js for <head> tags) ──────────────────────────
 export const metadata: Metadata = {
   title:       "Abhi Begur",
-  description: "Personal portfolio — software engineer & creative thinker.",
+  description: "Personal portfolio of a software engineer & creative thinker.",
 };
 
 // ── Root layout component ────────────────────────────────────────────────────

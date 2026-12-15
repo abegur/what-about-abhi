@@ -7,7 +7,6 @@
 /* ─────────────────────────────────────────────────
    DESIGN TOKENS  (raw CSS custom properties)
    These are available as CSS vars everywhere,
-   including non-Tailwind places like Leaflet overrides.
    ───────────────────────────────────────────────── */
 :root {
   --background: #1a1714;   /* Page background — very dark warm brown */
@@ -54,43 +53,3 @@ body {
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--background); }
 ::-webkit-scrollbar-thumb { background: var(--terracotta); border-radius: 2px; }
-
-/* ─────────────────────────────────────────────────
-   LEAFLET MAP OVERRIDES
-   Leaflet ships its own CSS; these rules nudge it
-   into the dark warm theme.
-   ───────────────────────────────────────────────── */
-.leaflet-container {
-  background: var(--background);
-  font-family: var(--font-inter), Inter, sans-serif;
-  border-radius: 12px;
-  cursor: default !important;
-}
-
-.leaflet-grab,
-.leaflet-dragging .leaflet-grab {
-  cursor: default !important;
-}
-
-.leaflet-popup-content-wrapper {
-  background: var(--surface);
-  color: var(--warm);
-  border: 1px solid rgba(196, 112, 63, 0.3);
-  border-radius: 8px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-}
-
-.leaflet-popup-tip       { background: var(--surface); }
-.leaflet-popup-content   { font-size: 13px; margin: 10px 14px; }
-
-.leaflet-control-zoom a {
-  background: var(--surface) !important;
-  color: var(--warm) !important;
-  border-color: rgba(196, 112, 63, 0.25) !important;
-}
-
-.leaflet-control-attribution {
-  background: rgba(26, 23, 20, 0.8) !important;
-  color: rgba(240, 235, 227, 0.35) !important;
-  font-size: 10px !important;
-}

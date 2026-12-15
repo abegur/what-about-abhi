@@ -18,7 +18,6 @@ The full story behind why this exists is on the [What Is This?](/app/what-is-thi
 | `/experience` | Work history and education timeline |
 | `/projects` | Selected personal and professional projects |
 | `/hobbies` | A few things I do outside of work |
-| `/travel` | Countries visited and wishlist map |
 | `/insights` | Public analytics summary — PM-style narrative report |
 | `/what-is-this` | The honest story behind why this site exists |
 | `/dashboard` | Private analytics dashboard (password-protected) |
@@ -34,7 +33,6 @@ The full story behind why this exists is on the [What Is This?](/app/what-is-thi
 | [TypeScript](https://www.typescriptlang.org) | Type safety across the codebase |
 | [Tailwind CSS](https://tailwindcss.com) | Utility-first styling with a custom warm dark theme |
 | [Framer Motion](https://www.framer.com/motion/) | Animations and scroll-triggered effects |
-| [React Leaflet](https://react-leaflet.js.org) | Interactive travel map |
 | [Supabase](https://supabase.com) | Analytics database (page_events table) |
 | [Recharts](https://recharts.org) | Charts in the private analytics dashboard |
 | [Claude AI](https://www.anthropic.com) | AI collaborator for design, code, and AI insights |
@@ -44,6 +42,8 @@ The full story behind why this exists is on the [What Is This?](/app/what-is-thi
 ---
 
 ## Running Locally
+
+Requires Node 24 LTS (pinned in `.nvmrc`; with nvm, run `nvm use`).
 
 ```bash
 npm install
@@ -62,7 +62,6 @@ app/
   experience/page.tsx   # Experience timeline
   projects/page.tsx     # Projects grid
   hobbies/page.tsx      # Hobbies
-  travel/page.tsx       # Travel map
   insights/page.tsx     # Public analytics narrative
   dashboard/page.tsx    # Private analytics dashboard
   what-is-this/page.tsx # Meta page
@@ -83,7 +82,6 @@ components/
   home/                 # Hero, Currently widget
   experience/           # Timeline
   projects/             # Project cards
-  travel/               # Leaflet map
   dashboard/            # KPI cards, charts, session table
   AnalyticsProvider.tsx # Mounts page view tracking in layout
 hooks/
@@ -213,4 +211,4 @@ At the end of each training week (after logging at least 3 workouts), click **Re
 
 ## Updating Content
 
-All content (experience, projects, hobbies, travel, currently widget) is managed from a single file: **`lib/data.ts`**. No need to touch any component files for routine content updates.
+All content (experience, certifications, projects, hobbies, currently widget) is managed from a single file: **`lib/data.ts`**. No need to touch any component files for routine content updates.

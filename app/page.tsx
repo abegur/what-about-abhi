@@ -103,7 +103,6 @@ export default function Home() {
             { href: "/experience", label: "Experience"  },
             { href: "/projects",   label: "Projects"    },
             { href: "/hobbies",    label: "Hobbies"     },
-            { href: "/travel",     label: "Travel"      },
           ].map((link) => (
             <Link
               key={link.href}

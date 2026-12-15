@@ -13,7 +13,6 @@ const stack = [
   { name: "TypeScript",      role: "Type safety across the whole codebase"        },
   { name: "Tailwind CSS",    role: "Utility-first styling with a custom theme"    },
   { name: "Framer Motion",   role: "All animations and scroll-triggered effects"  },
-  { name: "React Leaflet",   role: "Interactive travel map"                       },
   { name: "Supabase",        role: "Analytics database (stores all visitor event data)" },
   { name: "Claude AI",       role: "AI collaborator for design, code, and copy"   },
   { name: "Vercel",          role: "Deployment and edge hosting"                  },

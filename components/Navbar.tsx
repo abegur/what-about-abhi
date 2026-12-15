@@ -20,7 +20,6 @@ const navLinks = [
   { href: "/experience",   label: "Experience"    },
   { href: "/projects",     label: "Projects"      },
   { href: "/hobbies",      label: "Hobbies"       },
-  { href: "/travel",       label: "Travel"        },
   { href: "/insights",     label: "Insights"      },
   { href: "/what-is-this", label: "What Is This?" },
 ];

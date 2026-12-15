@@ -4,9 +4,94 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ── Experience ───────────────────────────────────────────────────────────────
-export const experiences = [
+// Newest first. `current: true` shows the "Current role" indicator.
+// `highlights` render as bullets; `sideRole` renders as a nested block.
+// Source of truth for wording: resume-builder/bullet-bank.md
+export type Experience = {
+  id: number;
+  title: string;
+  company: string;
+  period: string;
+  location: string;
+  description: string;
+  highlights?: string[];
+  sideRole?: { title: string; period: string; highlights: string[] };
+  type: string;
+  current?: boolean;
+};
+
+export const experiences: Experience[] = [
   {
     id: 1,
+    title: "Software Engineer II - Test",
+    company: "Early Warning Services",
+    period: "June 2025 – Present",
+    location: "San Francisco, CA",
+    description:
+      "Working on Paze Checkout, Early Warning's digital checkout product. I own quality for checkout, lead an external partner integration, and build AI agents into how our QA team works.",
+    highlights: [
+      "Lead the external partner integration for Paze Checkout and own its quality, building JavaScript mocks of the merchant and Paze SDK callbacks and sharing sample code that Product used to write the feature docs.",
+      "Cut nightly regression runtime ~50% (3+ hours to 1.5) by making the Java/Selenium UI suite thread-safe and parallel on BrowserStack, and dropped the nightly failure rate from ~50% to ~10% with retry logic for card provisioning and tokenization timeouts.",
+      "Built a Claude Code subagent that sorts nightly runs into real regressions vs. flaky tests with log and screenshot evidence, and co-built a QE loop agent that fixes and automates tests. The full ~30-person team now uses both.",
+      "Led a Playwright for Java proof of concept that was approved for new feature automation after a 44-run comparison showed checkout running ~3x faster than our Selenium suite on desktop.",
+      "Automate 90%+ of authored Paze Checkout test cases across desktop and mobile web UI and REST APIs, running as GitLab CI/CD quality gates on every feature branch.",
+      "Partner with the PM on roughly 15 Optimizely A/B tests for checkout conversion, and built a tiered QA process and evidence harness that cut manual release validation ~80%.",
+    ],
+    sideRole: {
+      title: "Internal Product Mentorship Program",
+      period: "May 2026 – Present",
+      highlights: [
+        "Meet biweekly with Paze's Head of Product on strategy and how roadmap features move from idea to build.",
+        "Spotted a widening UX gap between Paze Checkout and Paze Wallet and pitched a unified experience to product and design. It was approved and is now in development.",
+      ],
+    },
+    type: "Full-time",
+    current: true,
+  },
+  {
+    id: 2,
+    title: "Software Engineer in Test",
+    company: "Veeva Systems",
+    period: "July 2021 – June 2025",
+    location: "Remote / HQ in SF Bay Area",
+    description:
+      "Tested Veeva Vault in the clinical domain and was the go-to person for Clinical Transfers and its API integrations across internal applications.",
+    highlights: [
+      "Maintained Java/Selenium frameworks covering 600+ functional, regression, and integration test cases in TestRail.",
+      "Automated Vault public and internal API validation in Java and Postman, cutting manual API testing effort 70%.",
+      "Wrote Python scripts for test data setup and environment configuration used by the whole department, and automated the internal audit process through the TestRail and Jira APIs.",
+      "Managed test scope and prioritization for 10+ Vault releases, balancing coverage against delivery dates with PMs and eng leads.",
+      "Triaged production integration incidents with Kibana log analysis and built dashboards tracking defect trends.",
+    ],
+    type: "Full-time",
+  },
+  {
+    id: 3,
+    title: "Programmer",
+    company: "LEEPS Lab",
+    period: "November 2020 – June 2021",
+    location: "Santa Cruz, CA",
+    description:
+      "Built software for multiplayer economics research experiments at UC Santa Cruz's LEEPS Lab, working with graduate researchers and faculty.",
+    highlights: [
+      "Built real-time market visualizations in JavaScript on the oTree platform, with live price feeds and heatmaps.",
+      "Implemented Python/oTree double auction modules that let researchers configure market parameters without code changes.",
+      "Wrote setup guides so non-technical research staff could run and monitor experiments on their own.",
+    ],
+    type: "Research",
+  },
+  {
+    id: 4,
+    title: "TA Grader",
+    company: "UC Santa Cruz",
+    period: "January 2021 – April 2021",
+    location: "Santa Cruz, CA",
+    description:
+      "Graded assignments and exams for The Economics of Electronic Commerce alongside the professor and two PhD TAs.",
+    type: "Academic",
+  },
+  {
+    id: 5,
     title: "Bachelors in Business Management Economics\nMinor in Computer Science",
     company: "University of California, Santa Cruz",
     period: "September 2017 – June 2021",
@@ -14,42 +99,11 @@ export const experiences = [
     description: "Recipient of the Dean's Honor Award (2017–2021).",
     type: "Education",
   },
-  {
-    id: 2,
-    title: "Software Engineer II - Test",
-    company: "Early Warning Services",
-    period: "June 2025 – Present",
-    location: "San Francisco, CA",
-    description: "Working on Paze, Early Warning's digital checkout product. I build and maintain a Java-based automation framework, own end-to-end testing for new features, and partner with PMs on checkout optimizations and A/B tests. Recently designed a harness tool to fully automate our optimization release verifications, eliminating a recurring manual process.",
-    type: "Full-time",
-  },
-  {
-    id: 3,
-    title: "Software Engineer in Test",
-    company: "Veeva Systems",
-    period: "July 2021 – June 2025",
-    location: "Remote / HQ in SF Bay Area",
-    description: "Led automation efforts using Java, Cucumber, and Selenium, more than doubling test coverage, while leveraging Jenkins to keep the CI/CD pipeline healthy. Served as the go-to subject matter expert for the Clinical Transfers domain, leading API integrations across internal applications and jumping into design reviews to catch gaps before they became problems. Also built Python scripts to streamline internal workflows and demoed them to the whole department.",
-    type: "Full-time",
-  },
-  {
-    id: 4,
-    title: "Programmer",
-    company: "LEEPS Lab",
-    period: "November 2020 – June 2021",
-    location: "Santa Cruz, CA",
-    description: "Built and maintained full-stack architecture for multiplayer economics research experiments at UC Santa Cruz's LEEPS Lab. Wrote programs to parse and process data from market simulations, and collaborated with graduate researchers and faculty to develop experimental games using HTML5, JavaScript, CSS, and Python.",
-    type: "Research",
-  },
-  {
-    id: 5,
-    title: "TA Grader",
-    company: "UC Santa Cruz",
-    period: "January 2021 – April 2021",
-    location: "Santa Cruz, CA",
-    description: "Helped grade assignments and exams for The Economics of Electronic Commerce, working alongside the professor and two PhD TAs to keep things running smoothly.",
-    type: "Academic",
-  },
+];
+
+// ── Certifications ───────────────────────────────────────────────────────────
+export const certifications = [
+  { name: "AWS Certified Cloud Practitioner", date: "June 2026" },
 ];
 
 // ── Skills ────────────────────────────────────────────────────────────────────
@@ -150,39 +204,14 @@ export const hobbies = [
 export const currentlyItems = [
   { label: "Reading",   value: "Red Rising by Pierce Brown",  icon: "📖" },
   { label: "Building",  value: "This portfolio",             icon: "🛠️" },
-  { label: "Watching",  value: "The Pitt (Season 2)",        icon: "📺" },
+  { label: "Watching",  value: "Slow Horses",                icon: "📺" },
   { label: "Learning",  value: "Something new everyday",     icon: "🌱" },
   { label: "Location",  value: "San Francisco, CA",          icon: "📍" },
 ];
 
-// ── Travel data ───────────────────────────────────────────────────────────────
-// coords format: [latitude, longitude]
-export const travelData = {
-  visited: [
-    { name: "USA",         coords: [ 37.0902,  -95.7129] as [number, number] },
-    { name: "Canada",      coords: [ 56.1304, -106.3468] as [number, number] },
-    { name: "Mexico",      coords: [ 23.6345, -102.5528] as [number, number] },
-    { name: "Germany",     coords: [ 51.1657,   10.4515] as [number, number] },
-    { name: "Spain",       coords: [ 40.4637,   -3.7492] as [number, number] },
-    { name: "Italy",       coords: [ 41.8719,   12.5674] as [number, number] },
-    { name: "India",       coords: [ 20.5937,   78.9629] as [number, number] },
-    { name: "Singapore",   coords: [  1.3521,  103.8198] as [number, number] },
-    { name: "Netherlands", coords: [ 52.1326,    5.2913] as [number, number] },
-    { name: "Japan",       coords: [ 36.2048,  138.2529] as [number, number] },
-  ],
-  wishlist: [
-    { name: "Egypt",     coords: [ 26.8206,   30.8025] as [number, number] },
-    { name: "France",    coords: [ 46.2276,    2.2137] as [number, number] },
-    { name: "Australia", coords: [-25.2744,  133.7751] as [number, number] },
-    { name: "Peru",      coords: [  -9.1900,  -75.0152] as [number, number] },
-    { name: "Iceland",  coords: [  64.9631,  -19.0208] as [number, number] },
-    { name: "Maldives", coords: [   3.2028,   73.2207] as [number, number] },
-  ],
-};
-
 // ── Fun fact (for the hidden easter egg button) ───────────────────────────────
 export const funFacts = [
-  "The first computer bug was an actual bug — a moth trapped in a relay at Harvard in 1947. 🐛",
+  "The first computer bug was an actual bug: a moth trapped in a relay at Harvard in 1947. 🐛",
   "Honey never spoils. Archaeologists have found 3,000-year-old honey in Egyptian tombs. 🍯",
   "A group of flamingos is called a flamboyance. 🦩",
   "Octopuses have three hearts and blue blood. 🐙",

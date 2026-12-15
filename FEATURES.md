@@ -11,10 +11,9 @@ A personal portfolio website built to demonstrate product thinking and engineeri
 | Path | Name | Purpose |
 |------|------|---------|
 | `/` | Home | Hero, "Currently" live snapshot widget, and bio with page links |
-| `/experience` | Experience | Work history and education timeline |
+| `/experience` | Experience | Work history and education timeline with highlight bullets, a "Current role" indicator, and certifications |
 | `/projects` | Projects | Selected personal and professional projects |
 | `/hobbies` | Hobbies | Things outside of work |
-| `/travel` | Travel | Interactive map of countries visited and wishlist |
 | `/insights` | Insights | Public analytics summary with narrative insight cards |
 | `/what-is-this` | What Is This? | The story behind the portfolio and how it was built |
 | `/dashboard` | Dashboard | Private analytics dashboard (password-protected) |
@@ -37,7 +36,7 @@ A personal portfolio website built to demonstrate product thinking and engineeri
 - Content managed via `lib/data.ts`
 
 ### About Section
-- Short bio with quick navigation links to Experience, Projects, Hobbies, and Travel
+- Short bio with quick navigation links to Experience, Projects, and Hobbies
 
 ---
 
@@ -53,7 +52,7 @@ A personal portfolio website built to demonstrate product thinking and engineeri
 - Opens from the Contact button in the navbar (desktop and mobile)
 - Displays email, LinkedIn, and city
 - Closes on backdrop click or Escape key
-- Rendered above all page content including the Leaflet map (z-index 9999)
+- Rendered above all page content (z-index 9999)
 
 ### Nav Click Tracking
 - Every nav link click and Contact button tap fires a `nav_click` event with the destination recorded
@@ -67,19 +66,6 @@ A personal portfolio website built to demonstrate product thinking and engineeri
 - On hover (desktop): a terracotta overlay slides up from the bottom revealing the full description and a "View" link
 - On tap (mobile): tapping a card toggles the overlay open; tap again to close. All links inside are fully tappable.
 - Some projects have a secondary link (e.g., GitHub alongside a live demo)
-
----
-
-## Travel Page
-
-### Interactive Map
-- Dark CartoDB basemap via React Leaflet (no API key required)
-- Two pin types:
-  - Visited: solid terracotta circle with cream ring
-  - Wishlist: dashed cream outline
-- Hover popups on each pin showing country name
-- Scroll-wheel zoom disabled to prevent page interference; drag and pinch-zoom work normally
-- Rendered client-side only (SSR-safe dynamic import)
 
 ---
 
@@ -148,11 +134,11 @@ Visible to all visitors. No login required.
 All site content lives in a single file: `lib/data.ts`. No component files need to be touched for routine updates.
 
 Managed from `lib/data.ts`:
-- Experience entries (title, company, period, location, description, type)
+- Experience entries (title, company, period, location, description, highlight bullets, optional nested side role, type, current-role flag)
+- Certifications (name, date)
 - Skills (languages, tools, industry knowledge)
 - Project entries (title, year, short and long descriptions, tags, status, links)
 - Hobby entries
-- Travel data (countries visited, wishlist)
 - Currently widget rows (emoji, label, value)
 
 ---
@@ -271,7 +257,6 @@ All three tables have RLS enabled with public SELECT policies (anyone can read).
 | TypeScript | Type safety across the codebase |
 | Tailwind CSS | Utility-first styling with a custom warm dark theme |
 | Framer Motion | All animations and scroll-triggered effects |
-| React Leaflet | Interactive travel map |
 | Supabase | Analytics database (`page_events` table) |
 | Recharts | Charts in the private analytics dashboard |
 | Claude AI | AI collaborator for design, code, and AI insights |
