@@ -1,7 +1,7 @@
-// app/(legacy)/layout.tsx
-// Temporary root layout for the old public pages (/, /experience, /projects, /hobbies, /insights,
-// /what-is-this) until the checkout replaces them in Phase 4 of prototypes/checkout/PORT-PLAN.md.
-// The dashboard and exercise tracker have their own root layouts; the checkout has app/(site)/layout.tsx.
+// app/_legacy/layout.tsx
+// PARKED, not served: the old site's root layout and pages. Since Phase 4 of
+// prototypes/checkout/PORT-PLAN.md the checkout answers at these addresses, and the leading
+// underscore keeps this folder out of Next's routing. Phase 6 deletes it once Abhi approves the list.
 // This file is a Server Component (no "use client"), which is correct:
 // - Fonts load server-side for zero layout shift
 // - Client-only pieces (Navbar, ScrollProgress, etc.) are imported as

@@ -10,14 +10,32 @@ A personal portfolio website built to demonstrate product thinking and engineeri
 
 | Path | Name | Purpose |
 |------|------|---------|
-| `/` | Home | Hero, "Currently" live snapshot widget, and bio with page links |
-| `/experience` | Experience | Work history and education timeline with highlight bullets, a "Current role" indicator, and certifications |
-| `/projects` | Projects | Selected personal and professional projects |
-| `/hobbies` | Hobbies | Things outside of work |
-| `/insights` | Insights | Public analytics summary with narrative insight cards |
-| `/what-is-this` | What Is This? | The story behind the portfolio and how it was built |
+| `/` | The checkout | The whole site: a phone running a checkout (see The Checkout) |
+| `/experience` | Experience | The checkout, scrolled to Pay with |
+| `/projects` | Projects | The checkout, scrolled to Add to your order |
+| `/hobbies` | Hobbies | The checkout, scrolled to Add-ons |
+| `/insights` | Insights | The checkout with the Track your order sheet open |
+| `/what-is-this` | What Is This? | The checkout with the What is this? sheet open |
+| `/travel` | | Permanent redirect to `/` |
 | `/dashboard` | Dashboard | Private analytics dashboard (password-protected) |
 | `/exercise-tracker` | Exercise Tracker | Public half marathon training dashboard with owner-only workout logging |
+
+---
+
+## The Checkout
+
+The site is a phone running a checkout, built from `components/checkout/` with its words in `lib/data.ts`.
+
+- **Steps:** five steps beside the phone follow its scroll and jump to each section
+- **Your order:** the About dropdown answers as a message thread; the project shelf opens each project in a sheet
+- **Add-ons:** hobbies, each a dropdown thread
+- **Pay with:** roles as wallet cards; hover lifts a card, a fine pointer tilts it, phones swipe them; a card flies into the sheet when opened
+- **Summary:** promo code easter egg (fun facts), and Get in touch, which shows a receipt with email, LinkedIn and city
+- **Track your order:** live totals from `/api/stats` (visitors this month, most opened experience and project, easter eggs found)
+- **What is this?:** the story behind the site, in a sheet
+- **Motion:** respects reduced motion; sheets close with Done, Escape, the scrim or a swipe down
+
+> The sections below, from Home Page to Projects Page, describe the old site. Since Phase 4 of `prototypes/checkout/PORT-PLAN.md` it is parked in `app/_legacy/` and no longer served; Phase 6 removes it.
 
 ---
 
@@ -43,7 +61,7 @@ A personal portfolio website built to demonstrate product thinking and engineeri
 ## Navigation
 
 ### Sticky Navbar
-- Shown on the old public pages only, until the checkout redesign replaces them. The dashboard and exercise tracker have no menu.
+- Old site only (parked, not served). The checkout, dashboard and exercise tracker have no menu.
 - Fixed top bar that gains a glass-blur background after scrolling past 20px
 - Active route highlighted via `usePathname()`
 - Desktop: horizontal link list with a Contact button
@@ -115,6 +133,8 @@ Features:
 - **AI Insights panel:** Anthropic Claude-generated narrative insight cards, cached in Supabase, with a Regenerate button
 
 ### Public Insights (`/insights`)
+
+> Old page, parked since Phase 4: `/insights` now opens the checkout's Track your order sheet. Phase 5 brings its insight lines across.
 
 Visible to all visitors. No login required.
 

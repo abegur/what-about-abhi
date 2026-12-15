@@ -4,7 +4,7 @@ A personal portfolio website built with AI as a collaborator — part learning e
 
 This project was built to serve a dual purpose: showcase my background as a software engineer and demonstrate product thinking. Rather than using a template, I worked with Claude (Anthropic's AI) to design and build the entire site from scratch, treating it as a real product with a real user (you).
 
-The full story behind why this exists is on the [What Is This?](/app/what-is-this/page.tsx) page of the site.
+The full story behind why this exists is in the site's What is this? sheet ([abhibegur.com/what-is-this](https://abhibegur.com/what-is-this)).
 
 > **Live at:** [abhibegur.com](https://abhibegur.com)
 
@@ -12,14 +12,17 @@ The full story behind why this exists is on the [What Is This?](/app/what-is-thi
 
 ## Pages
 
+The site is one page: a phone running a checkout (`components/checkout/`). The old addresses still work and land on their part of it.
+
 | Page | Description |
 |------|-------------|
-| `/` | Home — hero, "Currently" widget, and bio |
-| `/experience` | Work history and education timeline |
-| `/projects` | Selected personal and professional projects |
-| `/hobbies` | A few things I do outside of work |
-| `/insights` | Public analytics summary — PM-style narrative report |
-| `/what-is-this` | The honest story behind why this site exists |
+| `/` | The checkout: your order, add-ons, a wallet of roles, summary, Get in touch, Track your order |
+| `/experience` | The checkout, scrolled to Pay with (the wallet of roles) |
+| `/projects` | The checkout, scrolled to Add to your order (the project shelf) |
+| `/hobbies` | The checkout, scrolled to Add-ons |
+| `/insights` | The checkout with the Track your order sheet open (live visitor numbers) |
+| `/what-is-this` | The checkout with the What is this? sheet open |
+| `/travel` | Permanent redirect to `/` |
 | `/dashboard` | Private analytics dashboard (password-protected) |
 | `/exercise-tracker` | Public half marathon training dashboard with PIN-gated workout logging |
 
@@ -62,8 +65,10 @@ app/
     layout.tsx          #   Root layout: Boska, Satoshi, Geist Mono; checkout.css; analytics
     checkout.css        #   Ported word for word from prototypes/checkout/
     fonts/              #   Self-hosted Boska and Satoshi (see fonts/README.md)
-    preview/page.tsx    #   Temporary: the React checkout, before it moves to / (PORT-PLAN.md, Phase 4)
-  (legacy)/             # The old pages, until the checkout replaces them (PORT-PLAN.md, Phase 4)
+    page.tsx            #   / : the checkout
+    experience/ projects/ hobbies/ insights/ what-is-this/
+                        #   The old addresses: the checkout, landed on their part of it
+  _legacy/              # PARKED, not served (underscore = no routes): the old pages, deleted in Phase 6
     layout.tsx          #   Old root layout: navbar, scroll bar, easter eggs
     page.tsx            #   Home
     experience/page.tsx #   Experience timeline

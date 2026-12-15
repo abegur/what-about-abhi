@@ -31,8 +31,8 @@ The checkout got its own root layout instead of sharing one with the Tailwind pa
 | `app/(site)/layout.tsx` | New root layout for the public site: Boska, Satoshi (self-hosted), Geist Mono, `checkout.css`, the `js` flag before paint, analytics |
 | `app/(site)/checkout.css` | tokens.css + base.css + checkout.css from the prototype, word for word; only the font names point at the loaded fonts. Matched the prototype with zero computed-style differences at 1280x800, 1920x1080 and 390x844 |
 | `app/(site)/fonts/` | Boska 500 and Satoshi 400/500/700 woff2 from Fontshare (Abhi chose Satoshi; the prototype's combined Fontshare link had silently loaded only Boska, now fixed in the prototype too) |
-| `app/(site)/preview/page.tsx` | Temporary: the prototype's markup inside the real layout. Phase 3 replaced it with the components; Phase 4 deletes it |
-| `app/(legacy)/` | The old root layout and old public pages, moved unchanged until Phase 4 replaces them |
+| `app/(site)/preview/page.tsx` | Temporary: the prototype's markup inside the real layout. Phase 3 replaced it with the components; Phase 4 deleted it |
+| `app/(legacy)/` | The old root layout and old public pages, moved unchanged until Phase 4 replaced them (now parked in `app/_legacy/`) |
 | `app/dashboard/layout.tsx`, `app/exercise-tracker/layout.tsx` | Their own plain root layouts (Tailwind, DM Serif, Inter), no menu, no analytics |
 | `lib/fonts.ts` | DM Serif Display and Inter for those two layouts |
 | `lib/data.ts` | New checkout section, every string checked word for word against the prototype. `currentlyItems` removal moves to Phase 6 (the old home still reads it) |
@@ -59,19 +59,25 @@ Differences from the prototype, all on purpose: pane ids are the analytics ids (
 
 Checked against the prototype at 1440x860, 1024x700 and 390x844: computed styles (0 differences), the whole DOM after load (614 elements, same apart from the items above), and 36 interactions with the same results (steps, dropdowns and typing, hover lift and its stagger, card and tile flights, pane swap, drag to close, Escape, promo, processing and receipt, phone carousel and flight, reduced motion, landing from each old address). Same results on the production build; no console errors. The one landing difference is the prototype's: Chrome's own jump to `#projects` and `#hobbies` ran after its script and hid the heading; the port lands where the script meant to.
 
-## Phase 4: routes (every one renders the checkout; the address stays)
+## Phase 4: routes (done)
 
-| Route | Lands on |
-|---|---|
-| `/` (`app/(site)/page.tsx`) | The checkout |
-| `/experience` | Pay with |
-| `/projects` | Add to your order |
-| `/hobbies` | Add-ons |
-| `/what-is-this` | The ? sheet open |
-| `/insights` | The Track your order sheet open |
-| `/travel` | Permanent redirect to `/` (`next.config.ts`) |
+Every old address renders the checkout and keeps its own title for search results.
 
-Each route keeps its own page title for search results.
+| Route | File | Lands on | Title |
+|---|---|---|---|
+| `/` | `app/(site)/page.tsx` | The checkout | Abhi Begur |
+| `/experience` | `app/(site)/experience/page.tsx` | Pay with | Experience \| Abhi Begur |
+| `/projects` | `app/(site)/projects/page.tsx` | Add to your order | Projects \| Abhi Begur |
+| `/hobbies` | `app/(site)/hobbies/page.tsx` | Add-ons | Hobbies \| Abhi Begur |
+| `/insights` | `app/(site)/insights/page.tsx` | The Track your order sheet open | Insights \| Abhi Begur |
+| `/what-is-this` | `app/(site)/what-is-this/page.tsx` | The ? sheet open | What Is This? \| Abhi Begur |
+| `/travel` | `next.config.ts` | Permanent redirect (308) to `/`, query kept | |
+
+- The titles use the old menu's words with the template `%s | Abhi Begur` in `app/(site)/layout.tsx` (the old pages had no titles of their own). Abhi approved them on 2026-12-15.
+- Two pages cannot own one address, so the old site moved from `app/(legacy)/` to `app/_legacy/`: the leading underscore keeps a folder out of Next's routing. Nothing was deleted; Phase 6 deletes it once the list is approved.
+- `app/(site)/preview/` is deleted, as planned.
+- Unmatched addresses get Next's plain default 404 page (unstyled), because there is no single top-level layout to draw it in; true since Phase 2 split the layouts. A styled one would need `app/global-not-found.tsx` (experimental in this Next) and copy Abhi approves.
+- Checked on the production build at 1440x860 and 390x844: each address lands as in the table with no console errors, `/Travel` and `/travel?x=1` redirect too, `/preview` and unknown addresses return 404, the dashboard and tracker still load, and moving between addresses inside the app tears the checkout down and sets it up again cleanly.
 
 ## Phase 5: wire the analytics into the checkout
 
@@ -84,7 +90,7 @@ Each route keeps its own page title for search results.
 
 ## Phase 6: remove the old site (Hallmark needs this list approved)
 
-Delete: `components/Navbar.tsx`, `ScrollProgress.tsx`, `BottomEasterEgg.tsx`, `HiddenEasterEgg.tsx`, `ContactModal.tsx`, `components/home/Hero.tsx`, `components/home/Currently.tsx`, `components/experience/Timeline.tsx`, `components/projects/ProjectCard.tsx`, `components/hobbies/HobbyGrid.tsx`, `hooks/useScrollDepth.ts`, `components/dashboard/PageBreakdownChart.tsx`, `ScrollDepthChart.tsx`, `NavClickHeatmap.tsx`, the whole `app/(legacy)/` folder (old root layout and page bodies), `app/(site)/preview/`, and the old exports in `lib/data.ts` that nothing reads any more (`currentlyItems` first).
+Delete: `components/Navbar.tsx`, `ScrollProgress.tsx`, `BottomEasterEgg.tsx`, `HiddenEasterEgg.tsx`, `ContactModal.tsx`, `components/home/Hero.tsx`, `components/home/Currently.tsx`, `components/experience/Timeline.tsx`, `components/projects/ProjectCard.tsx`, `components/hobbies/HobbyGrid.tsx`, `hooks/useScrollDepth.ts`, `components/dashboard/PageBreakdownChart.tsx`, `ScrollDepthChart.tsx`, `NavClickHeatmap.tsx`, the whole `app/_legacy/` folder (old root layout and page bodies, parked there since Phase 4), and the old exports in `lib/data.ts` that nothing reads any more (`currentlyItems` first).
 
 Keep untouched: everything under `app/exercise-tracker/` and its API routes, `app/api/recalibrate`, `components/PageWrapper.tsx` and `framer-motion` (the tracker uses both), the exercise tracker migration.
 
@@ -97,4 +103,5 @@ Keep untouched: everything under `app/exercise-tracker/` and its API routes, `ap
 1. ~~Fonts~~: decided, self-hosted Satoshi and Boska.
 2. ~~Top menu~~: decided, the dashboard and exercise tracker have none.
 3. ~~Track your order numbers~~: decided, show both "Most opened experience" and "Most opened project" (four rows).
-4. The Phase 6 deletion list, which now also includes `app/(legacy)/` and `app/(site)/preview/`.
+4. The Phase 6 deletion list, which now also includes `app/_legacy/`.
+5. ~~Page titles~~: decided, `Experience | Abhi Begur` and so on.

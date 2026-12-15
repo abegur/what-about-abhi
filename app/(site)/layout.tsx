@@ -36,7 +36,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Abhi Begur",
+  // Each old address keeps a title of its own (the old menu's words), e.g. "Projects | Abhi Begur"
+  title: { default: "Abhi Begur", template: "%s | Abhi Begur" },
   description: "Personal portfolio of a software engineer & creative thinker.",
 };
 
