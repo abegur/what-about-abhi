@@ -14,7 +14,7 @@ function SegmentTable({ title, rows, name }: { title: string; rows: Segment[]; n
         <table className="w-full text-sm">
           <thead>
             <tr className="text-warm/40 text-xs text-left">
-              <th className="font-normal pb-2">{title.split(' ').pop()}</th>
+              <th className="font-normal pb-2">{title.replace(/^By (\w)/, (_, c: string) => c.toUpperCase())}</th>
               <th className="font-normal pb-2 text-right">Visits</th>
               <th className="font-normal pb-2 text-right">Checkouts</th>
               <th className="font-normal pb-2 text-right">Rate</th>

@@ -9,6 +9,7 @@ import { Empty } from './Bars'
 export default function CheckoutPaths({ paths }: { paths: DashboardReport['checkout_paths'] }) {
   if (paths.length === 0) return <Empty>No checkouts yet</Empty>
   return (
+    // Scrolls inside its box (Section fill on the dashboard) instead of stretching the page
     <ol className="divide-y divide-warm/5">
       {paths.map((p) => (
         <li key={p.session_id} className="py-3">

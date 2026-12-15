@@ -17,7 +17,6 @@ import Rankings from '@/components/dashboard/Rankings'
 import ConversionBySegment from '@/components/dashboard/ConversionBySegment'
 import EasterEggCounts from '@/components/dashboard/EasterEggCounts'
 import SessionTable from '@/components/dashboard/SessionTable'
-import AIInsights from '@/components/dashboard/AIInsights'
 import { count } from '@/components/dashboard/labels'
 
 // Dynamic import to avoid SSR issues with recharts
@@ -83,12 +82,22 @@ function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
 }
 
 // ── Dashboard section wrapper ─────────────────────────────────────────────────
-function Section({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
+// fill: the content takes the height the row already has (set by the box beside it)
+// and scrolls inside it, so a long list never stretches the page
+function Section({ title, note, fill, children }: { title: string; note?: string; fill?: boolean; children: React.ReactNode }) {
   return (
-    <div className="bg-surface border border-warm/5 rounded-2xl p-6">
+    <div className={`bg-surface border border-warm/5 rounded-2xl p-6${fill ? ' flex flex-col' : ''}`}>
       <h2 className="text-cream text-sm font-medium">{title}</h2>
       {note && <p className="text-warm/35 text-xs mt-1">{note}</p>}
-      <div className="mt-5">{children}</div>
+      {fill ? (
+        <div className="mt-5 relative flex-1 min-h-[20rem]">
+          <div className="absolute inset-y-0 left-0 -right-3 pr-3 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:rgba(184,175,165,0.3)_transparent]">
+            {children}
+          </div>
+        </div>
+      ) : (
+        <div className="mt-5">{children}</div>
+      )}
     </div>
   )
 }
@@ -212,7 +221,7 @@ function DashboardContent({ onSignedOut }: { onSignedOut: () => void }) {
             <Section title="What checkouts open" note="Taps only; sheets an old address opened by itself are left out">
               <ConversionDrivers drivers={data.drivers} checkouts={data.totals.checkouts} sessions={data.totals.sessions} />
             </Section>
-            <Section title="Each checkout's path" note="Latest 20, what was opened before Get in touch">
+            <Section title="Each checkout's path" note="Latest 20, what was opened before Get in touch" fill>
               <CheckoutPaths paths={data.checkout_paths} />
             </Section>
           </div>
@@ -233,10 +242,6 @@ function DashboardContent({ onSignedOut }: { onSignedOut: () => void }) {
           <Section title={`Latest visits (${data.sessions.length})`}>
             <SessionTable sessions={data.sessions} />
           </Section>
-
-          <div className="bg-surface border border-warm/5 rounded-2xl p-6">
-            <AIInsights />
-          </div>
         </div>
       ) : null}
     </div>

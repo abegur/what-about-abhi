@@ -11,12 +11,13 @@ export default function SessionTable({ sessions }: { sessions: DashboardReport['
   if (sessions.length === 0) return <Empty>No visits yet</Empty>
 
   return (
-    <div className="overflow-x-auto">
+    // Capped height: the rows scroll inside the box, under a header that stays put
+    <div className="overflow-auto max-h-[30rem] [scrollbar-width:thin] [scrollbar-color:rgba(184,175,165,0.3)_transparent]">
       <table className="w-full text-sm min-w-[760px]">
         <thead>
           <tr className="border-b border-warm/5">
             {['Started', 'Time', 'Landed on', 'From', 'Layout', 'Got in touch', 'Opened'].map((h) => (
-              <th key={h} className="text-left text-xs text-warm/40 pb-3 pr-6 font-normal">{h}</th>
+              <th key={h} className="sticky top-0 z-10 bg-surface text-left text-xs text-warm/40 pb-3 pr-6 font-normal">{h}</th>
             ))}
           </tr>
         </thead>
