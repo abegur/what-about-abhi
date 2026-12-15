@@ -4,7 +4,7 @@
 // `entry` lands a visitor on part of the checkout (Phase 4 gives each old address one).
 
 import Link from "next/link";
-import { checkoutSteps, funFacts, help, intro, shelf, summary, trackOrder, wallet, type StepId } from "@/lib/data";
+import { checkoutSteps, funFacts, help, intro, powerOn, shelf, summary, trackOrder, wallet, type StepId } from "@/lib/data";
 import CheckoutController from "./CheckoutController";
 import type { Entry } from "./behavior";
 import { AddonsSection, CheckoutHead, OrderSection, PayBar, SummarySection, TrackSection, WalletSection } from "./sections";
@@ -34,7 +34,12 @@ function Phone() {
           <div className="island" aria-hidden="true"></div>
           <div className="statusbar" aria-hidden="true">
             <span>11:11</span>
-            <span className="statusbar__icons"><span className="bars"><i></i><i></i><i></i><i></i></span><span className="battery"></span></span>
+            <span className="statusbar__icons"><span className="bars"><i></i><i></i><i></i><i></i></span><span className="battery"><i className="bolt"></i></span></span>
+          </div>
+          {/* Power-on (laptop, once per visit): the CSS plays it; behavior/layout.ts ends it early and remembers it */}
+          <div className="boot" id="boot" aria-hidden="true">
+            <span className="boot__mark">ab.</span>
+            <p className="boot__hi">{powerOn.lines[0]}<br />{powerOn.lines[1]}</p>
           </div>
 
           <div className="viewport" id="viewport">
@@ -54,6 +59,12 @@ function Phone() {
           <Receipt />
           <div className="homebar" aria-hidden="true"></div>
         </div>
+        {/* Plugged in (laptop): inside the phone so it scales with it */}
+        <svg className="cable" viewBox="0 0 120 480" aria-hidden="true">
+          <path className="cable__cord" d="M60 58 C60 96 64 118 78 150 S104 300 100 480" />
+          <rect className="cable__relief" x="50" y="36" width="20" height="28" rx="7" />
+          <rect className="cable__plug" x="43" y="0" width="34" height="42" rx="8" />
+        </svg>
       </div>
     </div>
   );

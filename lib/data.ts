@@ -43,6 +43,9 @@ export const intro = {
   lead: { before: "Software engineer in test & creative thinker. I\u00a0", after: " so you don’t have to. Here’s mine." },
 };
 
+/** The phone's power-on (laptop, once per visit). Abhi's wording, 2026-12-15. */
+export const powerOn = { lines: ["Welcome.", "Your checkout is ready."] };
+
 export const checkoutSteps: { step: StepId; label: string }[] = [
   { step: "order", label: "Your order" },
   { step: "addons", label: "Add-ons" },

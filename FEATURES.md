@@ -26,14 +26,17 @@ A personal portfolio website built to demonstrate product thinking and engineeri
 
 The site is a phone running a checkout, built from `components/checkout/` with its words in `lib/data.ts`.
 
-- **Steps:** five steps beside the phone follow its scroll and jump to each section
+- **Steps:** five steps beside the phone follow its scroll and jump to each section; a line fills down to the current step and passed steps get a tick
+- **Scrolling beside the phone (laptop):** moves the phone one section at a time; small nudges are ignored and one scroll moves one section, however long the trackpad keeps going; the arrow and Page keys do the same
+- **Power-on (laptop):** once per visit the phone turns on with the ab. mark and a welcome line; a tap, scroll or key skips it, and it never plays on addresses that open part of the checkout
+- **Plugged in (laptop):** a cable runs out of the phone and its battery shows charging
 - **Your order:** the About dropdown answers as a message thread; the project shelf opens each project in a sheet
 - **Add-ons:** hobbies, each a dropdown thread
 - **Pay with:** roles as wallet cards; hover lifts a card, a fine pointer tilts it, phones swipe them; a card flies into the sheet when opened
 - **Summary:** promo code easter egg (fun facts), and Get in touch, which shows a receipt with email, LinkedIn and city
 - **Track your order:** live totals from `/api/stats` (visitors this month, most opened experience and project, easter eggs found) and two Insights lines (see Public Numbers)
 - **What is this?:** the story behind the site, in a sheet
-- **Motion:** respects reduced motion; sheets close with Done, Escape, the scrim or a swipe down
+- **Motion:** respects reduced motion (no power-on, no sliding); sheets close with Done, Escape, the scrim or a swipe down
 
 ---
 
@@ -108,7 +111,7 @@ The checkout has one: the promo code box in Summary. The code is hidden in plain
 Every word the checkout shows lives in a single file, `lib/data.ts`, copied word for word from the approved prototype (`prototypes/checkout/index.html`); change the words there first. No component files need to be touched for routine updates.
 
 Managed from `lib/data.ts`:
-- The intro and the five steps
+- The intro, the five steps and the power-on welcome
 - Your order: name, role, Open to work, the About thread, Ship to
 - The project shelf (name, year, figure, sheet text, GitHub link)
 - Add-ons (hobbies), each with its thread

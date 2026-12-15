@@ -15,7 +15,9 @@
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./checkout.css">
-<script>document.documentElement.classList.add("js");</script>
+<script>document.documentElement.classList.add("js");
+// The power-on plays once per visit, and not when the address opens a sheet straight away.
+try { document.documentElement.classList.add(sessionStorage.getItem("ab_booted") || location.hash ? "booted" : "cold"); } catch (e) {}</script>
 </head>
 <body>
 
@@ -43,8 +45,9 @@
       <div class="island" aria-hidden="true"></div>
       <div class="statusbar" aria-hidden="true">
         <span>11:11</span>
-        <span class="statusbar__icons"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span>
+        <span class="statusbar__icons"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="battery"><i class="bolt"></i></span></span>
       </div>
+      <div class="boot" id="boot" aria-hidden="true"><span class="boot__mark">ab.</span><p class="boot__hi">Welcome.<br>Your checkout is ready.</p></div>
 
       <div class="viewport" id="viewport">
         <div class="content" id="content">
@@ -322,6 +325,7 @@
 
       <div class="homebar" aria-hidden="true"></div>
     </div>
+    <svg class="cable" viewBox="0 0 120 480" aria-hidden="true"><path class="cable__cord" d="M60 58 C60 96 64 118 78 150 S104 300 100 480"/><rect class="cable__relief" x="50" y="36" width="20" height="28" rx="7"/><rect class="cable__plug" x="43" y="0" width="34" height="42" rx="8"/></svg>
   </div>
   </div>
 </main>
@@ -338,7 +342,7 @@
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
   const stage = $(".stage"), viewport = $("#viewport");
-  const steps = $$(".steps a");
+  const steps = $$(".steps a"), stepList = $(".steps");
   const wallet = $("#wallet"), readout = $("#readout");
   const cards = $$(".card", wallet), items = cards.map((c) => c.closest("li"));
   const lock = $("#lock"), sheet = $("#sheet"), scrim = $("#scrim"), sheetBody = $("#sheet-body"), receipt = $("#receipt");
@@ -351,7 +355,7 @@
   function fit() {
     if (!framed.matches) { root.style.removeProperty("--s"); return; }
     const cs = getComputedStyle(stage), px = (v) => parseFloat(v) || 0;
-    const room = innerHeight - px(cs.paddingTop) - px(cs.paddingBottom);
+    const room = innerHeight - px(cs.paddingTop) - px(cs.paddingBottom) - px(cs.getPropertyValue("--cable-room")); // room under the phone for its cable
     const col = (stage.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight) - px(cs.columnGap)) / 2;
     root.style.setProperty("--s", Math.max(0.4, Math.min(1, room / PHONE_H, col / PHONE_W)).toFixed(3));
   }
@@ -362,15 +366,25 @@
     const v = framed.matches ? viewport.getBoundingClientRect() : { top: 0, bottom: innerHeight };
     return r.top < v.bottom - margin && r.bottom > v.top;
   }
+  function activeStep() {
+    if (pinned >= 0) return pinned; // a step you clicked (or scrolled to from beside the phone) stays lit until you scroll the phone yourself
+    const y = viewport.scrollTop;
+    let active = 0;
+    steps.forEach((a, i) => { if ($("#" + a.dataset.goto).offsetTop <= y + viewport.clientHeight * 0.3) active = i; });
+    if (y >= viewport.scrollHeight - viewport.clientHeight - 4) active = steps.length - 1;
+    return active;
+  }
   function update() {
     queued = false;
     if (framed.matches) {
-      const y = viewport.scrollTop;
-      let active = 0;
-      steps.forEach((a, i) => { if ($("#" + a.dataset.goto).offsetTop <= y + viewport.clientHeight * 0.3) active = i; });
-      if (y >= viewport.scrollHeight - viewport.clientHeight - 4) active = steps.length - 1;
-      if (pinned >= 0) active = pinned; // a step you clicked stays lit until you scroll the phone yourself
-      steps.forEach((a, i) => (i === active ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current")));
+      const active = activeStep();
+      steps.forEach((a, i) => {
+        if (i === active) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current");
+        a.classList.toggle("is-done", i < active); // passed steps get a tick
+      });
+      // the line beside the steps fills down to the current one
+      const on = steps[active], pad = parseFloat(getComputedStyle(on).paddingTop) || 0;
+      stepList.style.setProperty("--fill", ((on.offsetTop + on.offsetHeight - 2 * pad) / (stepList.clientHeight - 2 * pad)).toFixed(3));
     }
     // threshold states, once each: the wallet deals its cards; the padlock is drawn
     if (!wallet.classList.contains("is-dealt") && inView(wallet)) wallet.classList.add("is-dealt");
@@ -395,6 +409,49 @@
   }));
   const unpin = () => { if (pinned >= 0) { pinned = -1; onScroll(); } };
   for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) viewport.addEventListener(type, unpin, { passive: true });
+
+  // ── Power-on (laptop, once per visit): a dark screen, the ab. mark, a welcome, then the checkout.
+  // The CSS plays it; this ends it early on a tap, a scroll or a key, and remembers it for the visit.
+  const boot = $("#boot");
+  const booting = () => framed.matches && !reduce.matches && !root.classList.contains("booted");
+  function endBoot() { root.classList.add("booted"); try { sessionStorage.setItem("ab_booted", "1"); } catch {} }
+  boot.addEventListener("animationend", (e) => { if (e.target === boot) endBoot(); });
+  boot.addEventListener("pointerdown", endBoot);
+
+  // ── Scrolling beside the phone moves it one section at a time (Abhi, 2026-12-15: visitors scrolled the page
+  // and missed the phone). Deliberately not sensitive: a small nudge does nothing, and one gesture moves one
+  // section; then the phone waits for the wheel or trackpad, momentum included, to go still before moving again.
+  const PUSH = 30, STILL = 240, HOLD = 900; // px of scroll it takes; ms of stillness that ends a gesture; ms at least between moves
+  let pushed = 0, lastWheel = 0, heldUntil = 0, held = false, stillTimer = 0;
+  function stepBy(dir) {
+    const from = activeStep(), to = Math.max(0, Math.min(steps.length - 1, from + dir));
+    if (to === from) return;
+    pinned = to; update(); goTo($("#" + steps[to].dataset.goto));
+  }
+  function settle() {
+    const wait = heldUntil - performance.now();
+    if (wait > 0) stillTimer = setTimeout(settle, wait); else { held = false; pushed = 0; }
+  }
+  addEventListener("wheel", (e) => {
+    if (!framed.matches || e.ctrlKey || viewport.contains(e.target) || root.classList.contains("is-locked")) return;
+      const now = performance.now(), gap = now - lastWheel; lastWheel = now;
+    clearTimeout(stillTimer); stillTimer = setTimeout(settle, STILL); // every wheel event pushes the release back
+    if (booting()) { endBoot(); held = true; heldUntil = now + HOLD; return; } // this scroll skips the welcome and moves nothing
+    if (held || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (gap > 600) pushed = 0; // after a pause, a new push starts from nothing
+    pushed += e.deltaY * (e.deltaMode === 1 ? 20 : e.deltaMode === 2 ? innerHeight : 1);
+    if (Math.abs(pushed) < PUSH) return;
+    held = true; heldUntil = now + HOLD;
+    stepBy(Math.sign(pushed));
+  }, { passive: true });
+  addEventListener("keydown", (e) => {
+    if (!framed.matches || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (booting()) { endBoot(); return; }
+    const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    const at = document.activeElement;
+    if (!dir || root.classList.contains("is-locked") || $(".phone").contains(at) || /^(INPUT|TEXTAREA|SELECT)$/.test(at?.tagName)) return;
+    e.preventDefault(); stepBy(dir);
+  });
 
   // ── Dropdowns: every one in the checkout opens and closes on the same clock (Astryx: one component, one behaviour).
   // The box eases to its new height while what is inside fades up into place.

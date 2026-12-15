@@ -48,7 +48,10 @@ export const viewport: Viewport = {
 
 // As in the prototype: mark the page as scripted before it paints, so the wallet starts stacked
 // for its deal and the receipt starts hidden. Without JavaScript both simply show as plain content.
-const MARK_JS = 'document.documentElement.classList.add("js")';
+// Also before it paints: the phone powers on (laptop) once per visit, and not when the address opens
+// part of the checkout straight away ("booted" skips it; "cold" marks the first load of the visit).
+const MARK_JS = 'document.documentElement.classList.add("js");' +
+  'try { document.documentElement.classList.add(sessionStorage.getItem("ab_booted") || location.pathname !== "/" || location.hash ? "booted" : "cold"); } catch (e) {}';
 
 export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

@@ -84,6 +84,7 @@ button, input, select, textarea { font: inherit; }
   --ease-pick: cubic-bezier(0.32, 0.72, 0, 1);
   --dur-pick: 700ms;
   --phone-ink: oklch(8% 0.008 40);
+  --cable-ink: oklch(70% 0.012 70); --cable-plug: oklch(80% 0.01 75);
   /* the wallet: one ember card for the current role, the rest in the same warm family */
   --card-ember: linear-gradient(135deg, oklch(78% 0.17 58), var(--color-accent) 48%, oklch(64% 0.2 42));
   --card-oxblood: linear-gradient(135deg, oklch(42% 0.13 28), oklch(30% 0.1 25));
@@ -146,14 +147,21 @@ button, input, select, textarea { font: inherit; }
 .intro .lead { margin-top: var(--space-md); color: var(--color-ink-2); font-size: clamp(1rem, 0.55rem + 1.1vh, 1.125rem); max-width: 22rem; }
 .intro .lead .code { font-family: var(--font-outlier); font-size: 0.89em; letter-spacing: 0.02em; color: var(--color-ink); white-space: nowrap; margin-inline: 0.15em; padding: 0.12em 0.45em; border: 1px dashed var(--color-muted); border-radius: 6px; background: var(--color-paper-2); } /* the promo code as a coupon chip: reads as code and stands apart from the "I" */
 
-.steps { list-style: none; margin: clamp(var(--space-md), 4vh, var(--space-xl)) 0 0; padding: 0; display: grid; gap: 0; max-width: 280px; counter-reset: step; }
+.steps { position: relative; list-style: none; margin: clamp(var(--space-md), 4vh, var(--space-xl)) 0 0; padding: 0; display: grid; gap: 0; max-width: 280px; counter-reset: step; }
 .steps a { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; padding: var(--step-pad) 0 var(--step-pad) var(--space-md); color: var(--color-muted); text-decoration: none; transition: color var(--dur-long) var(--ease-out); }
 .steps a::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-family: var(--font-outlier); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
-.steps a::after { content: ""; position: absolute; left: 0; top: var(--step-pad); bottom: var(--step-pad); width: 2px; border-radius: 2px; background: var(--color-accent); transform: scaleY(0); transform-origin: top; transition: transform var(--dur-long) var(--ease-out); }
+.steps a::after { content: ""; position: absolute; z-index: 1; left: 0; top: var(--step-pad); bottom: var(--step-pad); width: 2px; border-radius: 2px; background: var(--color-accent); transform: scaleY(0); transform-origin: top; transition: transform var(--dur-long) var(--ease-out); }
 .steps a:hover { color: var(--color-ink-2); }
 .steps a[aria-current="step"] { color: var(--color-ink); }
 .steps a[aria-current="step"]::after { transform: scaleY(1); }
-.steps span { font-size: var(--text-md); font-weight: 500; }
+.steps span { display: inline-block; font-size: var(--text-md); font-weight: 500; transition: transform var(--dur-long) var(--ease-out); }
+/* Progress (2026-12-15): a line beside the steps fills down to the current one, passed steps get a tick, and the current label steps forward */
+.steps::before, .steps::after { content: ""; position: absolute; left: 0; top: var(--step-pad); width: 2px; border-radius: 2px; }
+.steps::before { bottom: var(--step-pad); background: var(--color-rule); }
+.steps::after { bottom: var(--step-pad); background: color-mix(in oklab, var(--color-accent) 45%, transparent); transform: scaleY(var(--fill, 0)); transform-origin: top; transition: transform var(--dur-long) var(--ease-out); }
+.steps a.is-done { color: var(--color-ink-2); }
+.steps a.is-done::before { content: ""; align-self: center; width: 11px; height: 11px; background: var(--color-accent); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.5l3 3 6-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.steps a[aria-current="step"] span { transform: translateX(4px); }
 
 /* ── The phone: real size inside, scaled as one piece so the whole device always shows ── */
 .phone-slot { justify-self: center; width: calc(var(--phone-w) * var(--s)); height: calc(var(--phone-h) * var(--s)); }
@@ -166,8 +174,33 @@ button, input, select, textarea { font: inherit; }
 .bars i { width: 3px; border-radius: 1px; background: var(--color-ink); }
 .bars i:nth-child(1) { height: 4px; } .bars i:nth-child(2) { height: 6px; } .bars i:nth-child(3) { height: 8.5px; } .bars i:nth-child(4) { height: 11px; }
 .battery { position: relative; width: 24px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--glyph-dim); }
-.battery::before { content: ""; position: absolute; inset: 2px 5px 2px 2px; border-radius: 2px; background: var(--color-ink); }
+.battery::before { content: ""; position: absolute; inset: 2px 5px 2px 2px; border-radius: 2px; background: var(--live); } /* plugged in: charging */
+.battery .bolt { position: absolute; inset: 0; margin: auto; width: 7px; height: 9px; background: var(--phone-ink); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M5 0L0 6h3.4L3 10l5-6H4.6z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .battery::after { content: ""; position: absolute; right: -3px; top: 4px; width: 1.5px; height: 4px; border-radius: 0 1px 1px 0; background: var(--glyph-dim); }
+/* ── Power-on (laptop, once per visit): dark, the ab. mark, a welcome, then the checkout ── */
+.boot { position: absolute; z-index: 5; inset: 0; display: none; place-items: center; padding: var(--space-xl); background: var(--color-paper-2); text-align: center; }
+.boot__mark, .boot__hi { grid-area: 1 / 1; margin: 0; color: var(--color-ink); }
+.boot__mark { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 72px; letter-spacing: var(--tracking-display); }
+.boot__hi { font-family: var(--font-phone); font-size: 22px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+@media (min-width: 56.0625rem) and (prefers-reduced-motion: no-preference) {
+  html:not(.booted) .boot { display: grid; animation: boot 2.8s linear both; }
+  html:not(.booted) .boot__mark { animation: boot-mark 2.8s var(--ease-out) both; }
+  html:not(.booted) .boot__hi { animation: boot-hi 2.8s var(--ease-out) both; }
+  html.cold .help::before { animation-delay: 5.3s; } /* on a first load the ? pings after the welcome, even if it was skipped */
+}
+@keyframes boot { 0%, 40% { background: var(--phone-ink); } 55%, 86% { background: var(--color-paper-2); opacity: 1; } 100% { background: var(--color-paper-2); opacity: 0; visibility: hidden; } }
+@keyframes boot-mark { 0%, 8% { opacity: 0; transform: scale(0.94); } 22%, 36% { opacity: 1; transform: none; } 46%, 100% { opacity: 0; transform: none; } }
+@keyframes boot-hi { 0%, 48% { opacity: 0; transform: translateY(10px); } 60%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+/* ── Plugged in (laptop): a cable runs out of the bottom of the phone and off the page ── */
+.cable { display: none; }
+@media (min-width: 56.0625rem) {
+  .stage { --cable-room: 72px; overflow-y: clip; }
+  .phone-slot { margin-bottom: var(--cable-room); } /* the phone sits a little higher so its cable shows */
+  .cable { position: absolute; display: block; top: 100%; left: 50%; width: 120px; height: 480px; translate: -50% 0; pointer-events: none; }
+}
+.cable__cord { fill: none; stroke: var(--cable-ink); stroke-width: 11; stroke-linecap: round; }
+.cable__relief { fill: var(--cable-ink); }
+.cable__plug { fill: var(--cable-plug); }
 .homebar { position: absolute; z-index: 7; bottom: 8px; left: 50%; width: 134px; height: 5px; translate: -50% 0; border-radius: 3px; background: var(--homebar-ink); pointer-events: none; }
 /* the phone scrolls on its own; the page around it does not drive it */
 .viewport { position: absolute; z-index: 0; inset: 56px 0 0 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
@@ -188,7 +221,7 @@ button, input, select, textarea { font: inherit; }
 @media (hover: hover) { .help:hover { background: color-mix(in oklab, var(--color-accent) 16%, var(--color-paper-2)); } }
 
 .co-sec { padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
-.co-sec h3, .co-sec__head h3 { font-weight: 500; font-size: 13px; letter-spacing: 0; color: var(--color-muted); margin-bottom: var(--space-sm); }
+.co-sec h3, .co-sec__head h3 { font-weight: 700; font-size: 20px; letter-spacing: -0.01em; color: var(--color-ink); margin-bottom: var(--space-sm); } /* bigger, bold titles (Abhi's pick B, 2026-12-15) */
 .co-sec h3.sub { margin-top: var(--space-lg); }
 
 .item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; }
@@ -200,8 +233,8 @@ button, input, select, textarea { font: inherit; }
 .about summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); min-height: 48px; padding: var(--space-sm) var(--space-md); cursor: pointer; list-style: none; font-weight: 700; font-size: 15px; line-height: 1.3; }
 .about summary::-webkit-details-marker { display: none; }
 .about p { margin: 0; padding: 0 var(--space-md) var(--space-md); color: var(--color-ink-2); font-size: 14px; }
-.shipto { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); font-size: 14px; }
-.shipto span { color: var(--color-muted); }
+.shipto { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-lg); font-size: 14px; }
+.shipto span { font-family: var(--font-phone); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-ink); } /* reads as a title, like the section titles (Abhi, 2026-12-15) */
 .shipto b { font-weight: 500; }
 
 .plus { flex: none; position: relative; width: 12px; height: 12px; }
@@ -438,6 +471,7 @@ details[open]:not(.is-closing) > summary .plus::after { transform: rotate(0deg);
   .spinner { animation-duration: 2s; }
   .skel { animation: none; }
   .thread li.is-shown, .thread li.is-typing::after { animation: none; }
+  .steps::after, .steps span { transition-duration: 1ms; }
   .help::before { animation: none; }
 }
 .is-playing + .thread__who { opacity: 0; }
