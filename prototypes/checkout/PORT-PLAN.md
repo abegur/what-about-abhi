@@ -127,7 +127,7 @@ From Abhi's look at the preview:
 - The receipt's LinkedIn link goes to `linkedin.com/in/abhi-begur-1a9197156`.
 - Dashboard on a phone: What checkouts open scrolls inside its box; the easter egg tiles stack so "Typed BREAKCHECKOUT" fits.
 - The promo code is a real easter egg now (Abhi's call): the Summary's Promo row stays hidden until someone types BREAKCHECKOUT, which answers "Applied. You broke checkout." The clue is the intro line, which Abhi reworded to "I BREAKCHECKOUT so you don’t have to.", with the code in a dashed code box (code font) that keeps the "I" on its line. A finder is a visit that typed the code: the dashboard compares them with everyone else, and its first tile reads "Opened the promo box". Prototype changed first, then the site.
-- Abhi: run `supabase/migrations/20261215120000_easter_eggs_found.sql` in the SQL editor so Track your order's "Easter eggs found" counts the same way. Until then it counts visits that opened the box.
+- Abhi ran `supabase/migrations/20261215120000_easter_eggs_found.sql` on 2026-12-15, so Track your order's "Easter eggs found" counts the same way. Checked the same day: it reports 1, the one visit that typed the code (the old rule would have said 2), and the public key is still refused.
 
 ## Open decisions
 
