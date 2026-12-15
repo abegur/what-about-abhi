@@ -199,7 +199,8 @@ export function summarize(events: RawEvent[], now: Date = new Date(), capped = f
   })
 
   // ── Easter eggs ─────────────────────────────────────────────────────────────
-  const finders = sessions.filter((s) => s.promoFound), nonFinders = sessions.filter((s) => !s.promoFound)
+  // The code is hidden until someone types it, so a finder is a visit that typed BREAKCHECKOUT.
+  const finders = sessions.filter((s) => s.promoMatched), nonFinders = sessions.filter((s) => !s.promoMatched)
   const rate = (list: Session[]) => share(list.filter((s) => s.checkoutAt !== null).length, list.length)
 
   const latest = [...sessions].sort((a, b) => b.start - a.start).slice(0, 50)
@@ -223,9 +224,9 @@ export function summarize(events: RawEvent[], now: Date = new Date(), capped = f
     by_source: segment(sessions, (s) => s.source),
     by_layout: segment(sessions, (s) => s.layout),
     easter_eggs: {
-      found: finders.length,
+      found: sessions.filter((s) => s.promoFound).length,
       tried: sessions.filter((s) => s.promoTried).length,
-      matched: sessions.filter((s) => s.promoMatched).length,
+      matched: finders.length,
       finders_conversion: rate(finders),
       others_conversion: rate(nonFinders),
     },

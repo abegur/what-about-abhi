@@ -27,7 +27,7 @@
 
   <section id="hero-section" class="intro">
     <h1>Hello, I’m Abhi Begur.</h1>
-    <p class="lead">Software engineer in test &amp; creative thinker. I break checkout so you don’t have to. Here’s mine.</p>
+    <p class="lead">Software engineer in test &amp; creative thinker. I&nbsp;<span class="code">BREAKCHECKOUT</span> so you don’t have to. Here’s mine.</p>
     <ol class="steps" aria-label="Checkout steps">
       <li><a href="#s-order" data-goto="s-order"><span>Your order</span></a></li>
       <li><a href="#s-addons" data-goto="s-addons"><span>Add-ons</span></a></li>
@@ -155,7 +155,7 @@
               <div><dt>Nightly regression time</dt><dd>−50%</dd></div>
               <div><dt>Shipping</dt><dd>Free</dd></div>
               <div><dt>Tax</dt><dd>$0</dd></div>
-              <div><dt>Promo <span class="code">BREAKCHECKOUT</span></dt><dd>Applied</dd></div>
+              <div id="promo-row" hidden><dt>Promo <span class="code">BREAKCHECKOUT</span></dt><dd>Applied</dd></div>
               <div class="total"><dt>Total</dt><dd>Let’s talk</dd></div>
             </dl>
             <button class="btn btn--primary btn--block" type="button" id="pay" data-pay-btn>Get in touch</button>
@@ -689,7 +689,8 @@
   };
   bar.addEventListener("pointerup", release); bar.addEventListener("pointercancel", release);
 
-  // ── The promo code is the easter egg
+  // ── The promo code is the easter egg: hidden until someone types it (the clue is the intro line,
+  // "I BREAKCHECKOUT so you don’t have to"); then its row joins the summary. Any other code gets a fun fact.
   const FACTS = [
     "The first computer bug was an actual bug: a moth trapped in a relay at Harvard in 1947. 🐛",
     "Honey never spoils. Archaeologists have found 3,000-year-old honey in Egyptian tombs. 🍯",
@@ -702,7 +703,9 @@
     e.preventDefault();
     const code = $("#promo-input").value.trim().toUpperCase();
     if (!code) return;
-    $("#promo-out").textContent = code === "BREAKCHECKOUT" ? "Already applied." : "Invalid code. Fun fact instead: " + FACTS[Math.floor(Math.random() * FACTS.length)];
+    const found = code === "BREAKCHECKOUT";
+    if (found) $("#promo-row").hidden = false;
+    $("#promo-out").textContent = found ? "Applied. You broke checkout." : "Invalid code. Fun fact instead: " + FACTS[Math.floor(Math.random() * FACTS.length)];
   });
 
   // ── Paying means getting in touch: the padlock opens as you reach for it, a beat of processing, the receipt

@@ -121,6 +121,14 @@ Checks run 2026-12-15, every server pointed at a dead database address (`SUPABAS
 - Hallmark notes left as they are, all part of the approved prototype or checker blind spots: 39b (the `?` button already has a 44px tap area through `.help::after`; the project tiles are picture cards, not buttons), 44c and 79 (the intro column beside the phone ends above the fold), 81 (the wallet cards' faces are colour by design), 77 (one stage, not a strip of sections), 58 (it counts text inside closed dropdowns; a visitor sees 81 words on the first laptop screen).
 - Click-through tests, prototype against the site: laptop 21 checks and phone 19 checks behave the same; extra checks (hover lift, drag to close, phone swipe, reduced motion, landing from every old address) 15 the same. The only differences: the site's panel ids are the tracking ids (`pane-early-warning` where the prototype says `pane-ews`), `--s` reads `.8` for `0.8`, and two landings sit 1px apart. No page errors on the site.
 
+## After the preview (2026-12-15)
+
+From Abhi's look at the preview:
+- The receipt's LinkedIn link goes to `linkedin.com/in/abhi-begur-1a9197156`.
+- Dashboard on a phone: What checkouts open scrolls inside its box; the easter egg tiles stack so "Typed BREAKCHECKOUT" fits.
+- The promo code is a real easter egg now (Abhi's call): the Summary's Promo row stays hidden until someone types BREAKCHECKOUT, which answers "Applied. You broke checkout." The clue is the intro line, which Abhi reworded to "I BREAKCHECKOUT so you don’t have to.", with the code in a dashed code box (code font) that keeps the "I" on its line. A finder is a visit that typed the code: the dashboard compares them with everyone else, and its first tile reads "Opened the promo box". Prototype changed first, then the site.
+- Abhi: run `supabase/migrations/20261215120000_easter_eggs_found.sql` in the SQL editor so Track your order's "Easter eggs found" counts the same way. Until then it counts visits that opened the box.
+
 ## Open decisions
 
 1. ~~Fonts~~: decided, self-hosted Satoshi and Boska.

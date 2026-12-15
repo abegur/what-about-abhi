@@ -84,14 +84,14 @@ Features:
 - **Each checkout's path:** what was opened, in order, and the time to Get in touch (scrolls inside its box)
 - **What people open:** projects with GitHub click-through, experience cards, add-ons, and the rows read inside cards
 - **Conversion by source and layout**
-- **Easter egg:** how many found the promo code box, tried a code, and typed BREAKCHECKOUT, and whether finders get in touch more often
+- **Easter egg:** how many opened the promo code box, tried a code, and typed BREAKCHECKOUT (the finders), and whether finders get in touch more often
 - **Latest visits:** the last 50, with time, landing address, source, layout, whether they got in touch, and what they opened (scrolls inside its box)
 
 ### Public Numbers (Track your order)
 
 Visible to all visitors in the Track your order sheet (`/insights` opens it). Served by `/api/stats` from `public_stats()` in Postgres: totals only, cached for five minutes.
 
-- Visitors this month, most opened experience, most opened project, easter eggs found
+- Visitors this month, most opened experience, most opened project, easter eggs found (visits that typed BREAKCHECKOUT)
 - Two Insights lines: "Before getting in touch, people most often open {name}." (after 3 checkouts) and "{percent}% of visits make it down to Get in touch." (after 20 visits)
 - Until there is enough data, a line keeps its loading bar under "Still counting. Check back soon."
 
@@ -99,7 +99,7 @@ Visible to all visitors in the Track your order sheet (`/insights` opens it). Se
 
 ## Easter Eggs
 
-The checkout has one: the promo code box in Summary. Typing BREAKCHECKOUT answers "Already applied."; any other code gets a fun fact instead.
+The checkout has one: the promo code box in Summary. The code is hidden in plain sight in the intro line ("I BREAKCHECKOUT so you don’t have to.", with the code in a dashed code box). Typing BREAKCHECKOUT answers "Applied. You broke checkout." and adds the Promo row to the Summary, which stays hidden until then; any other code gets a fun fact instead.
 
 ---
 

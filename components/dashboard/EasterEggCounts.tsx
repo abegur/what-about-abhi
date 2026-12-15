@@ -1,7 +1,7 @@
 'use client'
 // components/dashboard/EasterEggCounts.tsx
-// The promo code easter egg: who found the box, who tried a code, who typed BREAKCHECKOUT,
-// and whether finders get in touch more often than everyone else.
+// The promo code easter egg: who opened the box, who tried a code, who typed BREAKCHECKOUT (the
+// finders: the code is hidden until typed), and whether finders get in touch more often than everyone else.
 
 import type { DashboardReport } from '@/types/analytics'
 import { summary } from '@/lib/data'
@@ -9,7 +9,7 @@ import { count, pct } from './labels'
 
 export default function EasterEggCounts({ eggs }: { eggs: DashboardReport['easter_eggs'] }) {
   const tiles = [
-    { label: 'Found the promo box', value: count(eggs.found) },
+    { label: 'Opened the promo box', value: count(eggs.found) },
     { label: 'Tried a code', value: count(eggs.tried) },
     { label: `Typed ${summary.promoCode}`, value: count(eggs.matched) },
   ]

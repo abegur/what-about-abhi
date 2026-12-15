@@ -113,7 +113,7 @@ export function SummarySection() {
         {summary.rows.map((r) => (
           <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>
         ))}
-        <div><dt>{summary.promoRow.label} <span className="code">{summary.promoCode}</span></dt><dd>{summary.promoRow.value}</dd></div>
+        <div id="promo-row" hidden><dt>{summary.promoRow.label} <span className="code">{summary.promoCode}</span></dt><dd>{summary.promoRow.value}</dd></div>
         <div className="total"><dt>Total</dt><dd>{summary.total}</dd></div>
       </dl>
       <button className="btn btn--primary btn--block" type="button" id="pay" data-pay-btn data-track="checkout" data-track-from="summary">{summary.cta}</button>

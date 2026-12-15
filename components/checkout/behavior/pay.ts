@@ -1,5 +1,5 @@
 // components/checkout/behavior/pay.ts
-// The promo code is the easter egg. Paying means getting in touch: the padlock opens as you
+// The promo code is the easter egg: its summary row stays hidden until someone types it. Paying means getting in touch: the padlock opens as you
 // reach for the button, a beat of processing, then the receipt with the contact details.
 // Ported from the prototype's promo, nearLock(), openReceipt(), closeReceipt() and pay buttons.
 
@@ -15,7 +15,9 @@ export function setupPay(ctx: Ctx, promo: PromoText, facts: string[], sheet: { c
     e.preventDefault();
     const code = $<HTMLInputElement>("#promo-input").value.trim().toUpperCase();
     if (!code) return;
-    $("#promo-out").textContent = code === promo.code ? promo.applied : promo.invalid + facts[Math.floor(Math.random() * facts.length)];
+    const found = code === promo.code; // the row stays hidden until someone types the code
+    if (found) $<HTMLElement>("#promo-row").hidden = false;
+    $("#promo-out").textContent = found ? promo.applied : promo.invalid + facts[Math.floor(Math.random() * facts.length)];
   }, { signal });
 
   const nearLock = (on: boolean) => {

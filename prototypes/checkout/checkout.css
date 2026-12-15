@@ -80,6 +80,7 @@
 .intro { max-width: 34rem; padding-top: var(--space-lg); }
 .intro h1 { font-size: clamp(2rem, min(2.6vw + 0.9rem, 6.5vh), 3.5rem); line-height: 1.02; max-width: 11ch; }
 .intro .lead { margin-top: var(--space-md); color: var(--color-ink-2); font-size: clamp(1rem, 0.55rem + 1.1vh, 1.125rem); max-width: 22rem; }
+.intro .lead .code { font-family: var(--font-outlier); font-size: 0.89em; letter-spacing: 0.02em; color: var(--color-ink); white-space: nowrap; margin-inline: 0.15em; padding: 0.12em 0.45em; border: 1px dashed var(--color-muted); border-radius: 6px; background: var(--color-paper-2); } /* the promo code as a coupon chip: reads as code and stands apart from the "I" */
 
 .steps { list-style: none; margin: clamp(var(--space-md), 4vh, var(--space-xl)) 0 0; padding: 0; display: grid; gap: 0; max-width: 280px; counter-reset: step; }
 .steps a { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; padding: var(--step-pad) 0 var(--step-pad) var(--space-md); color: var(--color-muted); text-decoration: none; transition: color var(--dur-long) var(--ease-out); }
@@ -226,6 +227,7 @@ details[open]:not(.is-closing) > summary .plus::after { transform: rotate(0deg);
 .promo__out:empty { display: none; }
 .summary { display: grid; gap: var(--space-xs); margin: 0 0 var(--space-md); font-size: 13.5px; }
 .summary > div { display: flex; justify-content: space-between; gap: var(--space-md); }
+.summary > div[hidden] { display: none; }
 .summary dt { color: var(--color-ink-2); }
 .summary dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
 .summary .code { font-family: var(--font-outlier); font-size: 12px; letter-spacing: 0.02em; color: var(--color-ink); }

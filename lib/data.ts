@@ -38,7 +38,9 @@ export type StepId = "order" | "addons" | "pay" | "summary" | "track";
 
 export const intro = {
   heading: "Hello, I’m Abhi Begur.",
-  lead: "Software engineer in test & creative thinker. I break checkout so you don’t have to. Here’s mine.",
+  // Abhi's wording, 2026-12-15: the promo code sits in the line (set in the code font) as the easter egg's clue.
+  // The no-break space keeps the "I" on the same line as the code.
+  lead: { before: "Software engineer in test & creative thinker. I\u00a0", after: " so you don’t have to. Here’s mine." },
 };
 
 export const checkoutSteps: { step: StepId; label: string }[] = [
@@ -267,7 +269,7 @@ export const wallet: WalletCard[] = [
 
 export const summary = {
   promoCode: "BREAKCHECKOUT",
-  promoApplied: "Already applied.",
+  promoApplied: "Applied. You broke checkout.", // approved by Abhi on 2026-12-15; the Promo row shows only once the code is found
   promoInvalid: "Invalid code. Fun fact instead: ",
   rows: [
     { label: "Nightly regression time", value: "−50%" },

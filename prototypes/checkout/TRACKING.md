@@ -23,8 +23,8 @@ Every event keeps the existing shape (`event_name`, `page_path`, `session_id`, `
 | `experience_open` | A wallet card opens its sheet | `card`, `via` |
 | `experience_detail_open` | A row inside a card's sheet opens | `card`, `detail` (e.g. `nightly-regression`) |
 | `track_order_open` | Track your order opens | `via` |
-| `promo_open` | The promo code box opens (the easter egg is found) | none |
-| `promo_try` | A code is submitted | `matched` (true only for BREAKCHECKOUT). The typed text is never stored |
+| `promo_open` | The promo code box opens | none |
+| `promo_try` | A code is submitted | `matched` (true only for BREAKCHECKOUT: the easter egg is found). The typed text is never stored |
 | **`checkout`** | Get in touch is pressed | `from` (`summary` or `paybar`) |
 | `contact_click` | Email or LinkedIn is clicked on the receipt | `channel` (`email` or `linkedin`) |
 
@@ -50,12 +50,12 @@ Ids: projects `what-about-abhi`, `brewme`, `nba-forecast`, `otree-visual-markets
 - Projects with GitHub click-through (GitHub clicks divided by opens).
 - Rankings: add-ons, experience cards, details read inside cards.
 - Conversion by source and by layout.
-- Easter eggs found, and whether finders check out more often.
+- Easter eggs found (typed BREAKCHECKOUT; the code is hidden until then), and whether finders check out more often.
 - Session list with a checked-out flag.
 
 ## Public numbers (the Track your order sheet)
 
-Visitors this month, Most opened experience, Most opened project, Easter eggs found (Abhi chose both "most opened" rows on 2026-12-14). Served by `/api/stats`.
+Visitors this month, Most opened experience, Most opened project, Easter eggs found (Abhi chose both "most opened" rows on 2026-12-14; on 2026-12-15 he made "found" mean typing BREAKCHECKOUT, not opening the box). Served by `/api/stats`.
 
 Two Insights lines under them (wording approved 2026-12-15): "Before getting in touch, people most often open {name}." (from 3 checkouts) and "{percent}% of visits make it down to Get in touch." (from 20 visits). Until there is enough data, a line keeps its loading bar under "Still counting. Check back soon." 
 

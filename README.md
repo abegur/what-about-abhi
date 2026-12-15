@@ -168,7 +168,7 @@ CREATE TABLE page_events (
 -- Indexes on: created_at, event_name, session_id
 ```
 
-`supabase/migrations/20261215000000_analytics_v2.sql` adds row-level security (server-only access), an index for the checkout's events, and `public_stats()`. Run it once in the Supabase SQL editor; it is safe to run again.
+`supabase/migrations/20261215000000_analytics_v2.sql` adds row-level security (server-only access), an index for the checkout's events, and `public_stats()`. `supabase/migrations/20261215120000_easter_eggs_found.sql` then makes "Easter eggs found" count visits that typed the code. Run them once, in that order, in the Supabase SQL editor; both are safe to run again.
 
 ### Setup
 
@@ -179,7 +179,7 @@ CREATE TABLE page_events (
    npx ts-node --project tsconfig.node.json scripts/setup-supabase.ts
    ```
 4. Paste the printed SQL into the [Supabase SQL editor](https://supabase.com/dashboard/project/_/sql)
-5. Then run `supabase/migrations/20261215000000_analytics_v2.sql` there too (the Track your order numbers need it)
+5. Then run `supabase/migrations/20261215000000_analytics_v2.sql` and `supabase/migrations/20261215120000_easter_eggs_found.sql` there too, in that order (the Track your order numbers need them)
 
 ### Accessing the Dashboard
 

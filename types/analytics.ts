@@ -50,6 +50,7 @@ export interface DashboardReport {
   details: { card: string; detail: string; people: number }[]
   by_source: Segment[]
   by_layout: Segment[]
+  // found = opened the promo box; matched = typed BREAKCHECKOUT (the finders the two rates compare)
   easter_eggs: { found: number; tried: number; matched: number; finders_conversion: number; others_conversion: number }
   /** Latest 50 sessions. */
   sessions: {

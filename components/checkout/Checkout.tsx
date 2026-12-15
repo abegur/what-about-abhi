@@ -77,7 +77,7 @@ export default function Checkout({ entry }: { entry?: Entry }) {
       <main className="container stage">
         <section id="hero-section" className="intro">
           <h1>{intro.heading}</h1>
-          <p className="lead">{intro.lead}</p>
+          <p className="lead">{intro.lead.before}<span className="code">{summary.promoCode}</span>{intro.lead.after}</p>
           <Steps />
         </section>
         <Phone />
