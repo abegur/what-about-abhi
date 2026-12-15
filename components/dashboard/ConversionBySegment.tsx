@@ -15,18 +15,18 @@ function SegmentTable({ title, rows, name }: { title: string; rows: Segment[]; n
           <thead>
             <tr className="text-warm/40 text-xs text-left">
               <th className="font-normal pb-2">{title.replace(/^By (\w)/, (_, c: string) => c.toUpperCase())}</th>
-              <th className="font-normal pb-2 text-right">Visits</th>
-              <th className="font-normal pb-2 text-right">Checkouts</th>
-              <th className="font-normal pb-2 text-right">Rate</th>
+              <th className="font-normal pb-2 pl-3 text-right whitespace-nowrap">Visits</th>
+              <th className="font-normal pb-2 pl-3 text-right whitespace-nowrap">Checkouts</th>
+              <th className="font-normal pb-2 pl-3 text-right whitespace-nowrap">Rate</th>
             </tr>
           </thead>
           <tbody className="tabular-nums">
             {rows.map((r) => (
               <tr key={r.key} className="border-t border-warm/5">
                 <td className="py-2 text-warm/80">{name(r.key)}</td>
-                <td className="py-2 text-right text-warm/70">{count(r.sessions)}</td>
-                <td className="py-2 text-right text-warm/70">{count(r.checkouts)}</td>
-                <td className="py-2 text-right text-warm/70">{pct(r.rate)}</td>
+                <td className="py-2 pl-3 text-right text-warm/70 tabular-nums whitespace-nowrap">{count(r.sessions)}</td>
+                <td className="py-2 pl-3 text-right text-warm/70 tabular-nums whitespace-nowrap">{count(r.checkouts)}</td>
+                <td className="py-2 pl-3 text-right text-warm/70 tabular-nums whitespace-nowrap">{pct(r.rate)}</td>
               </tr>
             ))}
           </tbody>

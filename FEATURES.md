@@ -52,7 +52,7 @@ All events are fire-and-forget (never block the visit). Each tracked element in 
 | Event | Trigger |
 |-------|---------|
 | `page_view` | The page loads, with where the visit came from (LinkedIn, GitHub, Google, direct, other), the address it landed on, and phone or laptop layout |
-| `page_exit` | The tab is hidden or closed, with seconds on the site and the furthest step reached |
+| `page_exit` | The tab is hidden or closed, with the seconds the page was on screen (a background tab adds nothing) and the furthest step reached |
 | `section_view` | A checkout step first comes into view |
 | `project_open`, `project_github_click` | A project sheet opens; its GitHub link is clicked |
 | `experience_open`, `experience_detail_open` | A wallet card opens; a row inside it opens |
@@ -70,10 +70,11 @@ Dropdowns count only when they open. A sheet opened by an old address (`/insight
 
 ### Never Tracked
 - `/dashboard` and `/exercise-tracker` are private: their layouts load no analytics code, and `/api/track` refuses any event from those paths
+- Only www.abhibegur.com is recorded: Vercel preview links, Vercel's own check of each new deployment and local servers send nothing
 
 ### Pause Tracking
 - The dashboard has a "Pause Tracking" toggle so the owner's own interactions are not recorded
-- State persists across tabs and refreshes via `localStorage`
+- State persists across tabs and refreshes via `localStorage`, in that browser only (pause each browser and phone)
 - Can also be toggled from the browser console on any page
 
 ### Private Dashboard (`/dashboard`)
@@ -81,7 +82,7 @@ Dropdowns count only when they open. A sheet opened by an old address (`/insight
 Password-protected. The password is checked only on the server (`/api/dashboard-login`), which sets an httpOnly session cookie for a week; `/api/analytics` requires that cookie. A Sign out button clears it. The numbers are counted from every checkout event, read a page at a time, so totals are not capped at 1,000 rows.
 
 Features:
-- **Top row:** visitors, checkouts, conversion rate, median time on site
+- **Top row:** visitors, checkouts, conversion rate, median time on site (time the page was on screen)
 - **Visits and checkouts:** daily line chart for the last 30 days (Pacific time)
 - **How far visits get:** share of visits that saw each checkout step
 - **What checkouts open:** for each card, project and add-on, the share of visitors who opened it before getting in touch, next to everyone else
@@ -90,6 +91,7 @@ Features:
 - **Conversion by source and layout**
 - **Easter egg:** how many opened the promo code box, tried a code, and typed BREAKCHECKOUT (the finders), and whether finders get in touch more often
 - **Latest visits:** the last 50, with time, landing address, source, layout, whether they got in touch, and what they opened (scrolls inside its box)
+- **On a phone:** the buttons sit under the title, nothing runs off the screen, and the password field is 16px so an iPhone does not zoom the page in
 
 ### Public Numbers (Track your order)
 

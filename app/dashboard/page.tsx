@@ -54,6 +54,7 @@ function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
         <p className="text-terracotta text-xs tracking-[0.3em] uppercase mb-3">Dashboard</p>
         <h1 className="font-serif text-3xl text-cream mb-8">Enter password</h1>
         <form onSubmit={submit} className="space-y-4">
+          {/* 16px text: an iPhone zooms the page in on a smaller field and stays zoomed after signing in */}
           <input
             type="password"
             value={input}
@@ -62,7 +63,7 @@ function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
             autoFocus
             className={`
               w-full bg-surface border rounded-xl px-4 py-3 text-warm
-              placeholder-warm/25 outline-none text-sm
+              placeholder-warm/25 outline-none text-base
               transition-colors duration-200
               ${error ? 'border-red-500/50' : 'border-warm/10 focus:border-terracotta/50'}
             `}
@@ -86,7 +87,7 @@ function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
 // and scrolls inside it, so a long list never stretches the page
 function Section({ title, note, fill, children }: { title: string; note?: string; fill?: boolean; children: React.ReactNode }) {
   return (
-    <div className={`bg-surface border border-warm/5 rounded-2xl p-6${fill ? ' flex flex-col' : ''}`}>
+    <div className={`bg-surface border border-warm/5 rounded-2xl p-5 sm:p-6${fill ? ' flex flex-col' : ''}`}>
       <h2 className="text-cream text-sm font-medium">{title}</h2>
       {note && <p className="text-warm/35 text-xs mt-1">{note}</p>}
       {fill ? (
@@ -144,12 +145,13 @@ function DashboardContent({ onSignedOut }: { onSignedOut: () => void }) {
     : null
 
   return (
-    <div className="min-h-screen px-6 py-12 max-w-7xl mx-auto space-y-6">
+    <div className="min-h-screen px-4 py-8 sm:px-6 sm:py-12 max-w-7xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex items-end justify-between mb-8">
+      {/* On a phone the buttons sit under the title; beside it they ran off the screen and let the page slide sideways */}
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-8">
         <div>
           <p className="text-terracotta text-xs tracking-[0.3em] uppercase mb-2">Internal</p>
-          <h1 className="font-serif text-5xl text-cream">Analytics</h1>
+          <h1 className="font-serif text-4xl sm:text-5xl text-cream">Analytics</h1>
           {lastUpdated && data && (
             <p className="text-warm/30 text-xs mt-2">
               Last fetched at {lastUpdated} · {count(data.events_read)} events · {count(data.short_sessions)} visits under 5 seconds left out
@@ -157,10 +159,10 @@ function DashboardContent({ onSignedOut }: { onSignedOut: () => void }) {
             </p>
           )}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 sm:shrink-0">
           <button
             onClick={toggleTracking}
-            className={`text-sm px-4 py-1.5 rounded-full border transition-all duration-200 ${
+            className={`text-sm whitespace-nowrap px-4 py-1.5 rounded-full border transition-all duration-200 ${
               paused
                 ? 'border-terracotta/60 text-terracotta hover:bg-terracotta hover:text-background'
                 : 'border-warm/10 text-warm/50 hover:border-warm/30 hover:text-warm'
@@ -170,13 +172,13 @@ function DashboardContent({ onSignedOut }: { onSignedOut: () => void }) {
           </button>
           <button
             onClick={fetchData}
-            className="text-sm px-4 py-1.5 border border-warm/10 text-warm/50 rounded-full hover:border-terracotta/40 hover:text-warm transition-all duration-200"
+            className="text-sm whitespace-nowrap px-4 py-1.5 border border-warm/10 text-warm/50 rounded-full hover:border-terracotta/40 hover:text-warm transition-all duration-200"
           >
             Refresh
           </button>
           <button
             onClick={signOut}
-            className="text-sm px-4 py-1.5 border border-warm/10 text-warm/50 rounded-full hover:border-terracotta/40 hover:text-warm transition-all duration-200"
+            className="text-sm whitespace-nowrap px-4 py-1.5 border border-warm/10 text-warm/50 rounded-full hover:border-terracotta/40 hover:text-warm transition-all duration-200"
           >
             Sign out
           </button>

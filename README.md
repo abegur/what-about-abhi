@@ -93,7 +93,7 @@ components/
   AnalyticsProvider.tsx # Mounts page view tracking in the checkout's layout
   PageWrapper.tsx       # Page fade-in used by the exercise tracker
 hooks/
-  usePageView.ts        # Fires page_view (source, entry, layout) and page_exit (seconds, furthest step)
+  usePageView.ts        # Fires page_view (source, entry, layout) and page_exit (seconds on screen, furthest step)
 lib/
   data.ts               # Every word the checkout shows lives here
   analytics.ts          # track(): fire-and-forget event client (session, visitor id, pause switch)
@@ -143,7 +143,7 @@ Every event carries `metadata.v = 2` (the checkout site) and a random `visitor_i
 | Event | When |
 |-------|------|
 | `page_view` | The page loads: `source` (linkedin, github, google, direct, other), `entry`, `layout` (frame or mobile) |
-| `page_exit` | The tab is hidden or closed: `seconds`, `furthest_step` |
+| `page_exit` | The tab is hidden or closed: `seconds` (time the page was on screen; time in a background tab is not counted), `furthest_step` |
 | `section_view` | A checkout step first comes into view: `step` |
 | `project_open` / `project_github_click` | A project sheet opens / its GitHub link is clicked |
 | `experience_open` / `experience_detail_open` | A wallet card opens / a row inside it opens |
@@ -189,9 +189,11 @@ Navigate to `/dashboard` and enter the password from `DASHBOARD_PASSWORD` in you
 
 The dashboard and the exercise tracker are never tracked: their layouts load no analytics code, and `/api/track` refuses events from their paths.
 
+Only visits to www.abhibegur.com (or abhibegur.com) are recorded. Vercel preview links, Vercel's own check of each new deployment and local servers send nothing (`TRACKED_HOSTS` in `types/analytics.ts`, checked in the browser and again in `/api/track`).
+
 To stop your own interactions from being recorded (e.g. while reviewing the dashboard), click **"Pause Tracking"** in the dashboard header. The button turns terracotta to indicate tracking is off. Click **"Resume Tracking"** to re-enable it.
 
-The paused state persists across tabs and page refreshes via `localStorage`. You can also toggle it from the browser console on any page:
+The paused state persists across tabs and page refreshes via `localStorage`, in that browser only: pause each browser and phone you use. You can also toggle it from the browser console on any page:
 
 ```js
 localStorage.setItem('ab_tracking_paused', 'true')   // pause

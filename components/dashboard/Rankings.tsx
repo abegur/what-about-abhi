@@ -35,18 +35,18 @@ export default function Rankings({ report }: { report: DashboardReport }) {
             <thead>
               <tr className="text-warm/40 text-xs text-left">
                 <th className="font-normal pb-2">Project</th>
-                <th className="font-normal pb-2 text-right">Opened</th>
-                <th className="font-normal pb-2 text-right">GitHub</th>
-                <th className="font-normal pb-2 text-right">Click-through</th>
+                <th className="font-normal pb-2 pl-3 text-right whitespace-nowrap">Opened</th>
+                <th className="font-normal pb-2 pl-3 text-right whitespace-nowrap">GitHub</th>
+                <th className="font-normal pb-2 pl-3 text-right whitespace-nowrap">Click-through</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
               {report.projects.map((p) => (
                 <tr key={p.project} className="border-t border-warm/5">
                   <td className="py-2 text-warm/80">{labels.project(p.project)}</td>
-                  <td className="py-2 text-right text-warm/70">{count(p.opened)}</td>
-                  <td className="py-2 text-right text-warm/70">{count(p.github)}</td>
-                  <td className="py-2 text-right text-warm/70">{p.opened ? pct(p.click_through) : 'n/a'}</td>
+                  <td className="py-2 pl-3 text-right text-warm/70 tabular-nums whitespace-nowrap">{count(p.opened)}</td>
+                  <td className="py-2 pl-3 text-right text-warm/70 tabular-nums whitespace-nowrap">{count(p.github)}</td>
+                  <td className="py-2 pl-3 text-right text-warm/70 tabular-nums whitespace-nowrap">{p.opened ? pct(p.click_through) : 'n/a'}</td>
                 </tr>
               ))}
             </tbody>

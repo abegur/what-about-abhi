@@ -13,7 +13,7 @@ export default function SessionTable({ sessions }: { sessions: DashboardReport['
   return (
     // Capped height: the rows scroll inside the box, under a header that stays put
     <div className="overflow-auto max-h-[30rem] [scrollbar-width:thin] [scrollbar-color:rgba(184,175,165,0.3)_transparent]">
-      <table className="w-full text-sm min-w-[760px]">
+      <table className="w-full text-sm min-w-[760px] whitespace-nowrap">
         <thead>
           <tr className="border-b border-warm/5">
             {['Started', 'Time', 'Landed on', 'From', 'Layout', 'Got in touch', 'Opened'].map((h) => (

@@ -22,6 +22,10 @@ export const EVENT_NAMES = [
 
 export type EventName = (typeof EVENT_NAMES)[number]
 
+// Only visits to the real site are recorded. Preview links, Vercel's own check of each new deployment
+// (it opens the site the moment a deploy is ready) and local servers are not (2026-12-15).
+export const TRACKED_HOSTS: readonly string[] = ['www.abhibegur.com', 'abhibegur.com']
+
 // ── The private dashboard (/api/analytics), counted from the checkout's events ──
 // Built by lib/analyticsSummary.ts. People are counted (sessions), not clicks; shares are 0 to 1.
 // Item keys: "project:brewme", "card:aws", "addon:traveling", "about", "help", "track", "promo",

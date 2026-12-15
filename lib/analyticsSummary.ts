@@ -31,6 +31,7 @@ interface Session {
   start: number
   end: number
   exitSeconds: number
+  exited: boolean // a page_exit arrived, so exitSeconds is the on-screen time
   source: string | null
   layout: string | null
   entry: string | null
@@ -110,7 +111,7 @@ export function summarize(events: RawEvent[], now: Date = new Date(), capped = f
     let s = all.get(e.session_id)
     if (!s) {
       s = {
-        id: e.session_id, visitor: str(m.visitor_id) ?? e.session_id, start: t, end: t, exitSeconds: 0,
+        id: e.session_id, visitor: str(m.visitor_id) ?? e.session_id, start: t, end: t, exitSeconds: 0, exited: false,
         source: null, layout: null, entry: null, checkoutAt: null, checkoutFrom: null, steps: new Set(),
         opened: [], promoFound: false, promoTried: false, promoMatched: false,
       }
@@ -122,7 +123,7 @@ export function summarize(events: RawEvent[], now: Date = new Date(), capped = f
         s.source ??= str(m.source); s.layout ??= str(m.layout); s.entry ??= str(m.entry) ?? e.page_path
         break
       case 'page_exit':
-        if (typeof m.seconds === 'number' && m.seconds > s.exitSeconds) s.exitSeconds = m.seconds
+        if (typeof m.seconds === 'number') { s.exited = true; if (m.seconds > s.exitSeconds) s.exitSeconds = m.seconds }
         break
       case 'section_view':
         if (str(m.step)) s.steps.add(m.step as string)
@@ -140,8 +141,12 @@ export function summarize(events: RawEvent[], now: Date = new Date(), capped = f
     if (item && !s.opened.some((o) => o.item === item)) s.opened.push({ item, at: t })
   }
 
-  const seconds = (s: Session) => Math.max(s.exitSeconds, Math.round((s.end - s.start) / 1000))
-  const sessions = [...all.values()].filter((s) => seconds(s) >= SESSION_MIN_SECONDS)
+  // Which visits count matches public_stats() (the longer of page_exit's seconds and the events' span, at least
+  // 5 seconds). Time on site is page_exit's seconds, the on-screen time: the span also counts time the tab sat
+  // in the background, so it is only the fallback for a visit whose page_exit never arrived.
+  const span = (s: Session) => Math.round((s.end - s.start) / 1000)
+  const seconds = (s: Session) => (s.exited ? s.exitSeconds : span(s))
+  const sessions = [...all.values()].filter((s) => Math.max(s.exitSeconds, span(s)) >= SESSION_MIN_SECONDS)
   const checkedOut = sessions.filter((s) => s.checkoutAt !== null)
   const others = sessions.filter((s) => s.checkoutAt === null)
 

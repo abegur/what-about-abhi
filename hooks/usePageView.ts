@@ -2,6 +2,9 @@
 // hooks/usePageView.ts
 // page_view once per visit when the page loads; page_exit whenever the tab is hidden or closed
 // (sent as a beacon so it survives the tab closing). See prototypes/checkout/TRACKING.md.
+// page_exit's seconds are on-screen time: the clock runs only while the page is visible and carries
+// across reloads in the same tab, so a tab left in the background never adds time (fixed 2026-12-15:
+// a few tabs left open made the dashboard's median time on site read 43 minutes).
 // Use via AnalyticsProvider; do not call directly in layout.tsx (Server Component).
 
 import { useEffect } from 'react'
@@ -27,12 +30,20 @@ export function sourceOf(referrer: string, ownHost: string): 'linkedin' | 'githu
 // One page_view per page load, even when React runs effects twice in development
 let viewSent = false
 
+// The visit's on-screen time so far, kept with the visit (sessionStorage ends when the tab closes)
+const ON_SCREEN_KEY = 'ab_on_screen_ms'
+function onScreenSoFar(): number {
+  try { return Number(sessionStorage.getItem(ON_SCREEN_KEY)) || 0 } catch { return 0 }
+}
+function keepOnScreen(ms: number): void {
+  try { sessionStorage.setItem(ON_SCREEN_KEY, String(ms)) } catch {}
+}
+
 export function usePageView(): void {
   useEffect(() => {
     const entry = location.pathname
     if (EXCLUDED_PATHS.some((p) => entry.startsWith(p))) return
 
-    const start = Date.now()
     if (!viewSent) {
       viewSent = true
       track('page_view', entry, {
@@ -42,14 +53,20 @@ export function usePageView(): void {
       })
     }
 
-    const onHide = () => {
-      if (document.visibilityState !== 'hidden') return
+    // When the page came into view (null while it is hidden)
+    let shownAt: number | null = document.visibilityState === 'visible' ? Date.now() : null
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') { shownAt ??= Date.now(); return }
+      if (shownAt === null) return // already hidden: some browsers report it twice
+      const total = onScreenSoFar() + (Date.now() - shownAt)
+      shownAt = null
+      keepOnScreen(total)
       track('page_exit', location.pathname, {
-        seconds: Math.round((Date.now() - start) / 1000),
+        seconds: Math.round(total / 1000),
         furthest_step: furthestStep(),
       }, { beacon: true })
     }
-    document.addEventListener('visibilitychange', onHide)
-    return () => document.removeEventListener('visibilitychange', onHide)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
   }, [])
 }

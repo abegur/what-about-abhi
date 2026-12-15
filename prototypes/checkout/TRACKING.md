@@ -13,7 +13,7 @@ Every event keeps the existing shape (`event_name`, `page_path`, `session_id`, `
 | Event | Fires when | Metadata |
 |---|---|---|
 | `page_view` | The page loads | `source` (referrer: linkedin, github, google, direct, other), `entry` (address they landed on, e.g. `/projects`), `layout` (`frame` or `mobile`) |
-| `page_exit` | The tab closes or is hidden (sent with `navigator.sendBeacon`) | `seconds`, `furthest_step` |
+| `page_exit` | The tab closes or is hidden (sent with `navigator.sendBeacon`) | `seconds` (on-screen time so far this visit), `furthest_step` |
 | `section_view` | A checkout step first comes into view (inside the phone on desktop) | `step`: `order`, `addons`, `pay`, `summary`, `track` |
 | `project_open` | A project tile opens its sheet | `project`, `via` (`tap` or `link`) |
 | `project_github_click` | The GitHub link in a project sheet is clicked | `project` |

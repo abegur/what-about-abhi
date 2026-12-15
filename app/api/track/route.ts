@@ -2,11 +2,12 @@
 // Receives analytics events from the browser and writes them to Supabase.
 // Open to anyone, so it only accepts the event names in types/analytics.ts and small payloads.
 // The private pages (dashboard, exercise tracker) are never tracked, whatever a browser sends.
+// Only requests to the real site are written: preview links, Vercel's deploy checks and local servers are not.
 // Always answers 200: errors are logged on the server and never reach the visitor.
 
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
-import { EVENT_NAMES } from '@/types/analytics'
+import { EVENT_NAMES, TRACKED_HOSTS } from '@/types/analytics'
 
 const ALLOWED = new Set<string>(EVENT_NAMES)
 const MAX_METADATA_BYTES = 2048
@@ -17,11 +18,18 @@ function isPrivatePath(path: string): boolean {
   return PRIVATE_PATHS.some((p) => path === p || path.startsWith(`${p}/`) || path.startsWith(`${p}?`))
 }
 
+// The address the request was sent to (Vercel passes it on as x-forwarded-host), without a port
+function isTrackedHost(req: NextRequest): boolean {
+  const host = (req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? '').split(',')[0].trim().toLowerCase()
+  return TRACKED_HOSTS.includes(host.replace(/:\d+$/, ''))
+}
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 export async function POST(req: NextRequest) {
+  if (!isTrackedHost(req)) return NextResponse.json({ ok: true }, { headers: NO_STORE }) // quietly not recorded
   const body = await req.json().catch(() => null)
   if (!isPlainObject(body)) return NextResponse.json({ ok: false }, { headers: NO_STORE })
 

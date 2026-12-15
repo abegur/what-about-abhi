@@ -9,7 +9,7 @@
 //   It holds no personal data.
 // - metadata.v: the site version (2 = the checkout site), so old and new events never mix.
 
-import type { EventName } from '@/types/analytics'
+import { TRACKED_HOSTS, type EventName } from '@/types/analytics'
 
 const SITE_VERSION = 2
 
@@ -77,6 +77,7 @@ export function track(
   options: TrackOptions = {}
 ): void {
   if (typeof window === 'undefined') return
+  if (!TRACKED_HOSTS.includes(location.hostname)) return // previews, Vercel's checks and local servers
   if (isTrackingPaused()) return
   const session_id = getSessionId()
   if (!session_id) return
