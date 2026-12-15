@@ -2,7 +2,7 @@
 // ProgressStats.tsx — 4 KPI stat cards matching the site's dashboard card style.
 
 import type { TrainingPlan, WorkoutLog } from '../types'
-import { getCurrentWeek, daysUntilRace, weekActualMiles } from '../types'
+import { getCurrentWeek } from '../types'
 
 interface Props {
   trainingPlan: TrainingPlan[]
@@ -34,8 +34,6 @@ export default function ProgressStats({ trainingPlan, workoutLogs }: Props) {
     const start = new Date(w.week_start_date)
     return start > now
   }).length
-
-  const _ = weekActualMiles // used elsewhere, silence unused import
 
   const cards: StatCard[] = [
     {

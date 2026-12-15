@@ -105,6 +105,8 @@ function SessionCard({
 export default function ThisWeek({ trainingPlan, workoutLogs, isUnlocked, onLog }: Props) {
   const [showRunForm, setShowRunForm] = useState(false)
   const [showLiftForm, setShowLiftForm] = useState(false)
+  // Read the clock once when this card mounts (it remounts after every data reload).
+  const [now] = useState(() => Date.now())
 
   const currentWeek = getCurrentWeek(trainingPlan)
 
@@ -112,7 +114,7 @@ export default function ThisWeek({ trainingPlan, workoutLogs, isUnlocked, onLog 
     const firstWeek = trainingPlan[0]
     const daysToStart = firstWeek
       ? Math.ceil(
-          (parseLocalDate(firstWeek.week_start_date).getTime() - Date.now()) / (24 * 60 * 60 * 1000)
+          (parseLocalDate(firstWeek.week_start_date).getTime() - now) / (24 * 60 * 60 * 1000)
         )
       : null
 
