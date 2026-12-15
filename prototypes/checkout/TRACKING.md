@@ -57,6 +57,8 @@ Ids: projects `what-about-abhi`, `brewme`, `nba-forecast`, `otree-visual-markets
 
 Visitors this month, Most opened experience, Most opened project, Easter eggs found (Abhi chose both "most opened" rows on 2026-12-14). Served by `/api/stats`.
 
+Two Insights lines under them (wording approved 2026-12-15): "Before getting in touch, people most often open {name}." (from 3 checkouts) and "{percent}% of visits make it down to Get in touch." (from 20 visits). Until there is enough data, a line keeps its loading bar under "Still counting. Check back soon." 
+
 ## Build notes
 
 - Each trackable element carries a tag (`data-track="project_open" data-track-id="brewme"`); one shared listener sends it.

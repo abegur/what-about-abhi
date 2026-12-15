@@ -34,6 +34,31 @@ as $$
   ),
   taps as (
     select * from v2 where coalesce(metadata->>'via', 'tap') <> 'link'
+  ),
+  -- Visits as the dashboard counts them (lib/analyticsSummary.ts): visits under 5 seconds are left out.
+  -- seconds is checked to be a number first, so a malformed event can never break the count.
+  visits as (
+    select session_id,
+           greatest(
+             coalesce(max(case when event_name = 'page_exit' and metadata->>'seconds' ~ '^[0-9]+(\.[0-9]+)?$'
+                               then (metadata->>'seconds')::numeric end), 0),
+             extract(epoch from max(created_at) - min(created_at))
+           ) as seconds,
+           bool_or(event_name = 'section_view' and metadata->>'step' = 'summary') as reached_contact,
+           min(created_at) filter (where event_name = 'checkout') as checkout_at
+    from v2
+    group by session_id
+  ),
+  counted as (
+    select * from visits where seconds >= 5
+  ),
+  -- The card or project most checkouts opened before pressing Get in touch
+  contact_drivers as (
+    select coalesce(t.metadata->>'card', t.metadata->>'project') as id, count(distinct t.session_id) as people
+    from taps t
+    join counted c on c.session_id = t.session_id and c.checkout_at is not null and t.created_at <= c.checkout_at
+    where t.event_name in ('experience_open', 'project_open')
+    group by 1
   )
   select jsonb_build_object(
     'visitors_this_month', (
@@ -59,6 +84,20 @@ as $$
     ),
     'easter_eggs_found', (
       select count(distinct session_id) from v2 where event_name = 'promo_open'
+    ),
+    -- The two Insights lines. Each stays null until there is enough to say (3 checkouts, 20 visits),
+    -- and the sheet shows "Still counting" instead.
+    'contact_driver', (
+      select jsonb_build_object('id', id, 'people', people)
+      from contact_drivers
+      where id is not null and (select count(*) from counted where checkout_at is not null) >= 3
+      order by people desc, id
+      limit 1
+    ),
+    'contact_reach', (
+      select round(count(*) filter (where reached_contact)::numeric / count(*), 2)
+      from counted
+      having count(*) >= 20
     ),
     'updated_at', now()
   );

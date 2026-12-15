@@ -365,6 +365,9 @@ details[open]:not(.is-closing) > summary .plus::after { transform: rotate(0deg);
 .skel { display: block; width: var(--w, 96px); height: 20px; margin-top: var(--space-2xs); border-radius: 6px; background: linear-gradient(90deg, var(--color-paper-3), var(--color-rule), var(--color-paper-3)); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 .note { display: flex; justify-content: center; align-items: center; gap: var(--space-xs); margin: 0 0 var(--space-md); font-size: 12.5px; color: var(--color-muted); }
+/* Insights: two sentences from the live numbers, styled like a card row's sentence */
+.insight { margin: var(--space-2xs) 0 0; padding: var(--space-xs) var(--space-sm); border-radius: 12px; background: var(--color-paper-2); font-size: 13.5px; color: var(--color-ink-2); }
+.note--start { justify-content: flex-start; margin-bottom: var(--space-2xs); padding-left: 4px; } /* 4px: the live dot's ring stays inside the column */
 
 /* ── The receipt: paying means getting in touch ──────────── */
 .receipt { position: absolute; z-index: 4; inset: 0; display: grid; align-content: start; gap: var(--space-lg); padding: var(--space-3xl) var(--space-lg) var(--space-xl); background: var(--color-paper-2); transition: transform var(--dur-long) var(--ease-out); }

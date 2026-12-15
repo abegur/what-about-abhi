@@ -147,5 +147,9 @@ export interface PublicStats {
   most_opened_experience: { id: string; people: number } | null
   most_opened_project: { id: string; people: number } | null
   easter_eggs_found: number
+  /** The card or project most checkouts opened before Get in touch; null under 3 checkouts */
+  contact_driver: { id: string; people: number } | null
+  /** Share (0 to 1) of visits that scrolled down to Get in touch; null under 20 visits */
+  contact_reach: number | null
   updated_at: string
 }

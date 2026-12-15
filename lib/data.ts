@@ -497,6 +497,13 @@ export const trackOrder = {
     project: "Most opened project",
     eggs: "Easter eggs found",
   },
+  // Approved by Abhi on 2026-12-15. {name} and {percent} fill in from the live numbers.
+  insights: {
+    title: "Insights",
+    driver: "Before getting in touch, people most often open {name}.",
+    reach: "{percent}% of visits make it down to Get in touch.",
+    counting: "Still counting. Check back soon.",
+  },
   figure: { name: "dish", label: "A dish on a gimbal; it turns to follow your pointer" } satisfies Figure,
 };
 

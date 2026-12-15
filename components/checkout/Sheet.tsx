@@ -3,7 +3,6 @@
 // Track your order, or What is this?. Opening, closing, the card flight and swipe-to-close
 // live in behavior/sheet.ts. Markup matches prototypes/checkout/index.html.
 
-import type { CSSProperties } from "react";
 import { help, shelf, trackOrder, wallet, type ShelfProject, type WalletCard } from "@/lib/data";
 import { Txn } from "./Thread";
 import LiveStats from "./LiveStats";
@@ -66,10 +65,7 @@ function InsightsPane() {
     <section className="pane" data-pane="insights" hidden>
       <PaneHead id="insights" mini={<span className="mini mini--square" aria-hidden="true"><span className="live"></span></span>} title={trackOrder.title} meta={trackOrder.sub} />
       <div className="pane__fig hl"></div>
-      <LiveStats labels={trackOrder.stats} names={names} />
-      <h4>Insights</h4>
-      <i className="skel" style={{ "--w": "100%" } as CSSProperties}></i>
-      <i className="skel" style={{ "--w": "72%" } as CSSProperties}></i>
+      <LiveStats labels={trackOrder.stats} names={names} insights={trackOrder.insights} />
     </section>
   );
 }
