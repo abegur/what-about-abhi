@@ -27,8 +27,9 @@ A personal portfolio website built to demonstrate product thinking and engineeri
 The site is a phone running a checkout, built from `components/checkout/` with its words in `lib/data.ts`.
 
 - **Steps:** five steps beside the phone follow its scroll and jump to each section; a line fills down to the current step and passed steps get a tick
-- **Scrolling beside the phone (laptop):** moves the phone one section at a time; small nudges are ignored and one scroll moves one section, however long the trackpad keeps going; the arrow and Page keys do the same
-- **Power-on (laptop):** once per visit the phone turns on with the ab. mark and a welcome line; a tap, scroll or key skips it, and it never plays on addresses that open part of the checkout
+- **Scrolling beside the phone (laptop):** moves the phone one section per swipe; tiny nudges are ignored, the trackpad's glide after a swipe is not counted, and quick swipes and scrolling back up register straight away; the arrow and Page keys do the same
+- **Power-on (laptop):** once per visit the phone turns on: the ab. mark loads, a tick draws over warm light with the welcome line, then the screen slides up onto the checkout; a tap, scroll or key skips it, and it never plays on addresses that open part of the checkout
+- **Nudges toward the phone (laptop):** after the welcome the screen peeks down and back; an iPhone-style scroll bar shows while it scrolls; the pointer over the phone lifts it and shows a scroll cursor; a small scroll hint appears and the section reached from beside the phone pings, until the visitor uses the phone itself
 - **Plugged in (laptop):** a cable runs out of the phone and its battery shows charging
 - **Your order:** the About dropdown answers as a message thread; the project shelf opens each project in a sheet
 - **Add-ons:** hobbies, each a dropdown thread
@@ -36,7 +37,7 @@ The site is a phone running a checkout, built from `components/checkout/` with i
 - **Summary:** promo code easter egg (fun facts), and Get in touch, which shows a receipt with email, LinkedIn and city
 - **Track your order:** live totals from `/api/stats` (visitors this month, most opened experience and project, easter eggs found) and two Insights lines (see Public Numbers)
 - **What is this?:** the story behind the site, in a sheet
-- **Motion:** respects reduced motion (no power-on, no sliding); sheets close with Done, Escape, the scrim or a swipe down
+- **Motion:** respects reduced motion (no power-on, peek, lift or sliding); sheets close with Done, Escape, the scrim or a swipe down
 
 ---
 

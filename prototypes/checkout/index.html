@@ -17,7 +17,8 @@
 <link rel="stylesheet" href="./checkout.css">
 <script>document.documentElement.classList.add("js");
 // The power-on plays once per visit, and not when the address opens a sheet straight away.
-try { document.documentElement.classList.add(sessionStorage.getItem("ab_booted") || location.hash ? "booted" : "cold"); } catch (e) {}</script>
+try { var again = /[?&]replay\b/.test(location.search); // prototype only: ?replay plays the power-on again
+  document.documentElement.classList.add((sessionStorage.getItem("ab_booted") && !again) || location.hash ? "booted" : "cold"); } catch (e) {}</script>
 </head>
 <body>
 
@@ -31,11 +32,11 @@ try { document.documentElement.classList.add(sessionStorage.getItem("ab_booted")
     <h1>Hello, I’m Abhi Begur.</h1>
     <p class="lead">Software engineer in test &amp; creative thinker. I&nbsp;<span class="code">BREAKCHECKOUT</span> so you don’t have to. Here’s mine.</p>
     <ol class="steps" aria-label="Checkout steps">
-      <li><a href="#s-order" data-goto="s-order"><span>Your order</span></a></li>
-      <li><a href="#s-addons" data-goto="s-addons"><span>Add-ons</span></a></li>
-      <li><a href="#s-pay" data-goto="s-pay"><span>Pay with</span></a></li>
-      <li><a href="#s-total" data-goto="s-total"><span>Get in touch</span></a></li>
-      <li><a href="#s-track" data-goto="s-track"><span>Track order</span></a></li>
+      <li><a href="#s-order" data-goto="s-order" data-n="01"><span>Your order</span></a></li>
+      <li><a href="#s-addons" data-goto="s-addons" data-n="02"><span>Add-ons</span></a></li>
+      <li><a href="#s-pay" data-goto="s-pay" data-n="03"><span>Pay with</span></a></li>
+      <li><a href="#s-total" data-goto="s-total" data-n="04"><span>Get in touch</span></a></li>
+      <li><a href="#s-track" data-goto="s-track" data-n="05"><span>Track order</span></a></li>
     </ol>
   </section>
 
@@ -47,8 +48,17 @@ try { document.documentElement.classList.add(sessionStorage.getItem("ab_booted")
         <span>11:11</span>
         <span class="statusbar__icons"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="battery"><i class="bolt"></i></span></span>
       </div>
-      <div class="boot" id="boot" aria-hidden="true"><span class="boot__mark">ab.</span><p class="boot__hi">Welcome.<br>Your checkout is ready.</p></div>
+      <div class="boot" id="boot" aria-hidden="true">
+        <div class="boot__logo"><span class="boot__mark">ab.</span><span class="boot__bar"></span></div>
+        <div class="boot__hi">
+          <svg class="boot__check" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path d="M17 29l7.5 7.5L39.5 21"/></svg>
+          <p class="boot__title">Welcome.</p>
+          <p class="boot__sub">Your checkout is ready.</p>
+        </div>
+      </div>
 
+      <div class="cue" id="cue" aria-hidden="true"><span class="cue__mouse"></span></div>
+      <span class="sbar" id="sbar" aria-hidden="true"></span>
       <div class="viewport" id="viewport">
         <div class="content" id="content">
           <div class="co-head">
@@ -405,44 +415,107 @@ try { document.documentElement.classList.add(sessionStorage.getItem("ab_booted")
     else el.scrollIntoView({ behavior, block: "start" });
   }
   steps.forEach((a, i) => a.addEventListener("click", (e) => {
-    e.preventDefault(); pinned = i; update(); goTo($("#" + a.dataset.goto));
+    e.preventDefault(); pinned = i; update(); goTo($("#" + a.dataset.goto)); fromSide(i);
   }));
   const unpin = () => { if (pinned >= 0) { pinned = -1; onScroll(); } };
   for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) viewport.addEventListener(type, unpin, { passive: true });
 
-  // ── Power-on (laptop, once per visit): a dark screen, the ab. mark, a welcome, then the checkout.
+  // ── Power-on (laptop, once per visit): the ab. mark loads, a tick draws, a welcome, then the screen slides up.
   // The CSS plays it; this ends it early on a tap, a scroll or a key, and remembers it for the visit.
   const boot = $("#boot");
   const booting = () => framed.matches && !reduce.matches && !root.classList.contains("booted");
-  function endBoot() { root.classList.add("booted"); try { sessionStorage.setItem("ab_booted", "1"); } catch {} }
+  function endBoot() {
+    if (root.classList.contains("booted")) return;
+    root.classList.add("booted"); try { sessionStorage.setItem("ab_booted", "1"); } catch {}
+    setTimeout(peek, 350); setTimeout(() => showCue(), 1700); // then the phone shows it can be scrolled: a peek, then the hint
+  }
   boot.addEventListener("animationend", (e) => { if (e.target === boot) endBoot(); });
   boot.addEventListener("pointerdown", endBoot);
 
-  // ── Scrolling beside the phone moves it one section at a time (Abhi, 2026-12-15: visitors scrolled the page
-  // and missed the phone). Deliberately not sensitive: a small nudge does nothing, and one gesture moves one
-  // section; then the phone waits for the wheel or trackpad, momentum included, to go still before moving again.
-  const PUSH = 30, STILL = 240, HOLD = 900; // px of scroll it takes; ms of stillness that ends a gesture; ms at least between moves
-  let pushed = 0, lastWheel = 0, heldUntil = 0, held = false, stillTimer = 0;
+  // ── Nudges toward the phone (laptop): a small scroll hint inside it, shown after the welcome and whenever the
+  // steps or the space beside the phone move it, until the visitor scrolls or taps the phone themselves.
+  // The section reached from outside the phone pings, like the ?, so the eye lands on the phone.
+  const cue = $("#cue");
+  let phoneUsed = false, cueTimer = 0, pingToken = 0;
+  try { phoneUsed = Boolean(sessionStorage.getItem("ab_phone")); } catch {}
+  function showCue(ms = 4200) {
+    if (phoneUsed || !framed.matches || root.classList.contains("is-locked")) return;
+    cue.classList.add("is-on"); clearTimeout(cueTimer); cueTimer = setTimeout(() => cue.classList.remove("is-on"), ms);
+  }
+  function usedPhone() {
+    if (phoneUsed) return;
+    phoneUsed = true; cue.classList.remove("is-on"); root.classList.add("phone-used"); try { sessionStorage.setItem("ab_phone", "1"); } catch {}
+  }
+  if (phoneUsed) root.classList.add("phone-used"); // the scroll cursor over the phone is only for visitors who have not used it yet
+
+  // ── It scrolls (laptop, Abhi's picks 2026-12-15): an iPhone-style scroll bar shows while the phone scrolls, and the
+  // screen peeks down and back once after the welcome. (The pointer over the phone lifts it and shows a scroll cursor: CSS.)
+  const sbar = $("#sbar"), content = $("#content"), PEEK = 120;
+  let sbarTimer = 0;
+  function barGeometry() {
+    const view = viewport.clientHeight, full = viewport.scrollHeight, room = full - view, track = view - 30;
+    const h = Math.max(36, track * view / full), per = room > 0 ? (track - h) / room : 0;
+    return { h, at: per * Math.min(room, Math.max(0, viewport.scrollTop)), per };
+  }
+  function flashBar(ms = 900) {
+    if (!framed.matches) return;
+    const g = barGeometry();
+    sbar.style.height = g.h + "px"; sbar.style.transform = "translateY(" + g.at + "px)";
+    sbar.classList.add("is-on"); clearTimeout(sbarTimer); sbarTimer = setTimeout(() => sbar.classList.remove("is-on"), ms);
+  }
+  viewport.addEventListener("scroll", () => flashBar(), { passive: true });
+  function peek() {
+    if (phoneUsed || !framed.matches || reduce.matches || viewport.scrollTop > 4 || root.classList.contains("is-locked")) return;
+    content.style.setProperty("--peek", -PEEK + "px"); sbar.style.setProperty("--peek-bar", barGeometry().per * PEEK + "px");
+    content.classList.add("is-peeking"); sbar.classList.add("is-peeking"); flashBar(1500);
+    content.addEventListener("animationend", () => { content.classList.remove("is-peeking"); sbar.classList.remove("is-peeking"); }, { once: true });
+  }
+  for (const type of ["wheel", "touchstart", "pointerdown"]) viewport.addEventListener(type, usedPhone, { passive: true });
+  function afterScroll(fn) { // once the phone's scroll comes to rest (or straight away if it does not move)
+    let t = setTimeout(done, 150);
+    function onScroll() { clearTimeout(t); t = setTimeout(done, 120); }
+    function done() { viewport.removeEventListener("scroll", onScroll); fn(); }
+    viewport.addEventListener("scroll", onScroll, { passive: true });
+  }
+  function ping(section) {
+    const el = section.querySelector("h3, .trackrow");
+    el.classList.remove("is-pinged"); void el.offsetWidth; el.classList.add("is-pinged");
+    el.addEventListener("animationend", (e) => { if (e.target === el && e.pseudoElement === "::after") el.classList.remove("is-pinged"); });
+  }
+  function fromSide(i) {
+    const token = ++pingToken;
+    afterScroll(() => { if (token !== pingToken) return; ping($("#" + steps[i].dataset.goto)); showCue(); });
+  }
+
+  // ── Scrolling beside the phone moves it one section per swipe (Abhi, 2026-12-15; retuned the same day: it was
+  // too hard to move, and scrolling back up felt stuck). A swipe counts once it pushes a little; the glide a
+  // trackpad keeps sending after it is ignored. A new swipe counts as soon as the scrolling pauses, picks up
+  // again, or turns around, so quick swipes and scrolling back up register straight away.
+  const PUSH = 12, PAUSE = 140, RAMP = 200, AFTER = 350, TURN = 150;
+  let pushed = 0, lastWheel = -1e4, lastStep = -1e4, lastDir = 0, armed = false, fresh = false, need = AFTER, recent = [];
   function stepBy(dir) {
     const from = activeStep(), to = Math.max(0, Math.min(steps.length - 1, from + dir));
     if (to === from) return;
-    pinned = to; update(); goTo($("#" + steps[to].dataset.goto));
-  }
-  function settle() {
-    const wait = heldUntil - performance.now();
-    if (wait > 0) stillTimer = setTimeout(settle, wait); else { held = false; pushed = 0; }
+    pinned = to; update(); goTo($("#" + steps[to].dataset.goto)); fromSide(to);
   }
   addEventListener("wheel", (e) => {
     if (!framed.matches || e.ctrlKey || viewport.contains(e.target) || root.classList.contains("is-locked")) return;
-      const now = performance.now(), gap = now - lastWheel; lastWheel = now;
-    clearTimeout(stillTimer); stillTimer = setTimeout(settle, STILL); // every wheel event pushes the release back
-    if (booting()) { endBoot(); held = true; heldUntil = now + HOLD; return; } // this scroll skips the welcome and moves nothing
-    if (held || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if (gap > 600) pushed = 0; // after a pause, a new push starts from nothing
-    pushed += e.deltaY * (e.deltaMode === 1 ? 20 : e.deltaMode === 2 ? innerHeight : 1);
+    const d = e.deltaY * (e.deltaMode === 1 ? 20 : e.deltaMode === 2 ? innerHeight : 1);
+    if (!d || Math.abs(e.deltaX) > Math.abs(d)) return;
+    const now = performance.now(), size = Math.abs(d), dir = Math.sign(d), since = now - lastStep;
+    const paused = now - lastWheel > PAUSE, turned = !paused && lastDir !== 0 && dir !== lastDir;
+    const rising = !paused && since > RAMP && recent.length >= 2 && size >= 6 && size > Math.min(...recent) * 2 + 3;
+    recent = paused ? [size] : [...recent, size].slice(-4);
+    lastWheel = now; lastDir = dir;
+    if (booting()) { endBoot(); armed = fresh = false; lastStep = now; return; } // this scroll only skips the welcome
+    if (turned) { fresh = true; need = TURN; armed = false; }
+    else if (!armed && (paused || rising)) { if (!fresh) need = AFTER; fresh = true; } // a swipe still speeding up is not a second swipe
+    if (fresh && !armed && since >= need) { armed = true; fresh = false; pushed = 0; }
+    if (!armed) return;
+    pushed += d;
     if (Math.abs(pushed) < PUSH) return;
-    held = true; heldUntil = now + HOLD;
-    stepBy(Math.sign(pushed));
+    armed = fresh = false; lastStep = now;
+    stepBy(dir);
   }, { passive: true });
   addEventListener("keydown", (e) => {
     if (!framed.matches || e.altKey || e.metaKey || e.ctrlKey) return;

@@ -17,9 +17,10 @@ const SECTION_ID: Record<StepId, string> = { order: "s-order", addons: "s-addons
 function Steps() {
   return (
     <ol className="steps" aria-label="Checkout steps">
-      {checkoutSteps.map((s) => (
+      {checkoutSteps.map((s, i) => (
         <li key={s.step}>
-          <a href={`#${SECTION_ID[s.step]}`} data-goto={SECTION_ID[s.step]}><span>{s.label}</span></a>
+          {/* data-n: each step's number, written in so a passed step's tick can never shift the others */}
+          <a href={`#${SECTION_ID[s.step]}`} data-goto={SECTION_ID[s.step]} data-n={String(i + 1).padStart(2, "0")}><span>{s.label}</span></a>
         </li>
       ))}
     </ol>
@@ -38,10 +39,17 @@ function Phone() {
           </div>
           {/* Power-on (laptop, once per visit): the CSS plays it; behavior/layout.ts ends it early and remembers it */}
           <div className="boot" id="boot" aria-hidden="true">
-            <span className="boot__mark">ab.</span>
-            <p className="boot__hi">{powerOn.lines[0]}<br />{powerOn.lines[1]}</p>
+            <div className="boot__logo"><span className="boot__mark">ab.</span><span className="boot__bar"></span></div>
+            <div className="boot__hi">
+              <svg className="boot__check" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" /><path d="M17 29l7.5 7.5L39.5 21" /></svg>
+              <p className="boot__title">{powerOn.lines[0]}</p>
+              <p className="boot__sub">{powerOn.lines[1]}</p>
+            </div>
           </div>
 
+          {/* Laptop nudges toward the phone: a scroll hint, and an iPhone-style scroll bar (behavior/layout.ts) */}
+          <div className="cue" id="cue" aria-hidden="true"><span className="cue__mouse"></span></div>
+          <span className="sbar" id="sbar" aria-hidden="true"></span>
           <div className="viewport" id="viewport">
             <div className="content" id="content">
               <CheckoutHead />
