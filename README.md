@@ -58,14 +58,24 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 
 ```
 app/
-  page.tsx              # Home
-  experience/page.tsx   # Experience timeline
-  projects/page.tsx     # Projects grid
-  hobbies/page.tsx      # Hobbies
-  insights/page.tsx     # Public analytics narrative
-  dashboard/page.tsx    # Private analytics dashboard
-  what-is-this/page.tsx # Meta page
+  (site)/               # The checkout redesign: its own root layout, styles and fonts
+    layout.tsx          #   Root layout: Boska, Satoshi, Geist Mono; checkout.css; analytics
+    checkout.css        #   Ported word for word from prototypes/checkout/
+    fonts/              #   Self-hosted Boska and Satoshi (see fonts/README.md)
+    preview/page.tsx    #   Temporary: the prototype's markup in the real layout
+  (legacy)/             # The old pages, until the checkout replaces them (PORT-PLAN.md, Phase 4)
+    layout.tsx          #   Old root layout: navbar, scroll bar, easter eggs
+    page.tsx            #   Home
+    experience/page.tsx #   Experience timeline
+    projects/page.tsx   #   Projects grid
+    hobbies/page.tsx    #   Hobbies
+    insights/page.tsx   #   Public analytics narrative
+    what-is-this/page.tsx # Meta page
+  dashboard/            # Private analytics dashboard (own root layout, no menu, never tracked)
+    layout.tsx
+    page.tsx
   exercise-tracker/
+    layout.tsx                 # Own root layout: no menu, never tracked
     page.tsx                   # Training dashboard (public + PIN-gated owner actions)
     types.ts                   # TypeScript interfaces + shared utilities
     components/                # All exercise tracker components
@@ -173,6 +183,8 @@ CREATE TABLE page_events (
 Navigate to `/dashboard` and enter the password from `DASHBOARD_PASSWORD` in your environment. The password is checked on the server only; signing in sets an httpOnly cookie that lasts a week. Changing `DASHBOARD_PASSWORD` signs every session out. Never add a `NEXT_PUBLIC_` copy of it.
 
 ### Pausing Tracking
+
+The dashboard and the exercise tracker are never tracked: their layouts load no analytics code, and `/api/track` refuses events from their paths.
 
 To stop your own interactions from being recorded (e.g. while reviewing the dashboard), click **"Pause Tracking"** in the dashboard header. The button turns terracotta to indicate tracking is off. Click **"Resume Tracking"** to re-enable it.
 

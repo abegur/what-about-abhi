@@ -22,18 +22,26 @@ Independent of the design, so it goes first. Fixes the dashboard password that t
 
 Abhi: unpause Supabase, run the migration in the SQL editor, and set a new `DASHBOARD_PASSWORD` in `.env.local` and in Vercel.
 
-## Phase 2: design foundation
+## Phase 2: design foundation (done)
+
+The checkout got its own root layout instead of sharing one with the Tailwind pages, so neither side's styles can touch the other (Tailwind's reset would otherwise change link underlines, button styles and more). Abhi approved this on 2026-12-14.
 
 | File | Change |
 |---|---|
-| `app/(site)/layout.tsx` | New route group for the public pages: loads the checkout fonts and styles, wraps pages in a `.co` root |
-| `app/(site)/checkout.css` | New. tokens.css + base.css + checkout.css from the prototype, kept as plain CSS so it matches exactly. Element-level rules scoped under `.co`, so the dashboard and exercise tracker (Tailwind) look unchanged |
-| `app/layout.tsx` | Keeps html, body, metadata, analytics and the DM Serif/Inter fonts the dashboard and tracker use. Drops Navbar, ScrollProgress and both old easter eggs |
-| `app/fonts/` | Satoshi and Boska woff2 files loaded with `next/font/local` (needs Abhi's OK to download them from Fontshare; free license). Geist Mono via `next/font/google` |
-| `lib/data.ts` | Adds what the checkout needs (card finish, card read-out, each role's activity rows, project tile art and years, help copy) using the existing words verbatim. Removes `currentlyItems` |
-| `package.json` | Adds `@lucasmarkes/hairline@0.5.1` (MIT, no dependencies) instead of loading it from a CDN |
+| `app/(site)/layout.tsx` | New root layout for the public site: Boska, Satoshi (self-hosted), Geist Mono, `checkout.css`, the `js` flag before paint, analytics |
+| `app/(site)/checkout.css` | tokens.css + base.css + checkout.css from the prototype, word for word; only the font names point at the loaded fonts. Matched the prototype with zero computed-style differences at 1280x800, 1920x1080 and 390x844 |
+| `app/(site)/fonts/` | Boska 500 and Satoshi 400/500/700 woff2 from Fontshare (Abhi chose Satoshi; the prototype's combined Fontshare link had silently loaded only Boska, now fixed in the prototype too) |
+| `app/(site)/preview/page.tsx` | Temporary: the prototype's markup inside the real layout. Phase 3 renders the components here; Phase 4 deletes it |
+| `app/(legacy)/` | The old root layout and old public pages, moved unchanged until Phase 4 replaces them |
+| `app/dashboard/layout.tsx`, `app/exercise-tracker/layout.tsx` | Their own plain root layouts (Tailwind, DM Serif, Inter), no menu, no analytics |
+| `lib/fonts.ts` | DM Serif Display and Inter for those two layouts |
+| `lib/data.ts` | New checkout section, every string checked word for word against the prototype. `currentlyItems` removal moves to Phase 6 (the old home still reads it) |
+| `app/api/track/route.ts`, `hooks/usePageView.ts` | Abhi's rule: the dashboard and exercise tracker are never tracked; the endpoint refuses their paths |
+| `package.json` | `@lucasmarkes/hairline@0.5.1` (MIT, no dependencies; has a `./react` entry) |
 
 ## Phase 3: the checkout as React components (`components/checkout/`)
+
+Built at `/preview` first, then moved onto the real routes in Phase 4.
 
 `Checkout.tsx` (client root: stage, steps, which sheet is open), `Steps.tsx`, `Phone.tsx` and `useFitScale.ts` (fit the whole phone to the window), `useActiveStep.ts`, `OrderSection.tsx` (item, About, Ship to), `ProjectShelf.tsx`, `Addons.tsx`, `Wallet.tsx` (deal, hover lift, tilt spring, phone carousel), `Summary.tsx` (promo easter egg, totals, Get in touch), `TrackRow.tsx`, `Sheet.tsx` (dialog, swipe to close, the card flight), `panes/RolePane.tsx`, `panes/ProjectPane.tsx`, `panes/HelpPane.tsx`, `panes/InsightsPane.tsx` (live numbers from `/api/stats`), `Thread.tsx` (message bubbles and typing), `Disclosure.tsx` (animated dropdown), `Receipt.tsx`, `PayBar.tsx`, `HairlineFigure.tsx`. Behaviour is ported from the prototype script nearly line for line.
 
@@ -62,7 +70,7 @@ Each route keeps its own page title for search results.
 
 ## Phase 6: remove the old site (Hallmark needs this list approved)
 
-Delete: `components/Navbar.tsx`, `ScrollProgress.tsx`, `BottomEasterEgg.tsx`, `HiddenEasterEgg.tsx`, `ContactModal.tsx`, `components/home/Hero.tsx`, `components/home/Currently.tsx`, `components/experience/Timeline.tsx`, `components/projects/ProjectCard.tsx`, `components/hobbies/HobbyGrid.tsx`, `hooks/useScrollDepth.ts`, `components/dashboard/PageBreakdownChart.tsx`, `ScrollDepthChart.tsx`, `NavClickHeatmap.tsx`, and the old page bodies in `app/page.tsx`, `app/experience`, `app/projects`, `app/hobbies`, `app/insights`, `app/what-is-this` (moved into `app/(site)/`).
+Delete: `components/Navbar.tsx`, `ScrollProgress.tsx`, `BottomEasterEgg.tsx`, `HiddenEasterEgg.tsx`, `ContactModal.tsx`, `components/home/Hero.tsx`, `components/home/Currently.tsx`, `components/experience/Timeline.tsx`, `components/projects/ProjectCard.tsx`, `components/hobbies/HobbyGrid.tsx`, `hooks/useScrollDepth.ts`, `components/dashboard/PageBreakdownChart.tsx`, `ScrollDepthChart.tsx`, `NavClickHeatmap.tsx`, the whole `app/(legacy)/` folder (old root layout and page bodies), `app/(site)/preview/`, and the old exports in `lib/data.ts` that nothing reads any more (`currentlyItems` first).
 
 Keep untouched: everything under `app/exercise-tracker/` and its API routes, `app/api/recalibrate`, `components/PageWrapper.tsx` and `framer-motion` (the tracker uses both), the exercise tracker migration.
 
@@ -72,7 +80,7 @@ Keep untouched: everything under `app/exercise-tracker/` and its API routes, `ap
 
 ## Open decisions
 
-1. Fonts: self-host Satoshi and Boska (recommended) or load them from Fontshare like the prototype.
-2. The dashboard and exercise tracker lose the old top menu, since the site no longer has one.
+1. ~~Fonts~~: decided, self-hosted Satoshi and Boska.
+2. ~~Top menu~~: decided, the dashboard and exercise tracker have none.
 3. The Track your order sheet's second number: "Most opened experience" or "Most opened project".
-4. The Phase 6 deletion list.
+4. The Phase 6 deletion list, which now also includes `app/(legacy)/` and `app/(site)/preview/`.

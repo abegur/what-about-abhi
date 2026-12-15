@@ -1,5 +1,7 @@
-// app/layout.tsx
-// Root layout — wraps every page on the site.
+// app/(legacy)/layout.tsx
+// Temporary root layout for the old public pages (/, /experience, /projects, /hobbies, /insights,
+// /what-is-this) until the checkout replaces them in Phase 4 of prototypes/checkout/PORT-PLAN.md.
+// The dashboard and exercise tracker have their own root layouts; the checkout has app/(site)/layout.tsx.
 // This file is a Server Component (no "use client"), which is correct:
 // - Fonts load server-side for zero layout shift
 // - Client-only pieces (Navbar, ScrollProgress, etc.) are imported as
@@ -7,7 +9,7 @@
 
 import type { Metadata } from "next";
 import { DM_Serif_Display, Inter } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 
 import Navbar             from "@/components/Navbar";
 import ScrollProgress    from "@/components/ScrollProgress";

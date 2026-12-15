@@ -7,7 +7,8 @@ import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { track } from '@/lib/analytics'
 
-const EXCLUDED_PATHS = ['/exercise-tracker']
+// Private pages: never tracked (/api/track refuses them too)
+const EXCLUDED_PATHS = ['/dashboard', '/exercise-tracker']
 
 export function usePageView(): void {
   const pathname = usePathname()

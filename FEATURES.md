@@ -43,6 +43,7 @@ A personal portfolio website built to demonstrate product thinking and engineeri
 ## Navigation
 
 ### Sticky Navbar
+- Shown on the old public pages only, until the checkout redesign replaces them. The dashboard and exercise tracker have no menu.
 - Fixed top bar that gains a glass-blur background after scrolling past 20px
 - Active route highlighted via `usePathname()`
 - Desktop: horizontal link list with a Contact button
@@ -90,6 +91,9 @@ All events are fire-and-forget (never block UX). Tracked via a custom `track()` 
 
 ### Session Filtering
 - Sessions under 5 seconds are excluded from all dashboard metrics to filter out bots and accidental hits
+
+### Never Tracked
+- `/dashboard` and `/exercise-tracker` are private: their layouts load no analytics code, and `/api/track` refuses any event from those paths
 
 ### Pause Tracking
 - The dashboard has a "Pause Tracking" toggle so the owner's own interactions are not recorded

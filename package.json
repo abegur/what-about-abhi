@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.80.0",
+    "@lucasmarkes/hairline": "0.5.1",
     "@supabase/supabase-js": "^2.100.0",
     "framer-motion": "^12.34.3",
     "next": "16.5.1",
