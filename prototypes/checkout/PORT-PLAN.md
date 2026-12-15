@@ -98,11 +98,17 @@ Status on 2026-12-15:
 - `lib/insightsHelpers.ts`: rewritten for the Insights lines in the Track your order sheet. Any new sentence goes to Abhi for approval first.
 - Test against Supabase: click every tracked item locally and confirm each row lands.
 
-## Phase 6: remove the old site (Hallmark needs this list approved)
+## Phase 6: remove the old site (done 2026-12-15; list approved by Abhi the same day, with the extras below)
 
 Delete: `components/Navbar.tsx`, `ScrollProgress.tsx`, `BottomEasterEgg.tsx`, `HiddenEasterEgg.tsx`, `ContactModal.tsx`, `components/home/Hero.tsx`, `components/home/Currently.tsx`, `components/experience/Timeline.tsx`, `components/projects/ProjectCard.tsx`, `components/hobbies/HobbyGrid.tsx`, `hooks/useScrollDepth.ts`, `components/dashboard/PageBreakdownChart.tsx`, `ScrollDepthChart.tsx`, `NavClickHeatmap.tsx`, `components/dashboard/AIInsights.tsx` and the `/api/insights` route (`app/api/insights/route.ts`; the dashboard no longer shows AI insights; keep `@anthropic-ai/sdk` and `ANTHROPIC_API_KEY`, which the exercise tracker's `/api/recalibrate` uses; the `ai_insights_cache` table is Abhi's to drop or keep), the whole `app/_legacy/` folder (old root layout and page bodies, parked there since Phase 4), and the old exports in `lib/data.ts` that nothing reads any more (`currentlyItems` first).
 
-Keep untouched: everything under `app/exercise-tracker/` and its API routes, `app/api/recalibrate`, `components/PageWrapper.tsx` and `framer-motion` (the tracker uses both), the exercise tracker migration.
+Extras found while checking the list, approved with it: `generateInsights()` in `lib/insightsHelpers.ts` (the old Insights page's cards), the analytics types in `types/analytics.ts` that only the removed pieces use, the `zod` package (installed with the first analytics system, never imported), and the five create-next-app images in `public/` (`file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`) that nothing shows.
+
+Keep untouched: everything under `app/exercise-tracker/` and its API routes, `app/api/recalibrate`, `components/PageWrapper.tsx` and `framer-motion` (the tracker uses both), the exercise tracker migration, `app/globals.css` (the dashboard and tracker use it), `prototypes/`.
+
+Checked after removing: build, types and the counting tests pass; lint shows only the exercise tracker's own older errors. Every address answers (`/travel` still redirects, `/api/insights` is gone), and the checkout (laptop and phone), the dashboard (signed in with a throwaway password) and the exercise tracker load with no errors. README and FEATURES no longer describe the old site.
+
+Found while checking: earlier local screenshot runs had leaked 20 lone `page_exit` rows into `page_events` (Dec 14 10:06 PM; Dec 15 8:08, 9:18, 9:43 and 9:44 AM Pacific): the beacon a closing tab sends slipped past request interception. Three of them last 5 seconds or more and show as visits on the dashboard. The launch-day clear removes them; local checks now also stub `navigator.sendBeacon`, and a before-and-after row count confirmed nothing more was written.
 
 ## Phase 7: check and preview
 

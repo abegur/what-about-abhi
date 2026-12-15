@@ -9,7 +9,7 @@
 //   It holds no personal data.
 // - metadata.v: the site version (2 = the checkout site), so old and new events never mix.
 
-import type { EventName, LegacyEventName } from '@/types/analytics'
+import type { EventName } from '@/types/analytics'
 
 const SITE_VERSION = 2
 
@@ -71,7 +71,7 @@ interface TrackOptions {
 }
 
 export function track(
-  event_name: EventName | LegacyEventName,
+  event_name: EventName,
   page_path: string,
   metadata: Record<string, unknown> = {},
   options: TrackOptions = {}

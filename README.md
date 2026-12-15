@@ -34,8 +34,8 @@ The site is one page: a phone running a checkout (`components/checkout/`). The o
 |------------|------|
 | [Next.js](https://nextjs.org) | Framework — App Router, server components |
 | [TypeScript](https://www.typescriptlang.org) | Type safety across the codebase |
-| [Tailwind CSS](https://tailwindcss.com) | Utility-first styling with a custom warm dark theme |
-| [Framer Motion](https://www.framer.com/motion/) | Animations and scroll-triggered effects |
+| [Tailwind CSS](https://tailwindcss.com) | Styling for the dashboard and exercise tracker (the checkout has its own CSS) |
+| [Framer Motion](https://www.framer.com/motion/) | Animations in the exercise tracker |
 | [Supabase](https://supabase.com) | Analytics database (page_events table) |
 | [Recharts](https://recharts.org) | Charts in the private analytics dashboard |
 | [Claude AI](https://www.anthropic.com) | AI collaborator for design and code |
@@ -68,14 +68,6 @@ app/
     page.tsx            #   / : the checkout
     experience/ projects/ hobbies/ insights/ what-is-this/
                         #   The old addresses: the checkout, landed on their part of it
-  _legacy/              # PARKED, not served (underscore = no routes): the old pages, deleted in Phase 6
-    layout.tsx          #   Old root layout: navbar, scroll bar, easter eggs
-    page.tsx            #   Home
-    experience/page.tsx #   Experience timeline
-    projects/page.tsx   #   Projects grid
-    hobbies/page.tsx    #   Hobbies
-    insights/page.tsx   #   Public analytics narrative
-    what-is-this/page.tsx # Meta page
   dashboard/            # Private analytics dashboard (own root layout, no menu, never tracked)
     layout.tsx
     page.tsx
@@ -89,7 +81,6 @@ app/
     analytics/route.ts         # GET: the dashboard report (dashboard session required)
     dashboard-login/route.ts   # POST: sign in to /dashboard (httpOnly cookie); DELETE: sign out
     stats/route.ts             # GET: public totals and the two Insights lines (counted in Postgres)
-    insights/route.ts          # Unused since the dashboard dropped AI insights; deleted in Phase 6
     recalibrate/route.ts       # POST: AI recalibration via Claude
     exercise-tracker/
       data/route.ts            # GET: training plan + workout logs
@@ -98,22 +89,19 @@ app/
 components/
   checkout/             # The checkout redesign: server-rendered markup, LiveStats, behavior/ (ported prototype script)
     behavior/track.ts   #   One shared listener that sends every data-track event
-  home/                 # Hero, Currently widget
-  experience/           # Timeline
-  projects/             # Project cards
   dashboard/            # The dashboard's parts: totals, charts, what checkouts open, paths, rankings, visits
-  AnalyticsProvider.tsx # Mounts page view tracking in layout
+  AnalyticsProvider.tsx # Mounts page view tracking in the checkout's layout
+  PageWrapper.tsx       # Page fade-in used by the exercise tracker
 hooks/
   usePageView.ts        # Fires page_view (source, entry, layout) and page_exit (seconds, furthest step)
-  useScrollDepth.ts     # Old site only; deleted in Phase 6
 lib/
-  data.ts               # All site content lives here
+  data.ts               # Every word the checkout shows lives here
   analytics.ts          # track(): fire-and-forget event client (session, visitor id, pause switch)
   analyticsReport.ts    # Reads every checkout event from Supabase, a page at a time
   analyticsSummary.ts   # Counts them into the dashboard report (pure, so it can be tested)
   slug.ts               # Ids for the rows inside a card ("Nightly regression" -> nightly-regression)
   supabase.ts           # Supabase client instances
-  insightsHelpers.ts    # The two Insights sentences in Track your order (and the old site's cards until Phase 6)
+  insightsHelpers.ts    # The two Insights sentences in Track your order
 types/
   analytics.ts          # Shared TypeScript interfaces
 scripts/
@@ -248,4 +236,4 @@ At the end of each training week (after logging at least 3 workouts), click **Re
 
 ## Updating Content
 
-All content (experience, certifications, projects, hobbies, currently widget) is managed from a single file: **`lib/data.ts`**. No need to touch any component files for routine content updates.
+Every word the checkout shows (your order, projects, add-ons, wallet cards, summary, receipt, Track your order, What is this?) is managed from a single file: **`lib/data.ts`**. It is copied word for word from the approved prototype in `prototypes/checkout/`, so change the words there first. No need to touch any component files for routine content updates.

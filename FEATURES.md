@@ -35,57 +35,6 @@ The site is a phone running a checkout, built from `components/checkout/` with i
 - **What is this?:** the story behind the site, in a sheet
 - **Motion:** respects reduced motion; sheets close with Done, Escape, the scrim or a swipe down
 
-> The sections below, from Home Page to Projects Page, describe the old site. Since Phase 4 of `prototypes/checkout/PORT-PLAN.md` it is parked in `app/_legacy/` and no longer served; Phase 6 removes it.
-
----
-
-## Home Page
-
-### Hero Section
-- Full-viewport intro with animated name entrance
-- Pulsing status dot indicating "open to opportunities"
-- Animated scroll nudge arrow with breathing effect
-- 3-second name hover triggers the easter egg (see Easter Eggs)
-
-### Currently Widget
-- Live snapshot of what the owner is reading, building, listening to, and watching
-- Rows with emoji icons, label, and value
-- Staggered entrance animation on scroll into view
-- Content managed via `lib/data.ts`
-
-### About Section
-- Short bio with quick navigation links to Experience, Projects, and Hobbies
-
----
-
-## Navigation
-
-### Sticky Navbar
-- Old site only (parked, not served). The checkout, dashboard and exercise tracker have no menu.
-- Fixed top bar that gains a glass-blur background after scrolling past 20px
-- Active route highlighted via `usePathname()`
-- Desktop: horizontal link list with a Contact button
-- Mobile: hamburger icon that expands to a full slide-down menu with animated icon morph
-
-### Contact Modal
-- Opens from the Contact button in the navbar (desktop and mobile)
-- Displays email, LinkedIn, and city
-- Closes on backdrop click or Escape key
-- Rendered above all page content (z-index 9999)
-
-### Nav Click Tracking
-- Every nav link click and Contact button tap fires a `nav_click` event with the destination recorded
-
----
-
-## Projects Page
-
-### Project Cards
-- Each card shows year, title, short description, and up to 3 skill tags
-- On hover (desktop): a terracotta overlay slides up from the bottom revealing the full description and a "View" link
-- On tap (mobile): tapping a card toggles the overlay open; tap again to close. All links inside are fully tappable.
-- Some projects have a secondary link (e.g., GitHub alongside a live demo)
-
 ---
 
 ## Analytics System
@@ -152,21 +101,20 @@ Visible to all visitors in the Track your order sheet (`/insights` opens it). Se
 
 The checkout has one: the promo code box in Summary. Typing BREAKCHECKOUT answers "Already applied."; any other code gets a fun fact instead.
 
-The old site's eggs (a 3-second name hover, a hidden bottom-right dot, a footer message) are parked with it and removed in Phase 6.
-
 ---
 
 ## Content Management
 
-All site content lives in a single file: `lib/data.ts`. No component files need to be touched for routine updates.
+Every word the checkout shows lives in a single file, `lib/data.ts`, copied word for word from the approved prototype (`prototypes/checkout/index.html`); change the words there first. No component files need to be touched for routine updates.
 
 Managed from `lib/data.ts`:
-- Experience entries (title, company, period, location, description, highlight bullets, optional nested side role, type, current-role flag)
-- Certifications (name, date)
-- Skills (languages, tools, industry knowledge)
-- Project entries (title, year, short and long descriptions, tags, status, links)
-- Hobby entries
-- Currently widget rows (emoji, label, value)
+- The intro and the five steps
+- Your order: name, role, Open to work, the About thread, Ship to
+- The project shelf (name, year, figure, sheet text, GitHub link)
+- Add-ons (hobbies), each with its thread
+- Wallet cards (role, company, dates, finish, Activity rows and their details)
+- Summary, the promo code and its fun facts, and the receipt (email, LinkedIn, city)
+- Track your order (labels and the Insights sentences) and What is this?
 
 ---
 
@@ -282,8 +230,8 @@ All three tables have RLS enabled with public SELECT policies (anyone can read).
 |------------|------|
 | Next.js | Framework (App Router, server components) |
 | TypeScript | Type safety across the codebase |
-| Tailwind CSS | Utility-first styling with a custom warm dark theme |
-| Framer Motion | All animations and scroll-triggered effects |
+| Tailwind CSS | Styling for the dashboard and exercise tracker (the checkout has its own CSS) |
+| Framer Motion | Animations in the exercise tracker |
 | Supabase | Analytics database (`page_events` table) |
 | Recharts | Charts in the private analytics dashboard |
 | Claude AI | AI collaborator for design and code; the exercise tracker's recalibration coach |
